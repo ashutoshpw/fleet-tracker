@@ -64,7 +64,7 @@ for part in "$@"; do
       ;;
     stream)
       database stream 15434
-      traccar stream stream 18185 -p 127.0.0.1:15155:5055
+      traccar stream stream 18185 -p 127.0.0.1:15155:5055 -e GEOCODER_ENABLE=false
       wait_for 18185
       curl -fsS -o /dev/null -H 'Content-Type: application/json' http://localhost:18185/api/users \
         -d '{"name":"Admin","email":"admin@fleet.test","password":"admin"}'

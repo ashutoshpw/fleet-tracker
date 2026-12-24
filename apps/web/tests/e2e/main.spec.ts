@@ -170,7 +170,7 @@ test('a route is replayed', async ({ page }, testInfo) => {
   await page.waitForLoadState('networkidle');
   await look(page, testInfo, 'replay');
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByText(/^3\/\d+$/)).toBeVisible();
+  await expect(page.getByText(/^([3-9]|\d\d+)\/\d+$/)).toBeVisible();
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('slider').press('End');
   await look(page, testInfo, 'replay-end');

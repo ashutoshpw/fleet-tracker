@@ -43,7 +43,8 @@ const findLayoutFaults = () => {
       (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
     );
     const style = getComputedStyle(element);
-    if (!hasText || !isShown(element) || style.display === 'inline') {
+    // Text for screen readers only has a box of one pixel.
+    if (!hasText || !isShown(element) || style.display === 'inline' || element.clientWidth <= 1) {
       continue;
     }
     // Long names may end in an ellipsis. Anything else has to fit.
@@ -66,6 +67,8 @@ export const look = async (page: Page, testInfo: TestInfo, name: string) => {
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .exclude('.maplibregl-canvas-container')
     .exclude('.maplibregl-ctrl-attrib')
+    // What lies behind an open dialog. The dialog keeps the focus inside.
+    .exclude('[data-aria-hidden=true]')
     .analyze();
   const faults = violations.flatMap(({ id, nodes }) =>
     nodes.slice(0, 5).map(({ target, any, html }) => {
