@@ -1,0 +1,47 @@
+name: Release
+
+# Every push to main builds both APKs and attaches them to a new GitHub release,
+# so they can be installed straight from the phone.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  apks:
+    uses: ./.github/workflows/build-apks.yml
+    with:
+      version-name: 0.1.${{ github.run_number }}
+      version-code: ${{ github.run_number }}
+    secrets: inherit
+
+  publish:
+    needs: apks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fleet-*-apk
+          merge-multiple: true
+          path: apks
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v0.1.${{ github.run_number }}
+        run: |
+          ls -l apks
+          gh release create "$TAG" apks/*.apk \
+            --repo "${{ github.repository }}" \
+            --target "${{ github.sha }}" \
+            --title "Fleet $TAG" \
+            --notes "Android builds of ${{ github.sha }}. fleet-android is the Kotlin app, fleet-expo the Expo app. Both can be installed side by side."

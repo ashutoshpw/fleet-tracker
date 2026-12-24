@@ -1,0 +1,64 @@
+# Stock Traccar on Postgres, the phase 0 baseline that Fleet is checked against.
+# Run on the Linux VM:  cp .env.example .env  (fill it in)  then  docker compose up -d
+# Add the tunnel too:   docker compose --profile tunnel up -d
+
+name: fleet-traccar
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: traccar
+      POSTGRES_USER: traccar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U traccar -d traccar"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  traccar:
+    image: traccar/traccar:${TRACCAR_VERSION:-6.18.1}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      CONFIG_USE_ENVIRONMENT_VARIABLES: "true"
+      DATABASE_DRIVER: org.postgresql.Driver
+      DATABASE_URL: jdbc:postgresql://postgres:5432/traccar
+      DATABASE_USER: traccar
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      LOGGER_CONSOLE: "true"
+    volumes:
+      - traccar-logs:/opt/traccar/logs
+    ports:
+      # Web UI and API: only on the VM itself; the tunnel reaches it over the compose network.
+      - "127.0.0.1:${TRACCAR_WEB_PORT:-8082}:8082"
+      # Device protocols, raw TCP and UDP. Socket trackers need these open on the VM's public IP.
+      # OsmAnd (the Fleet phone apps) is 5055 and can also go through the tunnel.
+      - "${DEVICE_PORTS:-5000-5500}:${DEVICE_PORTS:-5000-5500}/tcp"
+      - "${DEVICE_PORTS:-5000-5500}:${DEVICE_PORTS:-5000-5500}/udp"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8082/api/server || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  cloudflared:
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2026.12.2}
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      - traccar
+
+volumes:
+  postgres-data:
+  traccar-logs:

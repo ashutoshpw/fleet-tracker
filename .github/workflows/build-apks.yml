@@ -1,0 +1,130 @@
+name: Build APKs
+
+# Builds both Fleet Android apps. Called by CI (pull requests) and Release (main).
+on:
+  workflow_call:
+    inputs:
+      version-name:
+        required: true
+        type: string
+      version-code:
+        required: true
+        type: string
+    secrets:
+      FLEET_KEYSTORE_BASE64:
+        required: false
+      FLEET_KEYSTORE_PASSWORD:
+        required: false
+      FLEET_KEY_ALIAS:
+        required: false
+      FLEET_KEY_PASSWORD:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Kotlin app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/android
+    env:
+      FLEET_VERSION_NAME: ${{ inputs.version-name }}
+      FLEET_VERSION_CODE: ${{ inputs.version-code }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      # Without a release keystore the APK is signed with the debug key. Keep that key the
+      # same from run to run, so a new APK installs over the old one.
+      - name: Keep the debug key between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: fleet-android-debug-keystore
+      - name: Use the release keystore, if the repo has one
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FLEET_KEYSTORE_BASE64 }}
+          FLEET_KEYSTORE_PASSWORD: ${{ secrets.FLEET_KEYSTORE_PASSWORD }}
+          FLEET_KEY_ALIAS: ${{ secrets.FLEET_KEY_ALIAS }}
+          FLEET_KEY_PASSWORD: ${{ secrets.FLEET_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fleet.jks"
+            {
+              echo "FLEET_KEYSTORE_PATH=$RUNNER_TEMP/fleet.jks"
+              echo "FLEET_KEYSTORE_PASSWORD=$FLEET_KEYSTORE_PASSWORD"
+              echo "FLEET_KEY_ALIAS=$FLEET_KEY_ALIAS"
+              echo "FLEET_KEY_PASSWORD=$FLEET_KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Signing with the release keystore"
+          else
+            echo "No release keystore secret, signing with the debug key"
+          fi
+      - name: Test, lint and build
+        run: ./gradlew --no-daemon testDebugUnitTest lintRelease assembleRelease
+      - name: Rename the APK
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/out/fleet-android-${{ inputs.version-name }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-android-apk
+          path: ${{ runner.temp }}/out/*.apk
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: fleet-android-reports
+          path: apps/android/app/build/reports
+
+  expo:
+    name: Expo app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      # React Native's Gradle scripts call node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run test
+      - name: Set the version
+        run: |
+          jq --arg v "${{ inputs.version-name }}" --argjson c "${{ inputs.version-code }}" \
+            '.expo.version = $v | .expo.android.versionCode = $c' app.json > app.json.tmp
+          mv app.json.tmp app.json
+      - name: Generate the native project
+        run: bunx expo prebuild --platform android --no-install
+      - name: Build
+        working-directory: apps/mobile/android
+        run: ./gradlew --no-daemon assembleRelease
+      - name: Rename the APK
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cp android/app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/out/fleet-expo-${{ inputs.version-name }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-expo-apk
+          path: ${{ runner.temp }}/out/*.apk
+          if-no-files-found: error

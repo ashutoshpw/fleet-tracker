@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apks:
+    uses: ./.github/workflows/build-apks.yml
+    with:
+      version-name: 0.1.${{ github.run_number }}-pr
+      version-code: ${{ github.run_number }}
+
+  traccar:
+    name: Stock Traccar on Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: deploy/traccar
+    env:
+      POSTGRES_PASSWORD: ci-only-not-a-secret
+      DEVICE_PORTS: 5055-5056
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose config -q
+      - run: docker compose up -d --wait --wait-timeout 300
+      - run: ./smoke-test.sh
+      - if: failure()
+        run: docker compose logs --no-color
+      - if: always()
+        run: docker compose down -v
+
+  docs:
+    name: Internal docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: docs-internal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx --yes mint@4.3.137 validate --no-build
+      - run: npx --yes mint@4.3.137 broken-links
