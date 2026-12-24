@@ -141,7 +141,7 @@ impl ProtocolEncoder for NoranEncoder {
         let content = match command.kind.as_str() {
             Command::TYPE_POSITION_SINGLE => "*KW,000,000,000000#".to_owned(),
             Command::TYPE_POSITION_PERIODIC => {
-                format!("*KW,000,002,000000,{}#", command.get_i32(Command::KEY_FREQUENCY))
+                format!("*KW,000,002,000000,{}#", command.get_i32(Command::KEY_FREQUENCY)?)
             }
             Command::TYPE_POSITION_STOP => "*KW,000,002,000000,0#".to_owned(),
             Command::TYPE_ENGINE_STOP => "*KW,000,007,000000,0#".to_owned(),
