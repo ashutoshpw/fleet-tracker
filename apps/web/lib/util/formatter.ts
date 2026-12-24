@@ -5,7 +5,7 @@ import duration from 'dayjs/plugin/duration';
 import localizedFormat from 'dayjs/plugin/localizedFormat';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import type { Translate } from '../i18n/types';
-import type { DeviceStatus, Notification } from '../types';
+import type { DeviceStatus, FleetEvent, Notification } from '../types';
 import {
   altitudeFromMeters,
   altitudeUnitString,
@@ -177,3 +177,15 @@ export const formatNotificationTitle = (
   }
   return includeId ? `${title} [${notification.id}]` : title;
 };
+
+/** The type of an event, with the alarm if it is one. */
+export const formatEventTitle = (
+  t: Translate,
+  { id, type, attributes }: Pick<FleetEvent, 'id' | 'type' | 'attributes'>,
+): string =>
+  formatNotificationTitle(t, {
+    id,
+    type,
+    description: null,
+    attributes: { alarms: attributes.alarm },
+  });

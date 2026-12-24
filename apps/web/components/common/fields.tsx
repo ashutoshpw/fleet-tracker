@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { useTranslation } from '@/lib/i18n/provider';
 import { cn } from '@/lib/utils';
@@ -97,9 +98,26 @@ type NumberFieldProps = Omit<TextFieldProps, 'onChange' | 'type'> & {
 };
 
 /** A number input. An empty field counts as 0, as in the API. */
-export function NumberField({ onChange, ...props }: NumberFieldProps) {
+export function NumberField({ value, onChange, onBlur, ...props }: NumberFieldProps) {
+  // What was typed stays as it is while it means the same number, so that a field can be emptied
+  // and "-" or "1.0" is not replaced halfway.
+  const [text, setText] = useState<string | null>(null);
+  const shown = text !== null && Number(text) === Number(value ?? 0) ? text : value;
   return (
-    <TextField type="number" step="any" onChange={(value) => onChange(Number(value))} {...props} />
+    <TextField
+      type="number"
+      step="any"
+      value={shown}
+      onChange={(next) => {
+        setText(next);
+        onChange(Number(next));
+      }}
+      onBlur={(event) => {
+        setText(null);
+        onBlur?.(event);
+      }}
+      {...props}
+    />
   );
 }
 
@@ -171,13 +189,26 @@ export function CheckboxField({
 }: CheckboxFieldProps) {
   const id = useId();
   return (
-    <div className={cn('flex min-h-8 items-center gap-2.5', className)}>
+    <div className={cn('flex min-h-8 items-center gap-2.5 pointer-coarse:min-h-10', className)}>
       <Checkbox
         id={id}
         checked={Boolean(checked)}
         onCheckedChange={(value) => onChange(value === true)}
         disabled={disabled}
       />
+      <Label htmlFor={id} className="leading-snug font-normal">
+        {label}
+      </Label>
+    </div>
+  );
+}
+
+/** A switch for something that takes effect at once, such as a filter above a list. */
+export function SwitchField({ label, checked, onChange, disabled, className }: CheckboxFieldProps) {
+  const id = useId();
+  return (
+    <div className={cn('flex min-h-8 items-center gap-2.5 pointer-coarse:min-h-10', className)}>
+      <Switch id={id} checked={Boolean(checked)} onCheckedChange={onChange} disabled={disabled} />
       <Label htmlFor={id} className="leading-snug font-normal">
         {label}
       </Label>

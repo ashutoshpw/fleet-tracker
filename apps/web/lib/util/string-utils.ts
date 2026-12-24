@@ -5,3 +5,7 @@ export const prefixString = (prefix: string, value: string): string =>
 
 export const unprefixString = (prefix: string, value: string): string =>
   value.charAt(prefix.length).toLowerCase() + value.slice(prefix.length + 1);
+
+/** Lists are stored as text, separated by commas or, in old entries, by spaces. */
+export const splitList = (value: unknown): string[] =>
+  typeof value === 'string' ? value.split(/[, ]+/).filter(Boolean) : [];

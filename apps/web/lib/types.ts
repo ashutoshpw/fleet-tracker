@@ -261,6 +261,13 @@ export interface Statistics extends ExtendedModel {
   protocols: Record<string, number> | null;
 }
 
+/** How many messages of a device were stored in a period. */
+export interface DeviceStatistics {
+  deviceId: number;
+  deviceName: string;
+  messagesStored: number;
+}
+
 export interface AuditAction extends ExtendedModel {
   actionTime: string;
   address: string | null;
@@ -278,10 +285,10 @@ export interface LogRecord {
   data: string;
 }
 
-export interface ProtocolSettings {
+export interface ProtocolSettings extends BaseModel {
   protocol: string;
   port: number;
-  transport: string;
+  transport: 'DISABLED' | 'TCP' | 'UDP' | 'ALL';
 }
 
 export interface DeviceAccumulators {
@@ -363,4 +370,31 @@ export interface SocketMessage {
   positions?: Position[];
   events?: FleetEvent[];
   logs?: LogRecord[];
+}
+
+/** A link that lets anyone see one device or group until it expires. */
+export interface ShareLink {
+  token: string;
+  expiration: string | null;
+}
+
+/** An organization with its own users and devices. Fleet only. */
+export interface Tenant extends BaseModel {
+  name: string;
+  disabled: boolean;
+  createdAt: string;
+  users: number;
+  devices: number;
+  /** Write only, for the first administrator of a new tenant. */
+  email?: string;
+  userName?: string;
+  password?: string;
+}
+
+/** What Fleet knows about the signed-in person beyond Traccar's user. */
+export interface FleetAccount {
+  mode: 'saas' | 'single';
+  /** May manage the tenants. */
+  platformAdmin: boolean;
+  tenant: { id: number; name: string | null };
 }

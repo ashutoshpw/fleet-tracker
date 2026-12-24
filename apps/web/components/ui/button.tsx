@@ -40,6 +40,7 @@ function Button({
   return (
     <Comp
       data-slot="button"
+      data-size={variant === 'link' ? undefined : (size ?? 'default')}
       type={asChild ? undefined : (type ?? 'button')}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}

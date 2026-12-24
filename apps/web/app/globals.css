@@ -32,10 +32,10 @@
   --input: oklch(0.86 0.007 250);
   --ring: oklch(0.6 0.12 252);
   --chart-1: oklch(0.55 0.14 252);
-  --chart-2: oklch(0.62 0.12 165);
-  --chart-3: oklch(0.68 0.14 65);
-  --chart-4: oklch(0.58 0.17 340);
-  --chart-5: oklch(0.55 0.14 295);
+  --chart-2: oklch(0.66 0.14 55);
+  --chart-3: oklch(0.57 0.11 172);
+  --chart-4: oklch(0.47 0.15 295);
+  --chart-5: oklch(0.56 0.19 350);
   --sidebar: oklch(1 0 0);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -68,11 +68,11 @@
   --border: oklch(0.31 0.01 255);
   --input: oklch(0.37 0.012 255);
   --ring: oklch(0.62 0.11 250);
-  --chart-1: oklch(0.72 0.12 250);
-  --chart-2: oklch(0.75 0.12 165);
-  --chart-3: oklch(0.79 0.13 70);
-  --chart-4: oklch(0.72 0.15 345);
-  --chart-5: oklch(0.72 0.12 295);
+  --chart-1: oklch(0.65 0.14 250);
+  --chart-2: oklch(0.69 0.14 60);
+  --chart-3: oklch(0.66 0.11 170);
+  --chart-4: oklch(0.6 0.16 295);
+  --chart-5: oklch(0.64 0.18 352);
   --sidebar: oklch(0.205 0.009 255);
   --sidebar-accent: oklch(0.29 0.025 252);
   --sidebar-accent-foreground: oklch(0.88 0.06 250);
@@ -158,13 +158,40 @@
   }
 }
 
-/* MapLibre brings its own white controls. These make them follow the theme. */
+/* Fingers need targets of 40 px. Outside the layers, so that it wins over the size utilities. */
+@media (pointer: coarse) {
+  [data-size],
+  [data-slot='input'],
+  [data-slot='select-trigger'],
+  [role='combobox'] {
+    min-height: 2.5rem;
+  }
+
+  [data-size^='icon'] {
+    min-width: 2.5rem;
+  }
+
+  [role^='menuitem'],
+  [role='option'] {
+    min-height: 2.5rem;
+  }
+
+  .maplibregl-ctrl-group:not(:empty) button {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/*
+ * MapLibre brings its own white controls. These make them follow the theme. Its style sheet may be
+ * loaded later than this one, and `:not(:empty)` makes these win anyway.
+ */
 .maplibregl-ctrl-group:not(:empty) {
   background: var(--card);
   box-shadow: 0 0 0 1px var(--border);
 }
 
-.maplibregl-ctrl-group button + button {
+.maplibregl-ctrl-group:not(:empty) button + button {
   border-color: var(--border);
 }
 
@@ -175,8 +202,13 @@
   color: var(--foreground);
 }
 
-.maplibregl-ctrl-group button:not(:disabled):hover {
+.maplibregl-ctrl-group:not(:empty) button:not(:disabled):hover {
   background-color: var(--accent);
+}
+
+.maplibregl-ctrl-group:not(:empty) button.fleet-map-button[aria-pressed='true'] {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
 }
 
 .dark .maplibregl-ctrl-group button:not(.fleet-map-button) .maplibregl-ctrl-icon {

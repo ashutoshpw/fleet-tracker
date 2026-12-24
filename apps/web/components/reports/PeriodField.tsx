@@ -64,7 +64,7 @@ export function PeriodField({ period, range, onChange, disabled, className }: Pr
   return (
     <>
       <Field label={t('reportPeriod')} id={id} className={cn('basis-56!', className)}>
-        <div className="flex h-9 items-center rounded-md border border-input bg-card px-0.5">
+        <div className="flex h-9 items-center rounded-md border border-input bg-card px-0.5 pointer-coarse:h-auto">
           <IconButton
             label={t('fleetPreviousPeriod')}
             disabled={disabled || !valid}

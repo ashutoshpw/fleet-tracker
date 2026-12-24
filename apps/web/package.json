@@ -17,6 +17,8 @@
   },
   "dependencies": {
     "@expo-google-fonts/roboto": "^0.4.3",
+    "@mapbox/mapbox-gl-draw": "^1.5.2",
+    "@tmcw/togeojson": "^7.1.4",
     "@turf/circle": "^7.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -25,6 +27,7 @@
     "exceljs": "^4.4.0",
     "gcoord": "^1.0.8",
     "geist": "^1.10.0",
+    "hls.js": "^1.7.5",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.9",
     "lucide-react": "^1.96.0",
@@ -45,6 +48,7 @@
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "^21.0.4",
+    "@maplibre/maplibre-gl-style-spec": "^27.7.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/react": "^16.3.3",

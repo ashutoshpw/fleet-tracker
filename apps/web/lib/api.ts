@@ -4,6 +4,7 @@ import type {
   ComputedAttribute,
   Device,
   Driver,
+  FleetAccount,
   FleetEvent,
   Geofence,
   Group,
@@ -15,6 +16,8 @@ import type {
   Position,
   ScheduledReport,
   Server,
+  ShareLink,
+  Tenant,
   User,
 } from './types';
 
@@ -54,6 +57,7 @@ export interface Resources {
   commands: Command;
   devices: Device;
   drivers: Driver;
+  'fleet/tenants': Tenant;
   geofences: Geofence;
   groups: Group;
   maintenance: Maintenance;
@@ -117,6 +121,8 @@ const statusIs = (error: unknown, ...statuses: number[]): boolean =>
 
 export type LoginOutcome = { user: User } | { failed: 'credentials' | 'code' };
 
+export type ShareType = 'device' | 'group';
+
 export interface AccountLookup {
   exists: boolean;
   methods: string[];
@@ -147,11 +153,38 @@ export const api = {
   geocode: (latitude: number, longitude: number) =>
     text('server/geocode', { query: { latitude, longitude } }),
 
+  commands: {
+    /** Tells whether the command was sent at once, or waits until the device connects. */
+    send: async (command: Partial<Command>, query?: Query): Promise<'sent' | 'queued'> => {
+      const response = await send('commands/send', { method: 'POST', query, json: command });
+      return response.status === 202 ? 'queued' : 'sent';
+    },
+  },
+
   permissions: {
     add: (permission: Permission) => send('permissions', { method: 'POST', json: permission }),
     remove: (permission: Permission) => send('permissions', { method: 'DELETE', json: permission }),
     addAll: (permissions: Permission[]) =>
       send('permissions/bulk', { method: 'POST', json: permissions }),
+  },
+
+  share: {
+    /** The current link of a device or group, or null. */
+    get: async (type: ShareType, id: string, signal?: AbortSignal): Promise<ShareLink | null> => {
+      try {
+        return await json<ShareLink>(`share/${type}`, { query: { [`${type}Id`]: id }, signal });
+      } catch (error) {
+        if (statusIs(error, 404)) {
+          return null;
+        }
+        throw error;
+      }
+    },
+    create: (type: ShareType, id: string, expiration: Date) =>
+      json<ShareLink>(`share/${type}`, {
+        method: 'POST',
+        form: { [`${type}Id`]: id, expiration: expiration.toISOString() },
+      }),
   },
 
   server: (signal?: AbortSignal) => json<Server>('server', { signal }),
@@ -194,6 +227,10 @@ export const api = {
     logout: () => send('session', { method: 'DELETE' }),
     token: (expiration: Date) =>
       text('session/token', { method: 'POST', form: { expiration: expiration.toISOString() } }),
+    revokeToken: (token: string) =>
+      send('session/token/revoke', { method: 'POST', form: { token } }),
+    /** Continues as another user. Reload the app afterwards. */
+    loginAs: (userId: number) => json<User>(`session/${userId}`),
   },
 
   /**
@@ -205,6 +242,17 @@ export const api = {
       return await json<AccountLookup>('fleet/lookup', { method: 'POST', json: { email } });
     } catch (error) {
       if (error instanceof ApiError && error.status !== 429) {
+        return null;
+      }
+      throw error;
+    }
+  },
+  /** Null on a stock Traccar server, which has no tenants. */
+  fleetAccount: async (signal?: AbortSignal): Promise<FleetAccount | null> => {
+    try {
+      return await json<FleetAccount>('fleet/account', { signal });
+    } catch (error) {
+      if (statusIs(error, 404)) {
         return null;
       }
       throw error;

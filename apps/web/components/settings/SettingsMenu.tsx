@@ -4,6 +4,7 @@
 import { usePathname } from 'next/navigation';
 import {
   BellIcon,
+  Building2Icon,
   CalculatorIcon,
   CalendarDaysIcon,
   CircleHelpIcon,
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 import { MenuItem, MenuList } from '@/components/common/MenuItem';
 import { Separator } from '@/components/ui/separator';
+import { useFleetAccount } from '@/lib/fleet-account';
 import { useTranslation } from '@/lib/i18n/provider';
 import { useAdministrator, useFeatures, useManager, useRestriction } from '@/lib/permissions';
 import { useServer, useUser } from '@/store';
@@ -36,6 +38,7 @@ export function SettingsMenu() {
   const manager = useManager();
   const features = useFeatures();
   const user = useUser();
+  const platformAdmin = useFleetAccount()?.platformAdmin;
   const supportLink = useServer().attributes.support;
   const { billingLink } = user.attributes;
   const accountPath = `/settings/user/${user.id}`;
@@ -174,6 +177,14 @@ export function SettingsMenu() {
             link="/settings/users"
             icon={UsersIcon}
             selected={isIn('user') && pathname !== accountPath}
+          />
+        )}
+        {platformAdmin && (
+          <MenuItem
+            title={t('fleetOrganizations')}
+            link="/settings/tenants"
+            icon={Building2Icon}
+            selected={isIn('tenant')}
           />
         )}
       </MenuList>

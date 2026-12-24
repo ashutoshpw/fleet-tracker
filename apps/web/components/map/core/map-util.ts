@@ -23,8 +23,9 @@ export const fromMapCoordinates = (longitude: number, latitude: number): Coordin
     ? gcoord.transform([longitude, latitude], gcoord.GCJ02, gcoord.WGS84)
     : [longitude, latitude];
 
+/** A coordinate, which may have a height as its third number. */
 const isPair = (value: unknown[]): value is [number, number] =>
-  value.length === 2 && typeof value[0] === 'number' && typeof value[1] === 'number';
+  typeof value[0] === 'number' && typeof value[1] === 'number';
 
 const mapPairs = (value: unknown, change: (pair: [number, number]) => GeoPosition): unknown => {
   if (!Array.isArray(value)) {
@@ -42,6 +43,12 @@ const mapGeometry = <G extends Geometry>(
     ? ({ ...geometry, coordinates: mapPairs(geometry.coordinates, change) } as G)
     : geometry;
 
+/** Converts a geometry in WGS 84 to the grid of the current map style. */
+export const toMapGeometry = <G extends Geometry>(geometry: G): G =>
+  isShifted()
+    ? mapGeometry(geometry, ([longitude, latitude]) => toMapCoordinates(longitude, latitude))
+    : geometry;
+
 /** Traccar stores areas with the latitude first, GeoJSON has the longitude first. */
 export const reverseCoordinates = <G extends Geometry>(geometry: G): G =>
   mapGeometry(geometry, ([first, second]) => [second, first]);
@@ -57,12 +64,7 @@ export const areaToGeometry = (area: string): Geometry | null => {
     return circle(center, radius, { steps: 32, units: 'meters' }).geometry;
   }
   const geometry = parse(area) as Geometry | null;
-  return (
-    geometry &&
-    mapGeometry(reverseCoordinates(geometry), ([longitude, latitude]) =>
-      toMapCoordinates(longitude, latitude),
-    )
-  );
+  return geometry && toMapGeometry(reverseCoordinates(geometry));
 };
 
 /** The opposite of `areaToGeometry`, for a shape that was drawn on the map. */

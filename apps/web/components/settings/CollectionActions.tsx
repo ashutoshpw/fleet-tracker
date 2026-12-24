@@ -29,10 +29,10 @@ interface Props {
   itemName?: string;
   /** The page that edits an item, without its ID. Leave it out if items cannot be edited. */
   editPath?: string;
-  /** The API path that removes an item, without its ID. */
-  endpoint: string;
+  /** The API path that removes an item, without its ID. Leave it out if items cannot be removed. */
+  endpoint?: string;
   /** Called after the item was removed. */
-  onReload: () => void;
+  onReload?: () => void;
   customActions?: readonly CollectionAction[];
   readonly?: boolean;
 }
@@ -64,7 +64,7 @@ export function CollectionActions({
           },
         ]
       : []),
-    ...(!readonly
+    ...(!readonly && endpoint
       ? [
           {
             key: 'remove',
@@ -110,18 +110,20 @@ export function CollectionActions({
           ))}
         </div>
       )}
-      <RemoveDialog
-        open={removing}
-        endpoint={endpoint}
-        itemId={itemId}
-        itemName={itemName}
-        onResult={(removed) => {
-          setRemoving(false);
-          if (removed) {
-            onReload();
-          }
-        }}
-      />
+      {endpoint && (
+        <RemoveDialog
+          open={removing}
+          endpoint={endpoint}
+          itemId={itemId}
+          itemName={itemName}
+          onResult={(removed) => {
+            setRemoving(false);
+            if (removed) {
+              onReload?.();
+            }
+          }}
+        />
+      )}
     </>
   );
 }
