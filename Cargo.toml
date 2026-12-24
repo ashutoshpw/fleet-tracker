@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/ashutoshpw/fleet-tracker"
+rust-version = "1.88"
+
+[workspace.dependencies]
+fleet-core = { path = "crates/core" }
+fleet-expressions = { path = "crates/expressions" }
+fleet-processing = { path = "crates/processing" }
+fleet-protocols = { path = "crates/protocols" }
+fleet-providers = { path = "crates/providers" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+tracing = "0.1"
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "charset", "http2"] }
+
+# Decoders keep Java's integer behaviour: arithmetic wraps instead of trapping.
+[profile.dev]
+overflow-checks = false
+debug = "line-tables-only"
+
+[profile.release]
+overflow-checks = false
+lto = "thin"
+debug = "line-tables-only"

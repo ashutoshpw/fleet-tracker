@@ -1,0 +1,3 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"R12wProtocolDecoderTest:13","session":"R12wProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"R12wProtocolDecoder","args":[]}],"input":{"type":"text","text":"$HX,0001,860721009104316,e92c,933402042499509,55792760080,12345678,01,a8d940a9,#,50,"},"output":{"positions":[],"responses":[{"text":"$HX,1001,860721009104316,e92c,OK,#,00,\r\n"}]}}
+]}

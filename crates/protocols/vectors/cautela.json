@@ -1,0 +1,3 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"CautelaProtocolDecoderTest:13","session":"CautelaProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"CautelaProtocolDecoder","args":[]}],"input":{"type":"text","text":"20,010907000000,14,02,18,16.816667,96.166667,1325,S,*2E"},"output":{"positions":[{"attributes":{},"deviceId":1,"protocol":"unknown","deviceTime":"2018-02-14T13:25:00.000+00:00","fixTime":"2018-02-14T13:25:00.000+00:00","valid":true,"latitude":16.816667,"longitude":96.166667,"altitude":0.0,"speed":0.0,"course":0.0,"address":null,"accuracy":0.0,"network":null,"geofenceIds":null,"outdated":false,"attributeTypes":{}}],"responses":[]}}
+]}

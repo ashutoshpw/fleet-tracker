@@ -1,0 +1,3 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"AutoTrackProtocolDecoderTest:13","session":"AutoTrackProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"AutoTrackProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"f1f1f1f1330c00201007090006de7200000000daa3"},"output":{"positions":[],"responses":[{"hex":"f1f1f1f1650c00201007090006de7200000000684b"}]}}
+]}

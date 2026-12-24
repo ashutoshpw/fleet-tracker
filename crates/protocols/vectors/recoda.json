@@ -1,0 +1,5 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"RecodaProtocolDecoderTest:13","session":"RecodaProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"RecodaProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"01100020480000000300000030393535360000000000000001000000303030303000000000000000000000000000000000000000006100004531313037353500ffffffffffff0000"},"output":{"positions":[],"responses":[]}},
+{"index":1,"test":"RecodaProtocolDecoderTest:16","session":"RecodaProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"RecodaProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"01200020100000000300000002000000"},"output":{"positions":[],"responses":[]}},
+{"index":2,"test":"RecodaProtocolDecoderTest:19","session":"RecodaProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"RecodaProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"0110000008000000"},"output":{"positions":[],"responses":[]}}
+]}

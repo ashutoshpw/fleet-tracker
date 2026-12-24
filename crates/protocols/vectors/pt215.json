@@ -1,0 +1,4 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"Pt215ProtocolDecoderTest:13","session":"Pt215ProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"Pt215ProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"58580d010359339075435451010d0a"},"output":{"positions":[],"responses":[{"hex":"585801010d0a"}]}},
+{"index":1,"test":"Pt215ProtocolDecoderTest:16","session":"Pt215ProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"Pt215ProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"585801080d0a"},"output":{"positions":[],"responses":[]}}
+]}
