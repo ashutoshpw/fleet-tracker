@@ -1,0 +1,1 @@
+ALTER TABLE "tc_users" ADD COLUMN "emailverified" boolean DEFAULT false NOT NULL;

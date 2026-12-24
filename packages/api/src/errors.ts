@@ -39,6 +39,13 @@ export class SecurityException extends ApiException {
 }
 
 /** The password was right and the account also needs a one-time code. */
+/** Someone else may have registered the email of the person who signs in through an identity provider. */
+export class UnverifiedEmailException extends SecurityException {
+  constructor() {
+    super('This email has a password account. Reset its password first.');
+  }
+}
+
 export class CodeRequiredException extends SecurityException {
   constructor() {
     super('Code not provided');

@@ -1,5 +1,6 @@
 // Ported from Traccar (https://github.com/traccar/traccar), Copyright 2015 - 2026 Anton Tananaev (anton@traccar.org),
 // Apache License 2.0. Modified: rewritten in TypeScript, with tenants.
+import { sql } from 'drizzle-orm';
 import { createHash } from '../auth/hashing';
 import { setUserDefaults } from '../auth/login';
 import { createTotpKey } from '../auth/totp';
@@ -116,7 +117,7 @@ function changesOnlyFreeAttributes(before: User, after: User): boolean {
     const members = Object.keys(attributes).sort()
       .map((key) => `${key}:${writeValue({ value: attributes[key] })}`);
     const { attributes: _, hashedPassword: _hash, salt: _salt, password: _password, tenantId: _tenant,
-      platformAdmin: _admin, ...rest } = user;
+      platformAdmin: _admin, emailVerified: _verified, ...rest } = user;
     return JSON.stringify([rest, members]);
   };
   return comparable(before) === comparable(after);
@@ -131,6 +132,9 @@ function updateUser(context: RequestContext): Promise<Response> {
     }
     await permissions.checkUserUpdate(userId, before, after);
     await applyPassword(after);
+    if (before.emailVerified && before.email !== after.email) {
+      await storage.execute(sql`UPDATE tc_users SET emailverified = false WHERE id = ${before.id}`);
+    }
     return changesOnlyFreeAttributes((await permissions.getUser(userId))!, after);
   });
 }

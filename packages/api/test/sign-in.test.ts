@@ -66,6 +66,34 @@ describe.skipIf(!databaseAvailable)('sign-in through other services', () => {
       expect(auth.calls).toHaveLength(calls);
     });
 
+    test('an account with an unproved email is not handed over', async () => {
+      const sent: string[] = [];
+      const app = api.variant({ W3DEV_AUTH_CLIENT_ID: 'fleet-app', W3DEV_AUTH_URL: auth.url }, {
+        mailer: { enabled: true, send: async ({ text }) => void sent.push(text!) },
+      });
+      const signIn = async () => {
+        const { Cookie, state } = await begin(app);
+        return finish(app, { state, auth_code: 'good' }, Cookie);
+      };
+      const stranger = await app.request('POST', '/session', {
+        form: { email: 'victim@person.example', password: 'trap' },
+      });
+      expect(stranger.status).toBe(401);
+      await app.json('POST', '/users', { json: { name: 'Trap', email: 'victim@person.example', password: 'trap' } });
+      const held = await app.request('POST', '/session', { form: { email: 'victim@person.example', password: 'trap' } });
+      const Cookie = cookieOf(held, 'JSESSIONID');
+      expect((await app.request('GET', '/session', { headers: { Cookie } })).status).toBe(200);
+
+      person = { email: 'victim@person.example' };
+      expect((await signIn()).headers.get('Location')).toEndWith('error=w3dev_unverified');
+
+      await app.request('POST', '/password/reset', { form: { email: 'victim@person.example' } });
+      const token = /token=([\w-]+)/.exec(sent[0]!)![1]!;
+      expect((await app.request('POST', '/password/update', { form: { token, password: 'mine' } })).status).toBe(200);
+      expect((await app.request('GET', '/session', { headers: { Cookie } })).status).toBe(404);
+      expect((await signIn()).headers.get('Location')).toBe('https://fleet.example/');
+    });
+
     test('refusals', async () => {
       const attempt = async (app: ReturnType<typeof start>, code: string) => {
         const { Cookie, state } = await begin(app);

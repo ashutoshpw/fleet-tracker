@@ -60,6 +60,8 @@ export const users = pgTable('tc_users', {
   temporary: boolean('temporary').default(false),
   /** Fleet: may manage tenants through /api/fleet/tenants. */
   platformAdmin: boolean('platformadmin').notNull().default(false),
+  /** Fleet: the person has proved that the email is theirs, by a mailed link or through an identity provider. */
+  emailVerified: boolean('emailverified').notNull().default(false),
 }, (t) => [
   unique('tc_users_email_key').on(t.email),
   index('idx_users_login').on(t.login),

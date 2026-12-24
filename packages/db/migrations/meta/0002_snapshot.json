@@ -1,0 +1,6443 @@
+{
+  "id": "d7e2fcbd-f8ff-4055-89c8-35784ad7ebcf",
+  "prevId": "5ae544bf-e676-4813-bf7f-c499062c894e",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.tc_actions": {
+      "name": "tc_actions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_actions_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "actiontime": {
+          "name": "actiontime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "address": {
+          "name": "address",
+          "type": "varchar(48)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actiontype": {
+          "name": "actiontype",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "objecttype": {
+          "name": "objecttype",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "objectid": {
+          "name": "objectid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_actions_actiontime_idx": {
+          "name": "tc_actions_actiontime_idx",
+          "columns": [
+            {
+              "expression": "actiontime",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_actions_tenantid_idx": {
+          "name": "tc_actions_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_actions_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_actions_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_actions",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_attributes": {
+      "name": "tc_attributes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_attributes_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attribute": {
+          "name": "attribute",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expression": {
+          "name": "expression",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "priority": {
+          "name": "priority",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "tc_attributes_tenantid_idx": {
+          "name": "tc_attributes_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_attributes_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_attributes_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_attributes",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_calendars": {
+      "name": "tc_calendars",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_calendars_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_calendars_tenantid_idx": {
+          "name": "tc_calendars_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_calendars_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_calendars_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_calendars",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_commands": {
+      "name": "tc_commands",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_commands_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "textchannel": {
+          "name": "textchannel",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_commands_tenantid_idx": {
+          "name": "tc_commands_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_commands_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_commands_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_commands",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_commands_queue": {
+      "name": "tc_commands_queue",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_commands_queue_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "textchannel": {
+          "name": "textchannel",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "idx_commands_queue_deviceid": {
+          "name": "idx_commands_queue_deviceid",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_commands_queue_tenantid_idx": {
+          "name": "tc_commands_queue_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_commands_queue_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_commands_queue_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_commands_queue",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_commands_queue_deviceid": {
+          "name": "fk_commands_queue_deviceid",
+          "tableFrom": "tc_commands_queue",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_devices": {
+      "name": "tc_devices",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_devices_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uniqueid": {
+          "name": "uniqueid",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lastupdate": {
+          "name": "lastupdate",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "positionid": {
+          "name": "positionid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "phone": {
+          "name": "phone",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "model": {
+          "name": "model",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contact": {
+          "name": "contact",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "category": {
+          "name": "category",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disabled": {
+          "name": "disabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "expirationtime": {
+          "name": "expirationtime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motionstate": {
+          "name": "motionstate",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "motiontime": {
+          "name": "motiontime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motiondistance": {
+          "name": "motiondistance",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "overspeedstate": {
+          "name": "overspeedstate",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "overspeedtime": {
+          "name": "overspeedtime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "overspeedgeofenceid": {
+          "name": "overspeedgeofenceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motionstreak": {
+          "name": "motionstreak",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "calendarid": {
+          "name": "calendarid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motionpositionid": {
+          "name": "motionpositionid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "motionlatitude": {
+          "name": "motionlatitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "motionlongitude": {
+          "name": "motionlongitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "positiontime": {
+          "name": "positiontime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tc_devices_groupid_idx": {
+          "name": "tc_devices_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_devices_tenantid_idx": {
+          "name": "tc_devices_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_devices_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_devices_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_devices",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_devices_calendarid": {
+          "name": "fk_devices_calendarid",
+          "tableFrom": "tc_devices",
+          "tableTo": "tc_calendars",
+          "columnsFrom": [
+            "calendarid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "restrict"
+        },
+        "fk_devices_groupid": {
+          "name": "fk_devices_groupid",
+          "tableFrom": "tc_devices",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tc_devices_uniqueid_key": {
+          "name": "tc_devices_uniqueid_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "uniqueid"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_drivers": {
+      "name": "tc_drivers",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_drivers_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "uniqueid": {
+          "name": "uniqueid",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "idx_drivers_uniqueid": {
+          "name": "idx_drivers_uniqueid",
+          "columns": [
+            {
+              "expression": "uniqueid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_drivers_tenantid_idx": {
+          "name": "tc_drivers_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_drivers_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_drivers_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_drivers",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tc_drivers_uniqueid_key": {
+          "name": "tc_drivers_uniqueid_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "tenantid",
+            "uniqueid"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_events": {
+      "name": "tc_events",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_events_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "eventtime": {
+          "name": "eventtime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "positionid": {
+          "name": "positionid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "geofenceid": {
+          "name": "geofenceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "maintenanceid": {
+          "name": "maintenanceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "event_deviceid_servertime": {
+          "name": "event_deviceid_servertime",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "eventtime",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_events_tenantid_idx": {
+          "name": "tc_events_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_geofences": {
+      "name": "tc_geofences",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_geofences_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "area": {
+          "name": "area",
+          "type": "varchar(4096)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "calendarid": {
+          "name": "calendarid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tc_geofences_tenantid_idx": {
+          "name": "tc_geofences_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_geofences_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_geofences_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_geofences",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_geofence_calendar_calendarid": {
+          "name": "fk_geofence_calendar_calendarid",
+          "tableFrom": "tc_geofences",
+          "tableTo": "tc_calendars",
+          "columnsFrom": [
+            "calendarid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_groups": {
+      "name": "tc_groups",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_groups_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_groups_tenantid_idx": {
+          "name": "tc_groups_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_groups_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_groups_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_groups",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_groups_groupid": {
+          "name": "fk_groups_groupid",
+          "tableFrom": "tc_groups",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "restrict"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_keystore": {
+      "name": "tc_keystore",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_keystore_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "publickey": {
+          "name": "publickey",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "privatekey": {
+          "name": "privatekey",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_maintenances": {
+      "name": "tc_maintenances",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_maintenances_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "start": {
+          "name": "start",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "period": {
+          "name": "period",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_maintenances_tenantid_idx": {
+          "name": "tc_maintenances_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_maintenances_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_maintenances_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_maintenances",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_notifications": {
+      "name": "tc_notifications",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_notifications_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "always": {
+          "name": "always",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "calendarid": {
+          "name": "calendarid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notificators": {
+          "name": "notificators",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "commandid": {
+          "name": "commandid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tc_notifications_tenantid_idx": {
+          "name": "tc_notifications_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_notifications_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_notifications_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_notifications",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_notification_calendar_calendarid": {
+          "name": "fk_notification_calendar_calendarid",
+          "tableFrom": "tc_notifications",
+          "tableTo": "tc_calendars",
+          "columnsFrom": [
+            "calendarid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "restrict"
+        },
+        "fk_notifications_commandid": {
+          "name": "fk_notifications_commandid",
+          "tableFrom": "tc_notifications",
+          "tableTo": "tc_commands",
+          "columnsFrom": [
+            "commandid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_orders": {
+      "name": "tc_orders",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_orders_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "uniqueid": {
+          "name": "uniqueid",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fromaddress": {
+          "name": "fromaddress",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "toaddress": {
+          "name": "toaddress",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_orders_tenantid_idx": {
+          "name": "tc_orders_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_orders_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_orders_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_orders",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_points": {
+      "name": "tc_points",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_points_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latitude": {
+          "name": "latitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "longitude": {
+          "name": "longitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_points_tenantid_idx": {
+          "name": "tc_points_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_points_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_points_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_points",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_positions": {
+      "name": "tc_positions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_positions_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "protocol": {
+          "name": "protocol",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "servertime": {
+          "name": "servertime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "devicetime": {
+          "name": "devicetime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fixtime": {
+          "name": "fixtime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "valid": {
+          "name": "valid",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "latitude": {
+          "name": "latitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "longitude": {
+          "name": "longitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "altitude": {
+          "name": "altitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "speed": {
+          "name": "speed",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "course": {
+          "name": "course",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "address": {
+          "name": "address",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "accuracy": {
+          "name": "accuracy",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "network": {
+          "name": "network",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "geofenceids": {
+          "name": "geofenceids",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "position_deviceid_fixtime": {
+          "name": "position_deviceid_fixtime",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "fixtime",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {
+        "tc_positions_pkey": {
+          "name": "tc_positions_pkey",
+          "columns": [
+            "id",
+            "fixtime"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_protocols": {
+      "name": "tc_protocols",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_protocols_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "protocol": {
+          "name": "protocol",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "port": {
+          "name": "port",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transport": {
+          "name": "transport",
+          "type": "varchar(16)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_protocols_tenantid_idx": {
+          "name": "tc_protocols_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_protocols_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_protocols_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_protocols",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tc_protocols_protocol_key": {
+          "name": "tc_protocols_protocol_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "protocol"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_reports": {
+      "name": "tc_reports",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_reports_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "type": {
+          "name": "type",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "description": {
+          "name": "description",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calendarid": {
+          "name": "calendarid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "tc_reports_tenantid_idx": {
+          "name": "tc_reports_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_reports_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_reports_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_reports",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_reports_calendarid": {
+          "name": "fk_reports_calendarid",
+          "tableFrom": "tc_reports",
+          "tableTo": "tc_calendars",
+          "columnsFrom": [
+            "calendarid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_revoked_tokens": {
+      "name": "tc_revoked_tokens",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        }
+      },
+      "indexes": {
+        "tc_revoked_tokens_tenantid_idx": {
+          "name": "tc_revoked_tokens_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_revoked_tokens_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_revoked_tokens_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_revoked_tokens",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_servers": {
+      "name": "tc_servers",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_servers_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "registration": {
+          "name": "registration",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "latitude": {
+          "name": "latitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "longitude": {
+          "name": "longitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "zoom": {
+          "name": "zoom",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "map": {
+          "name": "map",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "bingkey": {
+          "name": "bingkey",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mapurl": {
+          "name": "mapurl",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "readonly": {
+          "name": "readonly",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "forcesettings": {
+          "name": "forcesettings",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "coordinateformat": {
+          "name": "coordinateformat",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "devicereadonly": {
+          "name": "devicereadonly",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "limitcommands": {
+          "name": "limitcommands",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "poilayer": {
+          "name": "poilayer",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "announcement": {
+          "name": "announcement",
+          "type": "varchar(4000)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disablereports": {
+          "name": "disablereports",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "overlayurl": {
+          "name": "overlayurl",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fixedemail": {
+          "name": "fixedemail",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        }
+      },
+      "indexes": {
+        "tc_servers_tenantid_idx": {
+          "name": "tc_servers_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_servers_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_servers_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_servers",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_statistics": {
+      "name": "tc_statistics",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_statistics_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "capturetime": {
+          "name": "capturetime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activeusers": {
+          "name": "activeusers",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "activedevices": {
+          "name": "activedevices",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "requests": {
+          "name": "requests",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "messagesreceived": {
+          "name": "messagesreceived",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "messagesstored": {
+          "name": "messagesstored",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "mailsent": {
+          "name": "mailsent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "smssent": {
+          "name": "smssent",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "geocoderrequests": {
+          "name": "geocoderrequests",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "geolocationrequests": {
+          "name": "geolocationrequests",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "protocols": {
+          "name": "protocols",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "tc_statistics_tenantid_idx": {
+          "name": "tc_statistics_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_statistics_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_statistics_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_statistics",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_users": {
+      "name": "tc_users",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "tc_users_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hashedpassword": {
+          "name": "hashedpassword",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "salt": {
+          "name": "salt",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "readonly": {
+          "name": "readonly",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "administrator": {
+          "name": "administrator",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "map": {
+          "name": "map",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "latitude": {
+          "name": "latitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "longitude": {
+          "name": "longitude",
+          "type": "double precision",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "zoom": {
+          "name": "zoom",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "coordinateformat": {
+          "name": "coordinateformat",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disabled": {
+          "name": "disabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "expirationtime": {
+          "name": "expirationtime",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "devicelimit": {
+          "name": "devicelimit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": -1
+        },
+        "userlimit": {
+          "name": "userlimit",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "default": 0
+        },
+        "devicereadonly": {
+          "name": "devicereadonly",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "phone": {
+          "name": "phone",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "limitcommands": {
+          "name": "limitcommands",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "login": {
+          "name": "login",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "poilayer": {
+          "name": "poilayer",
+          "type": "varchar(512)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "disablereports": {
+          "name": "disablereports",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "fixedemail": {
+          "name": "fixedemail",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "totpkey": {
+          "name": "totpkey",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "temporary": {
+          "name": "temporary",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false,
+          "default": false
+        },
+        "platformadmin": {
+          "name": "platformadmin",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "emailverified": {
+          "name": "emailverified",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        }
+      },
+      "indexes": {
+        "idx_users_login": {
+          "name": "idx_users_login",
+          "columns": [
+            {
+              "expression": "login",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_users_tenantid_idx": {
+          "name": "tc_users_tenantid_idx",
+          "columns": [
+            {
+              "expression": "tenantid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_users_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_users_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_users",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "tc_users_email_key": {
+          "name": "tc_users_email_key",
+          "nullsNotDistinct": false,
+          "columns": [
+            "email"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_attribute": {
+      "name": "tc_device_attribute",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributeid": {
+          "name": "attributeid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_attribute_deviceid_idx": {
+          "name": "tc_device_attribute_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_attribute_attributeid_idx": {
+          "name": "tc_device_attribute_attributeid_idx",
+          "columns": [
+            {
+              "expression": "attributeid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_attribute_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_attribute_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_attribute",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_device_attribute_attributeid": {
+          "name": "fk_user_device_attribute_attributeid",
+          "tableFrom": "tc_device_attribute",
+          "tableTo": "tc_attributes",
+          "columnsFrom": [
+            "attributeid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_device_attribute_deviceid": {
+          "name": "fk_user_device_attribute_deviceid",
+          "tableFrom": "tc_device_attribute",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_command": {
+      "name": "tc_device_command",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commandid": {
+          "name": "commandid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_command_deviceid_idx": {
+          "name": "tc_device_command_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_command_commandid_idx": {
+          "name": "tc_device_command_commandid_idx",
+          "columns": [
+            {
+              "expression": "commandid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_command_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_command_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_command",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_command_commandid": {
+          "name": "fk_device_command_commandid",
+          "tableFrom": "tc_device_command",
+          "tableTo": "tc_commands",
+          "columnsFrom": [
+            "commandid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_command_deviceid": {
+          "name": "fk_device_command_deviceid",
+          "tableFrom": "tc_device_command",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_device": {
+      "name": "tc_device_device",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "linkeddeviceid": {
+          "name": "linkeddeviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_device_deviceid_idx": {
+          "name": "tc_device_device_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_device_linkeddeviceid_idx": {
+          "name": "tc_device_device_linkeddeviceid_idx",
+          "columns": [
+            {
+              "expression": "linkeddeviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_device_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_device_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_device",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_device_deviceid": {
+          "name": "fk_device_device_deviceid",
+          "tableFrom": "tc_device_device",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_device_linkeddeviceid": {
+          "name": "fk_device_device_linkeddeviceid",
+          "tableFrom": "tc_device_device",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "linkeddeviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_driver": {
+      "name": "tc_device_driver",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "driverid": {
+          "name": "driverid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_driver_deviceid_idx": {
+          "name": "tc_device_driver_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_driver_driverid_idx": {
+          "name": "tc_device_driver_driverid_idx",
+          "columns": [
+            {
+              "expression": "driverid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_driver_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_driver_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_driver",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_driver_deviceid": {
+          "name": "fk_device_driver_deviceid",
+          "tableFrom": "tc_device_driver",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_driver_driverid": {
+          "name": "fk_device_driver_driverid",
+          "tableFrom": "tc_device_driver",
+          "tableTo": "tc_drivers",
+          "columnsFrom": [
+            "driverid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_geofence": {
+      "name": "tc_device_geofence",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "geofenceid": {
+          "name": "geofenceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_geofence_deviceid_idx": {
+          "name": "tc_device_geofence_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_geofence_geofenceid_idx": {
+          "name": "tc_device_geofence_geofenceid_idx",
+          "columns": [
+            {
+              "expression": "geofenceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_geofence_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_geofence_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_geofence",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_geofence_deviceid": {
+          "name": "fk_device_geofence_deviceid",
+          "tableFrom": "tc_device_geofence",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_geofence_geofenceid": {
+          "name": "fk_device_geofence_geofenceid",
+          "tableFrom": "tc_device_geofence",
+          "tableTo": "tc_geofences",
+          "columnsFrom": [
+            "geofenceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_maintenance": {
+      "name": "tc_device_maintenance",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "maintenanceid": {
+          "name": "maintenanceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_maintenance_deviceid_idx": {
+          "name": "tc_device_maintenance_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_maintenance_maintenanceid_idx": {
+          "name": "tc_device_maintenance_maintenanceid_idx",
+          "columns": [
+            {
+              "expression": "maintenanceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_maintenance_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_maintenance_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_maintenance",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_maintenance_deviceid": {
+          "name": "fk_device_maintenance_deviceid",
+          "tableFrom": "tc_device_maintenance",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_maintenance_maintenanceid": {
+          "name": "fk_device_maintenance_maintenanceid",
+          "tableFrom": "tc_device_maintenance",
+          "tableTo": "tc_maintenances",
+          "columnsFrom": [
+            "maintenanceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_notification": {
+      "name": "tc_device_notification",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notificationid": {
+          "name": "notificationid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_notification_deviceid_idx": {
+          "name": "tc_device_notification_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_notification_notificationid_idx": {
+          "name": "tc_device_notification_notificationid_idx",
+          "columns": [
+            {
+              "expression": "notificationid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_notification_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_notification_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_notification",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_notification_deviceid": {
+          "name": "fk_device_notification_deviceid",
+          "tableFrom": "tc_device_notification",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_notification_notificationid": {
+          "name": "fk_device_notification_notificationid",
+          "tableFrom": "tc_device_notification",
+          "tableTo": "tc_notifications",
+          "columnsFrom": [
+            "notificationid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_order": {
+      "name": "tc_device_order",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "orderid": {
+          "name": "orderid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_order_deviceid_idx": {
+          "name": "tc_device_order_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_order_orderid_idx": {
+          "name": "tc_device_order_orderid_idx",
+          "columns": [
+            {
+              "expression": "orderid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_order_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_order_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_order",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_order_deviceid": {
+          "name": "fk_device_order_deviceid",
+          "tableFrom": "tc_device_order",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_order_orderid": {
+          "name": "fk_device_order_orderid",
+          "tableFrom": "tc_device_order",
+          "tableTo": "tc_orders",
+          "columnsFrom": [
+            "orderid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_device_report": {
+      "name": "tc_device_report",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reportid": {
+          "name": "reportid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_device_report_deviceid_idx": {
+          "name": "tc_device_report_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_device_report_reportid_idx": {
+          "name": "tc_device_report_reportid_idx",
+          "columns": [
+            {
+              "expression": "reportid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_device_report_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_device_report_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_device_report",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_report_deviceid": {
+          "name": "fk_device_report_deviceid",
+          "tableFrom": "tc_device_report",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_device_report_reportid": {
+          "name": "fk_device_report_reportid",
+          "tableFrom": "tc_device_report",
+          "tableTo": "tc_reports",
+          "columnsFrom": [
+            "reportid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_attribute": {
+      "name": "tc_group_attribute",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributeid": {
+          "name": "attributeid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_attribute_groupid_idx": {
+          "name": "tc_group_attribute_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_attribute_attributeid_idx": {
+          "name": "tc_group_attribute_attributeid_idx",
+          "columns": [
+            {
+              "expression": "attributeid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_attribute_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_attribute_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_attribute",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_attribute_attributeid": {
+          "name": "fk_group_attribute_attributeid",
+          "tableFrom": "tc_group_attribute",
+          "tableTo": "tc_attributes",
+          "columnsFrom": [
+            "attributeid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_attribute_groupid": {
+          "name": "fk_group_attribute_groupid",
+          "tableFrom": "tc_group_attribute",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_command": {
+      "name": "tc_group_command",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commandid": {
+          "name": "commandid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_command_groupid_idx": {
+          "name": "tc_group_command_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_command_commandid_idx": {
+          "name": "tc_group_command_commandid_idx",
+          "columns": [
+            {
+              "expression": "commandid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_command_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_command_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_command",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_command_commandid": {
+          "name": "fk_group_command_commandid",
+          "tableFrom": "tc_group_command",
+          "tableTo": "tc_commands",
+          "columnsFrom": [
+            "commandid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_command_groupid": {
+          "name": "fk_group_command_groupid",
+          "tableFrom": "tc_group_command",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_driver": {
+      "name": "tc_group_driver",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "driverid": {
+          "name": "driverid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_driver_groupid_idx": {
+          "name": "tc_group_driver_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_driver_driverid_idx": {
+          "name": "tc_group_driver_driverid_idx",
+          "columns": [
+            {
+              "expression": "driverid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_driver_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_driver_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_driver",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_driver_driverid": {
+          "name": "fk_group_driver_driverid",
+          "tableFrom": "tc_group_driver",
+          "tableTo": "tc_drivers",
+          "columnsFrom": [
+            "driverid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_driver_groupid": {
+          "name": "fk_group_driver_groupid",
+          "tableFrom": "tc_group_driver",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_geofence": {
+      "name": "tc_group_geofence",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "geofenceid": {
+          "name": "geofenceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_geofence_groupid_idx": {
+          "name": "tc_group_geofence_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_geofence_geofenceid_idx": {
+          "name": "tc_group_geofence_geofenceid_idx",
+          "columns": [
+            {
+              "expression": "geofenceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_geofence_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_geofence_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_geofence",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_geofence_geofenceid": {
+          "name": "fk_group_geofence_geofenceid",
+          "tableFrom": "tc_group_geofence",
+          "tableTo": "tc_geofences",
+          "columnsFrom": [
+            "geofenceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_geofence_groupid": {
+          "name": "fk_group_geofence_groupid",
+          "tableFrom": "tc_group_geofence",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_maintenance": {
+      "name": "tc_group_maintenance",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "maintenanceid": {
+          "name": "maintenanceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_maintenance_groupid_idx": {
+          "name": "tc_group_maintenance_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_maintenance_maintenanceid_idx": {
+          "name": "tc_group_maintenance_maintenanceid_idx",
+          "columns": [
+            {
+              "expression": "maintenanceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_maintenance_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_maintenance_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_maintenance",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_maintenance_groupid": {
+          "name": "fk_group_maintenance_groupid",
+          "tableFrom": "tc_group_maintenance",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_maintenance_maintenanceid": {
+          "name": "fk_group_maintenance_maintenanceid",
+          "tableFrom": "tc_group_maintenance",
+          "tableTo": "tc_maintenances",
+          "columnsFrom": [
+            "maintenanceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_notification": {
+      "name": "tc_group_notification",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notificationid": {
+          "name": "notificationid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_notification_groupid_idx": {
+          "name": "tc_group_notification_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_notification_notificationid_idx": {
+          "name": "tc_group_notification_notificationid_idx",
+          "columns": [
+            {
+              "expression": "notificationid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_notification_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_notification_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_notification",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_notification_groupid": {
+          "name": "fk_group_notification_groupid",
+          "tableFrom": "tc_group_notification",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_notification_notificationid": {
+          "name": "fk_group_notification_notificationid",
+          "tableFrom": "tc_group_notification",
+          "tableTo": "tc_notifications",
+          "columnsFrom": [
+            "notificationid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_order": {
+      "name": "tc_group_order",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "orderid": {
+          "name": "orderid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_order_groupid_idx": {
+          "name": "tc_group_order_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_order_orderid_idx": {
+          "name": "tc_group_order_orderid_idx",
+          "columns": [
+            {
+              "expression": "orderid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_order_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_order_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_order",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_order_groupid": {
+          "name": "fk_group_order_groupid",
+          "tableFrom": "tc_group_order",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_order_orderid": {
+          "name": "fk_group_order_orderid",
+          "tableFrom": "tc_group_order",
+          "tableTo": "tc_orders",
+          "columnsFrom": [
+            "orderid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_group_report": {
+      "name": "tc_group_report",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reportid": {
+          "name": "reportid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_group_report_groupid_idx": {
+          "name": "tc_group_report_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_group_report_reportid_idx": {
+          "name": "tc_group_report_reportid_idx",
+          "columns": [
+            {
+              "expression": "reportid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_group_report_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_group_report_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_group_report",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_report_groupid": {
+          "name": "fk_group_report_groupid",
+          "tableFrom": "tc_group_report",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_group_report_reportid": {
+          "name": "fk_group_report_reportid",
+          "tableFrom": "tc_group_report",
+          "tableTo": "tc_reports",
+          "columnsFrom": [
+            "reportid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_attribute": {
+      "name": "tc_user_attribute",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributeid": {
+          "name": "attributeid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_attribute_userid_idx": {
+          "name": "tc_user_attribute_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_attribute_attributeid_idx": {
+          "name": "tc_user_attribute_attributeid_idx",
+          "columns": [
+            {
+              "expression": "attributeid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_attribute_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_attribute_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_attribute",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_attribute_attributeid": {
+          "name": "fk_user_attribute_attributeid",
+          "tableFrom": "tc_user_attribute",
+          "tableTo": "tc_attributes",
+          "columnsFrom": [
+            "attributeid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_attribute_userid": {
+          "name": "fk_user_attribute_userid",
+          "tableFrom": "tc_user_attribute",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_calendar": {
+      "name": "tc_user_calendar",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calendarid": {
+          "name": "calendarid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_calendar_userid_idx": {
+          "name": "tc_user_calendar_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_calendar_calendarid_idx": {
+          "name": "tc_user_calendar_calendarid_idx",
+          "columns": [
+            {
+              "expression": "calendarid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_calendar_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_calendar_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_calendar",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_calendar_calendarid": {
+          "name": "fk_user_calendar_calendarid",
+          "tableFrom": "tc_user_calendar",
+          "tableTo": "tc_calendars",
+          "columnsFrom": [
+            "calendarid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_calendar_userid": {
+          "name": "fk_user_calendar_userid",
+          "tableFrom": "tc_user_calendar",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_command": {
+      "name": "tc_user_command",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "commandid": {
+          "name": "commandid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_command_userid_idx": {
+          "name": "tc_user_command_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_command_commandid_idx": {
+          "name": "tc_user_command_commandid_idx",
+          "columns": [
+            {
+              "expression": "commandid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_command_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_command_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_command",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_command_commandid": {
+          "name": "fk_user_command_commandid",
+          "tableFrom": "tc_user_command",
+          "tableTo": "tc_commands",
+          "columnsFrom": [
+            "commandid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_command_userid": {
+          "name": "fk_user_command_userid",
+          "tableFrom": "tc_user_command",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_device": {
+      "name": "tc_user_device",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "user_device_user_id": {
+          "name": "user_device_user_id",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_device_deviceid_idx": {
+          "name": "tc_user_device_deviceid_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_device_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_device_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_device",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_device_deviceid": {
+          "name": "fk_user_device_deviceid",
+          "tableFrom": "tc_user_device",
+          "tableTo": "tc_devices",
+          "columnsFrom": [
+            "deviceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_device_userid": {
+          "name": "fk_user_device_userid",
+          "tableFrom": "tc_user_device",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_driver": {
+      "name": "tc_user_driver",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "driverid": {
+          "name": "driverid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_driver_userid_idx": {
+          "name": "tc_user_driver_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_driver_driverid_idx": {
+          "name": "tc_user_driver_driverid_idx",
+          "columns": [
+            {
+              "expression": "driverid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_driver_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_driver_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_driver",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_driver_driverid": {
+          "name": "fk_user_driver_driverid",
+          "tableFrom": "tc_user_driver",
+          "tableTo": "tc_drivers",
+          "columnsFrom": [
+            "driverid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_driver_userid": {
+          "name": "fk_user_driver_userid",
+          "tableFrom": "tc_user_driver",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_geofence": {
+      "name": "tc_user_geofence",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "geofenceid": {
+          "name": "geofenceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_geofence_userid_idx": {
+          "name": "tc_user_geofence_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_geofence_geofenceid_idx": {
+          "name": "tc_user_geofence_geofenceid_idx",
+          "columns": [
+            {
+              "expression": "geofenceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_geofence_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_geofence_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_geofence",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_geofence_geofenceid": {
+          "name": "fk_user_geofence_geofenceid",
+          "tableFrom": "tc_user_geofence",
+          "tableTo": "tc_geofences",
+          "columnsFrom": [
+            "geofenceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_geofence_userid": {
+          "name": "fk_user_geofence_userid",
+          "tableFrom": "tc_user_geofence",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_group": {
+      "name": "tc_user_group",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "groupid": {
+          "name": "groupid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_group_userid_idx": {
+          "name": "tc_user_group_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_group_groupid_idx": {
+          "name": "tc_user_group_groupid_idx",
+          "columns": [
+            {
+              "expression": "groupid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_group_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_group_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_group",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_group_groupid": {
+          "name": "fk_user_group_groupid",
+          "tableFrom": "tc_user_group",
+          "tableTo": "tc_groups",
+          "columnsFrom": [
+            "groupid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_group_userid": {
+          "name": "fk_user_group_userid",
+          "tableFrom": "tc_user_group",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_maintenance": {
+      "name": "tc_user_maintenance",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "maintenanceid": {
+          "name": "maintenanceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_maintenance_userid_idx": {
+          "name": "tc_user_maintenance_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_maintenance_maintenanceid_idx": {
+          "name": "tc_user_maintenance_maintenanceid_idx",
+          "columns": [
+            {
+              "expression": "maintenanceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_maintenance_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_maintenance_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_maintenance",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_maintenance_maintenanceid": {
+          "name": "fk_user_maintenance_maintenanceid",
+          "tableFrom": "tc_user_maintenance",
+          "tableTo": "tc_maintenances",
+          "columnsFrom": [
+            "maintenanceid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_maintenance_userid": {
+          "name": "fk_user_maintenance_userid",
+          "tableFrom": "tc_user_maintenance",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_notification": {
+      "name": "tc_user_notification",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notificationid": {
+          "name": "notificationid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_notification_userid_idx": {
+          "name": "tc_user_notification_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_notification_notificationid_idx": {
+          "name": "tc_user_notification_notificationid_idx",
+          "columns": [
+            {
+              "expression": "notificationid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_notification_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_notification_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_notification",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_notification_notificationid": {
+          "name": "fk_user_notification_notificationid",
+          "tableFrom": "tc_user_notification",
+          "tableTo": "tc_notifications",
+          "columnsFrom": [
+            "notificationid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_notification_userid": {
+          "name": "fk_user_notification_userid",
+          "tableFrom": "tc_user_notification",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_order": {
+      "name": "tc_user_order",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "orderid": {
+          "name": "orderid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_order_userid_idx": {
+          "name": "tc_user_order_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_order_orderid_idx": {
+          "name": "tc_user_order_orderid_idx",
+          "columns": [
+            {
+              "expression": "orderid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_order_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_order_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_order",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_order_orderid": {
+          "name": "fk_user_order_orderid",
+          "tableFrom": "tc_user_order",
+          "tableTo": "tc_orders",
+          "columnsFrom": [
+            "orderid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_order_userid": {
+          "name": "fk_user_order_userid",
+          "tableFrom": "tc_user_order",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_point": {
+      "name": "tc_user_point",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "pointid": {
+          "name": "pointid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_point_userid_idx": {
+          "name": "tc_user_point_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_point_pointid_idx": {
+          "name": "tc_user_point_pointid_idx",
+          "columns": [
+            {
+              "expression": "pointid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_point_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_point_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_point",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_point_pointid": {
+          "name": "fk_user_point_pointid",
+          "tableFrom": "tc_user_point",
+          "tableTo": "tc_points",
+          "columnsFrom": [
+            "pointid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_point_userid": {
+          "name": "fk_user_point_userid",
+          "tableFrom": "tc_user_point",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_report": {
+      "name": "tc_user_report",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "reportid": {
+          "name": "reportid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_report_userid_idx": {
+          "name": "tc_user_report_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_report_reportid_idx": {
+          "name": "tc_user_report_reportid_idx",
+          "columns": [
+            {
+              "expression": "reportid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_report_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_report_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_report",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_report_reportid": {
+          "name": "fk_user_report_reportid",
+          "tableFrom": "tc_user_report",
+          "tableTo": "tc_reports",
+          "columnsFrom": [
+            "reportid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_report_userid": {
+          "name": "fk_user_report_userid",
+          "tableFrom": "tc_user_report",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tc_user_user": {
+      "name": "tc_user_user",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manageduserid": {
+          "name": "manageduserid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "tc_user_user_userid_idx": {
+          "name": "tc_user_user_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tc_user_user_manageduserid_idx": {
+          "name": "tc_user_user_manageduserid_idx",
+          "columns": [
+            {
+              "expression": "manageduserid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tc_user_user_tenantid_fleet_tenants_id_fk": {
+          "name": "tc_user_user_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "tc_user_user",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_user_manageduserid": {
+          "name": "fk_user_user_manageduserid",
+          "tableFrom": "tc_user_user",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "manageduserid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fk_user_user_userid": {
+          "name": "fk_user_user_userid",
+          "tableFrom": "tc_user_user",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_files": {
+      "name": "fleet_files",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "path": {
+          "name": "path",
+          "type": "varchar(256)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "contenttype": {
+          "name": "contenttype",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "content": {
+          "name": "content",
+          "type": "bytea",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updatedat": {
+          "name": "updatedat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fleet_files_tenantid_fleet_tenants_id_fk": {
+          "name": "fleet_files_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "fleet_files",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "fleet_files_pkey": {
+          "name": "fleet_files_pkey",
+          "columns": [
+            "tenantid",
+            "path"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_oidc_codes": {
+      "name": "fleet_oidc_codes",
+      "schema": "",
+      "columns": {
+        "codehash": {
+          "name": "codehash",
+          "type": "varchar(64)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "expiresat": {
+          "name": "expiresat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fleet_oidc_codes_tenantid_fleet_tenants_id_fk": {
+          "name": "fleet_oidc_codes_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "fleet_oidc_codes",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fleet_oidc_codes_userid_tc_users_id_fk": {
+          "name": "fleet_oidc_codes_userid_tc_users_id_fk",
+          "tableFrom": "fleet_oidc_codes",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_outbox": {
+      "name": "fleet_outbox",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "fleet_outbox_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "payload": {
+          "name": "payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdat": {
+          "name": "createdat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nextattemptat": {
+          "name": "nextattemptat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "lasterror": {
+          "name": "lasterror",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "fleet_outbox_nextattemptat_idx": {
+          "name": "fleet_outbox_nextattemptat_idx",
+          "columns": [
+            {
+              "expression": "nextattemptat",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_position_inbox": {
+      "name": "fleet_position_inbox",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "fleet_position_inbox_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "deviceid": {
+          "name": "deviceid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "protocol": {
+          "name": "protocol",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "payload": {
+          "name": "payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "createdat": {
+          "name": "createdat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "fleet_position_inbox_deviceid_id_idx": {
+          "name": "fleet_position_inbox_deviceid_id_idx",
+          "columns": [
+            {
+              "expression": "deviceid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_rate_limits": {
+      "name": "fleet_rate_limits",
+      "schema": "",
+      "columns": {
+        "key": {
+          "name": "key",
+          "type": "varchar(160)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "windowend": {
+          "name": "windowend",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "count": {
+          "name": "count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {
+        "fleet_rate_limits_windowend_idx": {
+          "name": "fleet_rate_limits_windowend_idx",
+          "columns": [
+            {
+              "expression": "windowend",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_request_counts": {
+      "name": "fleet_request_counts",
+      "schema": "",
+      "columns": {
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "nullif(current_setting('fleet.tenant_id', true), '')::bigint"
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "day": {
+          "name": "day",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "requests": {
+          "name": "requests",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fleet_request_counts_tenantid_fleet_tenants_id_fk": {
+          "name": "fleet_request_counts_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "fleet_request_counts",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "fleet_request_counts_pkey": {
+          "name": "fleet_request_counts_pkey",
+          "columns": [
+            "tenantid",
+            "userid",
+            "day"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_sessions": {
+      "name": "fleet_sessions",
+      "schema": "",
+      "columns": {
+        "idhash": {
+          "name": "idhash",
+          "type": "varchar(64)",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "userid": {
+          "name": "userid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "tenantid": {
+          "name": "tenantid",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "createdat": {
+          "name": "createdat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "expiresat": {
+          "name": "expiresat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "remoteaddress": {
+          "name": "remoteaddress",
+          "type": "varchar(48)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "fleet_sessions_expiresat_idx": {
+          "name": "fleet_sessions_expiresat_idx",
+          "columns": [
+            {
+              "expression": "expiresat",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "fleet_sessions_userid_idx": {
+          "name": "fleet_sessions_userid_idx",
+          "columns": [
+            {
+              "expression": "userid",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "fleet_sessions_userid_tc_users_id_fk": {
+          "name": "fleet_sessions_userid_tc_users_id_fk",
+          "tableFrom": "fleet_sessions",
+          "tableTo": "tc_users",
+          "columnsFrom": [
+            "userid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "fleet_sessions_tenantid_fleet_tenants_id_fk": {
+          "name": "fleet_sessions_tenantid_fleet_tenants_id_fk",
+          "tableFrom": "fleet_sessions",
+          "tableTo": "fleet_tenants",
+          "columnsFrom": [
+            "tenantid"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.fleet_tenants": {
+      "name": "fleet_tenants",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "bigint",
+          "primaryKey": true,
+          "notNull": true,
+          "identity": {
+            "type": "byDefault",
+            "name": "fleet_tenants_id_seq",
+            "schema": "public",
+            "increment": "1",
+            "startWith": "1",
+            "minValue": "1",
+            "maxValue": "9223372036854775807",
+            "cache": "1",
+            "cycle": false
+          }
+        },
+        "name": {
+          "name": "name",
+          "type": "varchar(128)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "disabled": {
+          "name": "disabled",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "attributes": {
+          "name": "attributes",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        },
+        "createdat": {
+          "name": "createdat",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

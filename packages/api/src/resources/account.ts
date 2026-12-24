@@ -1,5 +1,6 @@
 // Ported from Traccar (https://github.com/traccar/traccar), Copyright 2021 - 2026 Anton Tananaev (anton@traccar.org),
 // Apache License 2.0. Modified: rewritten in TypeScript, with tenants.
+import { sql } from 'drizzle-orm';
 import { Keys } from '../config/index';
 import type { RequestContext } from '../context';
 import { ApiException, HttpException, NullPointerException, SecurityException } from '../errors';
@@ -11,6 +12,7 @@ import { empty, entities, jsonText, noContent } from '../reply';
 import { FORM_TYPE, type Route } from '../route';
 import { and, equals, ownedBy } from '../storage/index';
 import { userLanguage } from '../user-settings';
+import { markVerified } from '../auth/login';
 import { applyPassword, savePassword } from './users';
 
 const FORM = [FORM_TYPE];
@@ -46,6 +48,9 @@ async function updatePassword(context: RequestContext): Promise<Response> {
     user.password = form.string('password');
     await applyPassword(user);
     await savePassword(storage, user);
+    // The link came by mail. Whoever used the account until now has to sign in again.
+    await markVerified(storage, user.id);
+    await storage.execute(sql`DELETE FROM fleet_sessions WHERE userid = ${user.id}`);
     return empty();
   });
 }

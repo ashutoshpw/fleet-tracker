@@ -3,7 +3,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { type Config, Keys } from '../config/index';
-import { ApiException, CodeRequiredException, NullPointerException, SecurityException } from '../errors';
+import { ApiException, CodeRequiredException, NullPointerException, SecurityException, UnverifiedEmailException } from '../errors';
 import { create, User } from '../model/index';
 import { serviceAccount } from '../permissions';
 import { equals, type Storage } from '../storage/index';
@@ -32,6 +32,11 @@ export function setUserDefaults(user: User, config: Config): void {
   if (days > 0) {
     user.expirationTime = new Date(Date.now() + days * 86_400_000);
   }
+}
+
+/** Remembers that the email belongs to this user. */
+export async function markVerified(storage: Storage, userId: number): Promise<void> {
+  await storage.execute(sql`UPDATE tc_users SET emailverified = true WHERE id = ${userId}`);
 }
 
 function sameText(first: string, second: string): boolean {
@@ -151,7 +156,13 @@ export class LoginService {
       setUserDefaults(user, this.config);
       if (administrator !== null) user.administrator = administrator;
       user = await this.placement.addUser(user);
+      await markVerified(this.storage, user.id);
     } else {
+      // Registration doesn't check the email, so in saas mode the account may be a trap that a stranger has set up.
+      if (this.config.mode === 'saas' && !user.emailVerified && user.hashedPassword !== null) {
+        throw new UnverifiedEmailException();
+      }
+      if (!user.emailVerified) await markVerified(this.storage, user.id);
       const roleChanged = administrator !== null && user.fixedEmail && user.administrator !== administrator;
       const nameChanged = name !== null && name !== user.name;
       if (roleChanged || nameChanged) {

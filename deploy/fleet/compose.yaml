@@ -1,0 +1,50 @@
+# The Fleet server on a Linux VM, behind Cloudflare Tunnel. Nothing is open on the VM's public address.
+#
+#   cp .env.example .env     fill it in
+#   docker compose up -d
+#
+# Hardware trackers need open ports:   -f compose.yaml -f compose.devices.yaml
+# Everything on one machine:           -f compose.yaml -f compose.self-host.yaml
+# See docs-internal/guides/deploy.md.
+
+name: fleet
+
+services:
+  server:
+    image: ghcr.io/ashutoshpw/fleet-server:${FLEET_VERSION:-latest}
+    build:
+      context: ../..
+      dockerfile: crates/server/Dockerfile
+    restart: unless-stopped
+    # Finishes the positions that are under way.
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      MEDIA_PATH: /data/media
+      # A device gets its answer only once its position is safe in the database.
+      SERVER_DELAY_ACKNOWLEDGEMENT: ${SERVER_DELAY_ACKNOWLEDGEMENT:-true}
+      FLEET_LOG_FORMAT: ${FLEET_LOG_FORMAT:-json}
+    volumes:
+      - media:/data
+    ports:
+      # Only on the VM itself. cloudflared reaches the server as http://server:8082 and http://server:5055.
+      - "127.0.0.1:${FLEET_WEB_PORT:-8082}:8082"
+      - "127.0.0.1:${FLEET_OSMAND_PORT:-5055}:5055"
+    logging: &logging
+      driver: json-file
+      options: { max-size: 20m, max-file: "5" }
+
+  cloudflared:
+    image: cloudflare/cloudflared:${CLOUDFLARED_VERSION:-2026.12.2}
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on:
+      server:
+        condition: service_healthy
+    logging: *logging
+
+volumes:
+  media:

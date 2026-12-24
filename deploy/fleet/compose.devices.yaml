@@ -1,0 +1,13 @@
+# Opens ports for hardware trackers that speak raw TCP or UDP. They can't pass through Cloudflare Tunnel on the free
+# plan, so this needs a machine with a public address.
+#
+#   docker compose -f compose.yaml -f compose.devices.yaml up -d
+#
+# Name the protocols in .env (PROTOCOLS_ENABLE=gt06,teltonika) and publish their ports (DEVICE_PORTS). Every published
+# port starts a proxy process, so publish only what you use.
+
+services:
+  server:
+    ports:
+      - "${DEVICE_PORTS:?Set DEVICE_PORTS in .env, for example 5023 or 5000-5030}:${DEVICE_PORTS}/tcp"
+      - "${DEVICE_PORTS}:${DEVICE_PORTS}/udp"

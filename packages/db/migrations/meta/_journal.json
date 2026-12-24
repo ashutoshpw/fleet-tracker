@@ -15,6 +15,13 @@
       "when": 1798123050077,
       "tag": "0001_tenancy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798134783761,
+      "tag": "0002_email_verified",
+      "breakpoints": true
     }
   ]
 }

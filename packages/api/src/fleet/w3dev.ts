@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import type { Config } from '../config/index';
 import type { RequestContext } from '../context';
-import { SecurityException } from '../errors';
+import { SecurityException, UnverifiedEmailException } from '../errors';
 import { errorText } from '../logger';
 import { User } from '../model/index';
 import { redirect } from '../reply';
@@ -24,7 +24,7 @@ function stateCookie(config: Config, value: string, maxAge: number): string {
 }
 
 /** Sends the visitor back to the sign-in page, which explains the reason. */
-function failed(config: Config, reason: 'disabled' | 'state' | 'exchange' | 'refused'): Response {
+function failed(config: Config, reason: 'disabled' | 'state' | 'exchange' | 'refused' | 'unverified'): Response {
   const response = redirect(`${config.webUrl}/login?error=w3dev_${reason}`);
   response.headers.append('Set-Cookie', stateCookie(config, '', 0));
   return response;
@@ -90,6 +90,7 @@ async function finishLogin(context: RequestContext): Promise<Response> {
       return login.byIdentity(email, known ? null : name, null);
     }));
   } catch (error) {
+    if (error instanceof UnverifiedEmailException) return failed(config, 'unverified');
     if (error instanceof SecurityException) return failed(config, 'refused');
     throw error;
   }
