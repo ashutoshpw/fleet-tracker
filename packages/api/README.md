@@ -68,7 +68,18 @@ Throw the errors in `src/errors.ts`. Clients see the Java class name in front of
 
 ## Notifications
 
-`createApp({ sendNotification })` takes the function that delivers a test message or an announcement (`src/notifications.ts`). The default knows `mail`, `web` and `command`.
+`src/notificators/` delivers one message to one user: mail, browsers, SMS (HTTP or AWS SNS), Firebase, Traccar's push
+service, Telegram, WhatsApp and Pushover. The endpoints that test a channel and send announcements use it through
+`sendNotification`, which `createApp()` can replace. `packages/jobs` uses `deliver()` for events.
+
+A `DeliveryException` says with `temporary` whether another try can help. Unlike Traccar, a refusal by Telegram or
+Pushover is an error too.
+
+## Reports
+
+`src/reports/` holds every report as JSON and as an Excel file. `excel/layouts.json` has the look of Traccar's templates;
+`excel/build-layouts.ts` makes it. `REPORT_EXCEL_ENABLED=true` switches Excel on, as in Traccar. A report by mail becomes a
+`fleet/report.mail.requested` event in `fleet_outbox`, which `packages/jobs` answers.
 
 ## Fleet endpoints
 
@@ -99,6 +110,10 @@ The first person to register becomes administrator of the first tenant and platf
 - `GET /session/{id}` for an unknown user keeps the session. Traccar signs the caller out before it fails.
 - Orders that change with every start of Traccar are fixed here: attribute columns of the CSV export, notificators and
   the short names at the end of `server/timezones`.
+- Excel reports give every device a sheet of its own. Traccar writes devices with the same name over each other, except in the
+  route report. Without any device Fleet writes one empty sheet; Traccar's file then cannot be opened.
+- With a wildcard in `Accept`, reports are JSON. Traccar picks JSON or Excel at each start.
+- Years in Excel files are those of the week, as in Traccar's templates: December 28, 2025 reads `2026-12-28`.
 - A calendar's data is only checked for the outline of an iCalendar file.
 
 ## Tests

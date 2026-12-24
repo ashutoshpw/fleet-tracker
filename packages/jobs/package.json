@@ -1,0 +1,29 @@
+{
+  "name": "@fleet/jobs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts",
+    "./next": "./src/next.ts"
+  },
+  "scripts": {
+    "dev": "bun src/dev.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fleet/api": "workspace:*",
+    "@fleet/db": "workspace:*",
+    "drizzle-orm": "0.45.4",
+    "inngest": "4.28.1"
+  },
+  "devDependencies": {
+    "@inngest/test": "1.0.0",
+    "@types/bun": "^1.5.0",
+    "@types/pg": "8.23.1",
+    "pg": "8.23.1",
+    "typescript": "7.1.2"
+  }
+}

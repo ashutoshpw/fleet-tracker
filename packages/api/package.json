@@ -8,8 +8,10 @@
     ".": "./src/index.ts",
     "./context": "./src/context.ts",
     "./config": "./src/config/index.ts",
+    "./jobs": "./src/for-jobs.ts",
     "./mail": "./src/mail/index.ts",
     "./models": "./src/model/index.ts",
+    "./notificators": "./src/notificators/index.ts",
     "./storage": "./src/storage/index.ts"
   },
   "scripts": {
@@ -22,11 +24,13 @@
     "drizzle-orm": "0.45.4",
     "fflate": "^0.8.4",
     "hono": "^5.0.5",
-    "ldapts": "^9.3.11"
+    "ldapts": "^9.3.11",
+    "undici": "^7.0.0"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
     "@types/pg": "8.23.1",
+    "exceljs": "4.4.0",
     "pg": "8.23.1",
     "typescript": "7.1.2"
   }

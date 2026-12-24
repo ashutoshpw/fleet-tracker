@@ -8,7 +8,7 @@ import type { Services } from './context';
 import { dispatch, errorResponse, httpError } from './dispatch';
 import { createLogger, errorText } from './logger';
 import { createMailer } from './mail/index';
-import { sendBasicNotification } from './notifications';
+import { sendNotification } from './notificators/index';
 import type { Route } from './route';
 import { routes } from './routes';
 import { ServerClient } from './server-client';
@@ -56,7 +56,7 @@ export function createServices(dependencies: AppDependencies): Services {
     server: dependencies.server ?? ServerClient.fromConfig(config),
     tokens: new TokenManager(crypto),
     oidc: new OidcSessionManager(config, crypto),
-    sendNotification: dependencies.sendNotification ?? sendBasicNotification,
+    sendNotification: dependencies.sendNotification ?? sendNotification,
     waitUntil: dependencies.waitUntil ?? ((promise) => {
       promise.catch((error: unknown) => logger.warn('Background task failed', { error: errorText(error) }));
     }),
