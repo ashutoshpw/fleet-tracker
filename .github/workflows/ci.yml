@@ -27,7 +27,6 @@ jobs:
         working-directory: deploy/traccar
     env:
       POSTGRES_PASSWORD: ci-only-not-a-secret
-      DEVICE_PORTS: 5055-5056
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config -q
