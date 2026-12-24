@@ -52,7 +52,7 @@ Fleet needs all of these for the full product.
 | `NOTIFICATOR_FIREBASE_SERVICE_ACCOUNT` | Push to phones. Add `firebase`. | Firebase console, service account as JSON | yes | yes |
 | `NOTIFICATOR_TRACCAR_KEY` | Push through Traccar's own apps. Add `traccar`. | traccar.org account | yes | yes |
 | `NOTIFICATOR_PUSHOVER_TOKEN`, `NOTIFICATOR_PUSHOVER_USER` | Pushover. Add `pushover`. | pushover.net | yes | |
-| `OPENID_CLIENT_ID`, `OPENID_CLIENT_SECRET`, `OPENID_ISSUER_URL` | Sign-in through any OpenID provider | The provider | yes | |
+| `OPENID_CLIENT_ID`, `OPENID_CLIENT_SECRET`, `OPENID_ISSUER_URL` | Sign-in through an OpenID provider that checks the email addresses of its users | The provider | yes | |
 | `LDAP_URL` and the other `LDAP_*` keys of Traccar | Sign-in through LDAP | Your directory | yes | |
 
 ## Choices
