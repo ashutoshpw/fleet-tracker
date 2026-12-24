@@ -125,7 +125,9 @@ describe.skipIf(!available)('settings with a real server', () => {
     await actor.type(await screen.findByRole('searchbox'), name);
     const row = (await screen.findByText(name)).closest('tr')!;
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+    await actor.click(
+      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+    );
     await waitFor(() => expect(screen.queryAllByText(name).length).toBe(0));
     expect(messages()).toEqual([]);
   };
@@ -295,7 +297,9 @@ describe.skipIf(!available)('settings with a real server', () => {
       const link = screen.getByLabelText<HTMLInputElement>('Link');
       await waitFor(() => expect(link.value).toContain('/?token='));
       await actor.click(button('Remove'));
-      await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+      await actor.click(
+        within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+      );
       await waitFor(() => expect(link.value).toBe(''));
     }
     expect(messages()).toEqual([]);
@@ -372,7 +376,9 @@ describe.skipIf(!available)('settings with a real server', () => {
     await actor.upload(input, new File(['x'], name));
     const row = (await screen.findByText(name)).closest('li')!;
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+    await actor.click(
+      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+    );
     await waitFor(() => expect(screen.queryAllByText(name).length).toBe(0));
     await save(actor);
 
@@ -404,7 +410,7 @@ describe.skipIf(!available)('settings with a real server', () => {
     await open('/settings/tenants', <TenantsPage />);
     const row = (await screen.findByText(stamp)).closest('tr')!;
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    const dialog = within(screen.getByRole('dialog'));
+    const dialog = within(await screen.findByRole('dialog'));
     await actor.type(dialog.getByLabelText(/to confirm$/), stamp);
     await actor.click(dialog.getByRole('button', { name: 'Remove' }));
     await waitFor(() => expect(screen.queryAllByText(stamp).length).toBe(0));
