@@ -1,0 +1,59 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "kenji",
+  "protocolClass": "KenjiProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/KenjiProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "KenjiProtocolDecoder": [
+      "kenji"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "KenjiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "KenjiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "KenjiProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": ">C800000,M005004,O0000,I0002,D124057,A,S3137.2783,W05830.2978,T000.0,H254.3,Y240116,G06*17"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2016-01-24T12:40:57.000Z",
+              "fixTimeMs": 1453639257000,
+              "valid": true,
+              "latitude": -31.62131,
+              "longitude": -58.50496
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/KenjiProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

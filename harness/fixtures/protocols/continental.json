@@ -1,0 +1,177 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "continental",
+  "protocolClass": "ContinentalProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ContinentalProtocolDecoder": [
+      "continental"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ContinentalProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ContinentalProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ContinentalProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5356003216001eb48505025b4001e90f7f18ce0f00522200400001015b4001e9000e820100000c24000100014e0400736a7a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2018-07-06T23:57:29.000Z",
+              "fixTimeMs": 1530921449000,
+              "valid": true,
+              "latitude": -23.46609,
+              "longitude": -46.54497
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ContinentalProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ContinentalProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ContinentalProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5356002a1100003039030243a68b5700feb5ab00fd715f012700000143a68b57000e000000000c2f00000130"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2005-12-19T10:28:39.000Z",
+              "fixTimeMs": 1134988119000,
+              "valid": true,
+              "latitude": -23.49027,
+              "longitude": -46.55138
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ContinentalProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ContinentalProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ContinentalProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5356002a0d0010a12403025a9ea47f00feb48400fd6e63000c0000015a9ea480000e000100000c000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ContinentalProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ContinentalProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ContinentalProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5356002a0d0010a1240302581b944100febed800fd9fa30139001300581c73fa000e000000000d000001"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java",
+        "line": 25
+      }
+    }
+  ]
+}

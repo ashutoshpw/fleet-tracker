@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "motor",
+  "protocolClass": "MotorProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MotorProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "MotorProtocolDecoder": [
+      "motor"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MotorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MotorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MotorProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "341200007E7E00007E7E020301803955352401161766210162090501010108191625132655351234567F12345F"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MotorProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

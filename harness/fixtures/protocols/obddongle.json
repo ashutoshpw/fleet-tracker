@@ -1,0 +1,92 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "obddongle",
+  "protocolClass": "ObdDongleProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ObdDongleProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ObdDongleProtocolDecoder": [
+      "obddongle"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ObdDongleProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ObdDongleProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ObdDongleProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "55550003383634383637303232353131303135010009010011023402010201abaaaa"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ObdDongleProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ObdDongleProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ObdDongleProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ObdDongleProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5555000338363438363730323235313130313503000100010355aabbcc184f1abc614e21c1fa08712a84abaaaa"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-07-18T20:49:16.000Z",
+              "fixTimeMs": 1437252556000,
+              "valid": true,
+              "latitude": 22.12346,
+              "longitude": -123.45678
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ObdDongleProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

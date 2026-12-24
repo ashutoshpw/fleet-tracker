@@ -1,0 +1,363 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "cityeasy",
+  "protocolClass": "CityeasyProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/CityeasyProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "CityeasyProtocolDecoder": [
+      "cityeasy"
+    ],
+    "CityeasyProtocolEncoder": [
+      "cityeasy"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545400853575570249020100033b3430342c34352c31303638312c31313632312c33352c31303638312c31313632322c32332c31303638312c32383938332c32332c31303638312c31313632332c32312c31303638312c32333338312c31372c31303638312c32323538332c31372c31303638312c32363434312c31330000000d352e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "54540019357557024902010002520704100000000bbe700d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5454001735755702490201434a01000000000c24280d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545400153520000000000100010000000111000d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "54540019357557024902000002520704300000000376390d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5454006135200000000001000332303134313131303039353430392c412c342c4e2c32322e3533373232382c452c3131342e3032323737342c302e312c312e392c35302e363b3436302c302c31303137332c343635322c34310000000b63130d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-11-10T09:54:09.000Z",
+              "fixTimeMs": 1415613249000,
+              "valid": true,
+              "latitude": 22.53723,
+              "longitude": 114.02277
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5454006135200000000001000432303134313131303039353330362c412c352c4e2c32322e3533373233352c452c3131342e3032323838312c302e322c312e362c35342e313b3436302c302c31303137332c343635322c343100000045ec620d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CityeasyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5454009035755702490200000332303135303732393033303834352c412c362c4e2c31322e3833353735362c452c37372e3638373039362c302e332c312e322c3931302e303b3430342c34352c31303638312c31313632312c34332c31303638312c31313632332c32312c31303638312c32323538332c32302c31303638312c32333338312c31380000000267370d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 8,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "CityeasyProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "CityeasyProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CityeasyProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setTimezone"
+          },
+          "attributes": [
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+6"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "5353001100080001680000000b60820d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CityeasyProtocolEncoderTest.java",
+        "line": 19
+      }
+    }
+  ]
+}

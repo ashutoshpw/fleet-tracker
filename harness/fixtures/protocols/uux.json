@@ -1,0 +1,122 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "uux",
+  "protocolClass": "UuxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/UuxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "UuxProtocolDecoder": [
+      "uux"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "UuxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "UuxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "UuxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81910b01ff"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/UuxProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "UuxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "UuxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "UuxProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81910c5a9031395533443630363631051e061a1e07397079712a000000000000413133333135332e333939304e30333531322e393837324530303031303030303000000200000000001f303036323236303030303030303030300000ffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/UuxProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "UuxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "UuxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "UuxProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81918c2d9e31395533443630363631041c0c16043030313030300007000000000000000000000000000000000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/UuxProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "jido",
+  "protocolClass": "JidoProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/JidoProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "JidoProtocolDecoder": [
+      "jido"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JidoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JidoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JidoProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "*12345678910101000,01,A,130517,160435,1820.5845,N,07833.2478,E,20,0,067,045,05,28,26,1,075,Y,1,0000,0000,0000,59"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JidoProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JidoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JidoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JidoProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "*12345678910101000,03,130517,160435,1820.5845,N,07833.2478,E,1,58"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JidoProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

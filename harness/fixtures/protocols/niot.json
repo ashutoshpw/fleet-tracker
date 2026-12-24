@@ -1,0 +1,133 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "niot",
+  "protocolClass": "NiotProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NiotProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "NiotProtocolDecoder": [
+      "niot"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NiotProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NiotProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NiotProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "585880004c08675430347318522007161451458024b28003f566ee00000328f8000748217ffc500729007a280000000000160001383932353430323130363431363738373136323100050002004e00570d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2020-07-16T14:51:45.000Z",
+              "fixTimeMs": 1594911105000,
+              "valid": true,
+              "latitude": -1.33611,
+              "longitude": 36.89684
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NiotProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NiotProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NiotProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NiotProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "585880004c08675430355777182005201100468024121b03f390ba00000105f8000b8d207ffc5f0f290084500000000000160001383932353430323130363431363839323430303700050002004e55940d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NiotProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NiotProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NiotProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NiotProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "585880004c08640460465310081912101835080011679303c1e18f00400085f8014fbed87ffc4d15290085501a28000000160001383932353430323131313431323931333238343200050002004e55b40d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NiotProtocolDecoderTest.java",
+        "line": 21
+      }
+    }
+  ]
+}

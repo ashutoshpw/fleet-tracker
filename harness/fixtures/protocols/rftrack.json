@@ -1,0 +1,95 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "rftrack",
+  "protocolClass": "RfTrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RfTrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RfTrackProtocolDecoder": [
+      "rftrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RfTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RfTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RfTrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RfTrackProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RfTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RfTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RfTrackProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/deviceDataUpload.do",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "gsm={\"n\":0,\"b\":[{\"l\":6166,\"b\":19,\"c\":21423},{\"l\":6166,\"b\":18,\"c\":21416},{\"l\":6166,\"b\":17,\"c\":21383},{\"l\":6166,\"b\":13,\"c\":21422},{\"l\":6166,\"b\":13,\"c\":21435},{\"l\":6169,\"b\":11,\"c\":21311}],\"c\":460}&wifi=[{\"l\":-49,\"t\":\"lianqin20\",\"m\":\"30-B4-9E-DD-F8-2D\"}]&mt=1073709094&i=358477047125172&gps={\"a\":30.0,\"y\":31.251563,\"s\":4,\"t\":1589764496654,\"z\":0.0,\"x\":121.360346}&dbm=-53&td=1589720501123&rc=0&bar=1001.85065&u_ids=[8441644.1,53036.1]&t=1589764500713&bat=12380&v=T2.142.2_2.0_R03&i_ids=[4247328.1,53036.1,10522408.1]&idt=140736414711817&id=39163",
+          "hex": "67736d3d7b226e223a302c2262223a5b7b226c223a363136362c2262223a31392c2263223a32313432337d2c7b226c223a363136362c2262223a31382c2263223a32313431367d2c7b226c223a363136362c2262223a31372c2263223a32313338337d2c7b226c223a363136362c2262223a31332c2263223a32313432327d2c7b226c223a363136362c2262223a31332c2263223a32313433357d2c7b226c223a363136392c2262223a31312c2263223a32313331317d5d2c2263223a3436307d26776966693d5b7b226c223a2d34392c2274223a226c69616e71696e3230222c226d223a2233302d42342d39452d44442d46382d3244227d5d266d743d3130373337303930393426693d333538343737303437313235313732266770733d7b2261223a33302e302c2279223a33312e3235313536332c2273223a342c2274223a313538393736343439363635342c227a223a302e302c2278223a3132312e3336303334367d2664626d3d2d35332674643d313538393732303530313132332672633d30266261723d313030312e383530363526755f6964733d5b383434313634342e312c35333033362e315d26743d31353839373634353030373133266261743d313233383026763d54322e3134322e325f322e305f52303326695f6964733d5b343234373332382e312c35333033362e312c31303532323430382e315d266964743d3134303733363431343731313831372669643d3339313633"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RfTrackProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

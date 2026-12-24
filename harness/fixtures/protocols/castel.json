@@ -1,0 +1,1975 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "castel",
+  "protocolClass": "CastelProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/CastelProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "CastelProtocolDecoder": [
+      "castel"
+    ],
+    "CastelProtocolEncoder": [
+      "castel"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40407100043231384c31454332303235303030303032000000400256ad2f697eb22f69af2d2f0184550000d81c0000c60004020400213d294b1d00831d0f000d05210b210c210d210f212f21332143214621472149214a21672101115a594908790b62613f0a24190d01820000b84b0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40407400043231384c314543323032353030303030310000004002d2353b698f3d3b6944234701105900001b780300b907000204002131274b1f00831d14000d05210b210c210d210f2110212f213c214321462149219d21a62101145a170403091c26012983021c120fbd005d4603000a010d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40406600043233344c53413230323430303030303400000000401f00581d0000929bda67f5c0db6700000000280000000000000000000082000000002ec71500002c0114031907112f4c9fd604887472180000b004ff10000200ff00210002003c00d5210d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "battery",
+                "keyRef": "Position.KEY_BATTERY",
+                "value": 0.6,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40406600043231334744533230323130303030353200000000400701000000cee93667d0e93667000000000000000000000000000000020400003e00400000001c010f0b18061b134c96d604106e7218000000000302010900000000011602000000f39a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040660004542d3233344c2d54455354313233343536000000401f000e000000255c03674f5c0367eb7d0000000000000000000000000002040000002ec71e000036011e0918080c282497d604a86c7218000000000310000200ff0021000200820109bf0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40404700043231335732303139303033353400000000000000400bbe723a5def723a5d000000000000000000000000000000000000030100011900030001012603030145c90d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "dtcs",
+                "keyRef": "Position.KEY_DTCS",
+                "value": "P0326",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40404500033231334c323031373030303432320000000000004006e1ad205bf1ad205b48510f000000000050160000000000020400053f007c000083040001511346160d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "dtcs",
+                "keyRef": "Position.KEY_DTCS",
+                "value": "P1351",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40403a00043231334744503230313830323133343300000000a002000001000001012011004d414c43333831434d4b4d353637313438c8fc0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "MALC381CMKM567148",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404043000432313357503230313830303138323400000000004005f064d95c8365d95c9f2f0100c50200004006000000000000040003440068000000000100f3660d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40403a00043231335750323031373030363135360000000000a00200000100000101201100344a474446364545374a4230373632363056ff0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040560004323133474c3230313630303033363400000000004002a122a05a5423a05abe0f2a000000000007f1f90014000000040001640011170003001e000505210b210c210d210f2101062b58ef02001a25950d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404057000431303031313132353239393837000000000000004002c1f06952f0f169529c9111000000000069830000470000000400036401014c01030078000505210c210d210f21102101073be8030064280aeb930d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405f000536303331353030303335313200000000000000004001040212102a2f72b29302a0af8512b40787018e000000000043e4ae000000007ca0f7224d5049503632305f56312e312e30004d5049502d3632302056322e300072140d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24245000363137313135313243333133360000000000000040011b011207133ac49a390464514a15000000008e480c00000917000000000000ffafffaf00010000ffff7800ffffffffffffff003c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40408200033231334c32303137303031313039000000000000100136477b5964477b590400000000000000dc410f000000000204000709207910008304011c07110e110dd41a160714a95a0f00001e058c4944442d3231334c2056312e312e3120323031372d30352d3038004944442d3231334c2056312e312e300000006da10d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40408200033231334c323031373030303131370000000000001001000c6759a10d67590a9e1200000000000e3e0000000000020000000e4e791c000004010d0711060515083017086cd1181f000040067d4944442d3231334c2056312e312e3120323031372d30352d3038004944442d3231334c2056312e312e3000000066e30d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404043000432313345503230313630303035383500000000004006a2021d5810031d58ae940400da050000f6040000070000000400076401680000000001001bd20d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040d0000432313345503230313630303035383500000000001001831c1c58b1fc1c58ae94040012220000f60400005800000000000763016800008484004944445f3231335730315f532056312e302e37004944445f3231335730315f482056312e302e370032000110021003100410051006100710081009100a100b100c100d100e1011100111021103110411051106110711011202120312041201130213031301160216011701180218011b011c011d011e011f021f031f041f051f061f071f0121022101260127012861780d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 82
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404029000432313345503230313630303035383500000000009001ffffffff0000b4fc1c582b6e0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 85
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40406000043231334550323031363030303538350000000000400708000000831c1c58f4fb1c58ae94040012220000f604000058000000200007630168000084c401040b10090c3532db3f07f07f7520090100000101010e00000000c7920d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404042000432313345503230313630303035383500000000001002831c1c58b7fc1c58ae94040012220000f604000058000000000007630168000084840072a20d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040d0000432313345503230313630303035383500000000001001831c1c5805fe1c58ae94040012220000f60400005800000000000763016800008484004944445f3231335730315f532056312e302e37004944445f3231335730315f482056312e302e370032000110021003100410051006100710081009100a100b100c100d100e1011100111021103110411051106110711011202120312041201130213031301160216011701180218011b011c011d011e011f021f031f041f051f061f071f012102210126012701284eb10d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 95
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405700043231334e583230313630303131373700000000004002c458ce572159ce57a9e2020082030000500c00000f0000000400036401240e0403023c000505210c210d210f21102101075b14030121330269430d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 98
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40407800043231334e583230313630303131373700000000004004fa52ce574b53ce57cad1020041020000050c00000d0000000400036401240b0503001b042105210c210d210f211021112113211c211f212121232124212c212d213021312133213e2141214221452149214a214c214f215021384e0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 102
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040a600043231334e583230313630303131373700000000004005fa52ce575053ce57cad102006b020000050c00000d0000000400036401240b050300001b042105210c210d210f211021112113211c211f212121232124212c212d213021312133213e2141214221452149214a214c214f215021015bd604301f500600000653000000bc0bffff78250000ff2d98642401000f8080e038000f0f0000000000000077b10d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 105
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40404300043231334e583230313630303131373700000000004006fa52ce574e53ce57cad1020053020000050c00000d0000000400036401240b0503000000feec0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 109
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40403600043231334e583230313630303033343600000000004009ad31a457050810061a35b29bf80ae6da83180300320bbe32580d0a40403600043231334e583230313630303033343600000000004009ad31a457050810061a35b29bf80ae6da83180300320bbe32580d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 113
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040d400043535333133350000000000000000000000000000100196d499574bd899570000000000000000010000000000000000000000002410000000004944445f3231334730325f532056322e332e345f4e004944445f3231334730325f482056322e332e345f4e0032000110021003100410051006100710081009100a100b100c100d100e1011100111021103110411051106110711011202120312041201130213031301160216011701180218011b011c011d011e011f021f031f041f051f061f071f012102210126012701285b410d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 117
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24243f00676e6768656636313031313132393030313734002001840d0000d2deb556020602100b35360456cf09e6ebac0200000000030000000001abc10d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 120
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24243f00676e6768656636313031313132393030313734002001840d000000dfb556020602100b36298256cf0956ebac020000990c7f0000000001b4830d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 124
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040590004313030303030303030303800000000000000000040010072f53f56c25240560000000078b00900000000009c3100000000030100011900030001090b0f080106c04fe40b4037310c0060e001ff018d01e05e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 128
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405900043231334e5832303135303030303336000000000040010073dd735600df7356b9220000270b000000000000000000000400000000240e03000201120c0f0a19050c1e5808ca35530dd902540d9c010000e5300d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 132
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404055000431303031313132353239393837000000000000001002c1f0695230086a529c911100000000000f890000a60500000000036301014cff000001190a0d0539191480d60488c5721800000000bf8a640d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 136
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40406000043130303131313235323939383700000000000000400705000000c1f0695249f469529c9111000000000069830000d80040000400036401014c04030001190a0d04201e1480d60488c5721800000000af0101060f000f00ea1e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 140
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404057000431303031313132353239393837000000000000004002c1f06952f0f169529c9111000000000069830000470000000400036401014c01030078000505210c210d210f21102101073be8030064280aeb930d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 144
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405900043130303131313235323939383700000000000000400101c1f06952e7f069529c9111000000000069830000070000000400036401014c00030001190a0d0412041480d60488c57218000000009f01e803ed9a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 148
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040b9000431303031313132353239393837000000000000004005c1f069521bf169529c9111000000000069830000130000000400036401014c0003000022032104210521062107210c210d210e210f2110211121132115211c211f21212124212e212f2130213121322133213c214221432144214521472149214a214c214d214e210100643b6232e803003e64280a3c24fe00010e010f00d5805a483c640000000000010000e02e000000066400000500000000a7710d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 152
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404043000431303031313132353239393837000000000000004006c1f0695209f169529c91110000000000698300000d0000000400036401014c00030000009af40d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 156
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404086000431303031313132353239393837000000000000004004c1f0695200f169529c91110000000000698300000d0000000400036401014c00030022032104210521062107210c210d210e210f2110211121132115211c211f21212124212e212f2130213121322133213c214221432144214521472149214a214c214d214e219ae90d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 160
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40407f000431303031313132353239393837000000000000001001c1f06952fdf069529c91110000000000698300000c0000000000036401014c00030001190a0d04121a1480d60488c5721800000000af4944445f3231364730325f532056312e322e31004944445f3231364730325f482056312e322e31000000df640d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 163
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404044000c3631313135303030303935360000000000000000420600011e0a0f0b1312864fcd08c07a13030100640acf000004000a000000000000007ba083a66ad80d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 167
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405c000c363131313530303030393536000000000000000040011c0a0f0e362dca53cd0860831303000000000300000000ff000000000000007ba083a650542d3639305f56312e312e320050542d3639302056312e32008a020d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 171
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040450004323132474c31313433303035303033000000000040082ca89b55a6a99b555c57000000000000c40200000b0000001400036401111f000302f5533bd653f10d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 175
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40404d0004323132474c3131343330303530303300000000004007120000002ca89b55cba99b555c57000000000000c40200000b0000000000036401111f000102000101170000000068850d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 179
+      }
+    },
+    {
+      "index": 44,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 45
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040420004323132474c31313433303035303033000000000010022ca89b55cca99b555c57000000000000cf0200000b0000000000036401111f0000020013be0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 182
+      }
+    },
+    {
+      "index": 45,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 46
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040870004323132474c31313433303035303033000000000040052ca89b55e3a89b555c57000000000000c4020000040000001400036401111f0003000012042105210b210c210d210f211021112113211c2121212321242133213421422146214f212b50663603003ce9030dff060000600dffffc25865ffff9e02b43624000000003cbc0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 185
+      }
+    },
+    {
+      "index": 46,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 47
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040d00004323132474c31313433303035303033000000000010013ec09b5596c29b555c57000000000000de0200000f0000000000036401111f000000004944445f3231334730325f532056322e322e36004944445f3231334730325f482056322e322e360032000110021003100410051006100710081009100a100b100c100d100e1011100111021103110411051106110711011202120312041201130213031301160216011701180218011b011c011d011e011f021f031f041f051f061f071f012102210126012701288a690d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 189
+      }
+    },
+    {
+      "index": 47,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 48
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40404d0004323132474c3131343330303530303300000000004007050000003ec09b5564c29b555c57000000000000de0200000f0000002000036401111f0000020001010e00000000237e0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 192
+      }
+    },
+    {
+      "index": 48,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 49
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40401f00043130303131313235323939383700000000000000100303320d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 195
+      }
+    },
+    {
+      "index": 49,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 50
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40407f000431303031313132353239393837000000000000001001c1f06952fdf069529c91110000000000698300000c0000000000036401014c00030001190a0d04121a1480d60488c5721800000000af4944445f3231364730325f532056312e322e31004944445f3231364730325f482056312e322e31000000df640d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 198
+      }
+    },
+    {
+      "index": 50,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 51
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405900043130303131313235323939383700000000000000400101c1f06952e7f069529c9111000000000069830000070000000400036401014c00030001190a0d0412041480d60488c57218000000009f01e803ed9a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 202
+      }
+    },
+    {
+      "index": 51,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CastelProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CastelProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolDecoderTest.testDecode#1",
+        "step": 52
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40405900043335343034333035303834343134330000000000400100f61a7355c11b7355710000000b00000000000000000000000400000000240e0200020106060f100b2d5a78a7076ec0fb1d00008c065f010000ac220d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "line": 206
+      }
+    },
+    {
+      "index": 52,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "CastelProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "CastelProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CastelProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "40402000013132333435363738393031323334350000000000458301a94a0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CastelProtocolEncoderTest.java",
+        "line": 18
+      }
+    }
+  ]
+}

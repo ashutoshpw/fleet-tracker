@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "ndtpv6",
+  "protocolClass": "NdtpV6Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NdtpV6ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "NdtpV6ProtocolDecoder": [
+      "ndtpv6"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NdtpV6ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NdtpV6ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NdtpV6ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e7e3b000200334202000000000000000064000100000000000600020002034f0c0200000400000000000033353135313330353131393430353532353030323632373237343836363500"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NdtpV6ProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

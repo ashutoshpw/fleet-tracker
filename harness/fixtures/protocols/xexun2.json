@@ -1,0 +1,513 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "xexun2",
+  "protocolClass": "Xexun2Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Xexun2FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Xexun2FrameEncoderTest.java",
+    "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Xexun2ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "Xexun2FrameDecoder": [
+      "xexun2"
+    ],
+    "Xexun2FrameEncoder": [
+      "xexun2"
+    ],
+    "Xexun2ProtocolDecoder": [
+      "xexun2"
+    ],
+    "Xexun2ProtocolEncoder": [
+      "xexun2"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Xexun2FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Xexun2FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf0014000286147503139003400032f2b001002f4260b0d6a0008019104a3378323130333135317c323130333132303100704020308715758089502023015648643670faaf"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "faaf0014000286147503139003400032f2b001002f4260b0d6a0008019104a3378323130333135317c323130333132303100704020308715758089502023015648643670faaf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2FrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Xexun2FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Xexun2FrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf123456fbbf01123456fbbf02123456faaf"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "faaf123456faaf123456fbbf123456faaf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2FrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frameEncoder",
+      "verify": "frameEncode",
+      "test": {
+        "class": "Xexun2FrameEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "Xexun2FrameEncoder",
+        "args": [],
+        "injected": false,
+        "session": "Xexun2FrameEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf123456faaf123456fbbf123456faaf"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "faaf123456fbbf01123456fbbf02123456faaf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2FrameEncoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf00140a5a8618810536243350005ed8e101005b64622880401b001482060864cc2296f840daa22aa884f008c87483c291efddc4f09fc2f49db3c058ef68005a9abe1ae8299d6449bac4e984e0c1d6baa8469d265ff2b60100cc00080000fb2e0013572a3600000002000000000000faaf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf00140004863921033475388000afb7d203003800380038f9608a7b801e0060820205788a205df523d97844fdb90443d37844fdb90465cfb4fbf946b0e8cef639095803f8cc00000002350000004000fa608a7ba81e0060820205788a205df523d97844fdb90443d2f639095803f8cfb4fbf946b0e8ce7844fdb90465cd00000002350000004000fb608a7bd01e0060820205788a205df523d97844fdb90443d2f639095803f8cfb4fbf946b0e8ce7844fdb90465cd00000002350000004000faaf"
+      },
+      "expect": {
+        "count": 3,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf0014000286147503139003400032f2b001002f4260b0d6a0008019104a3378323130333135317c323130333132303100704020308715758089502023015648643670faaf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf0014000486188105421927500035e6d2010032fc60ec264d00002003000000020205444e6dd72699d674427f7712cbc3bcf2afd910bac1c6fbe474cfc7a9b4fbe474cfc7a6faaf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf00140cf18626490454584530002bf2dd0200130013d360efd7f514006402010d46322c4a450ba026d460efd7fa14006402010d46322c4a450ba026faaf"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf0014000c8622050512345670002df3a001002a0062d9047400005e0280001e47001b400d4ba732df505e40b4153aaf78fef00109000000000042b36666faaf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2022-07-21T07:47:00.000Z",
+              "fixTimeMs": 1658389620000,
+              "valid": true,
+              "latitude": 51.68715,
+              "longitude": 0.06103
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun2ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "faaf0014000086220505123456700016f86f0100130065f0b2c200000002010ac63daae045679dd0faaf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2024-03-12T19:53:38.000Z",
+              "fixTimeMs": 1710273218000,
+              "valid": true,
+              "latitude": 37.09772,
+              "longitude": -121.64531
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 10,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xexun2ProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "powerOff"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "faaf0007000112345678901234500004febc6f663d31faaf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolEncoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 11,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xexun2ProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "Xexun2ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun2ProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 150
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "faaf0007000112345678901234500015f90e747261636b696e675f73656e643d3135302c313530faaf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun2ProtocolEncoderTest.java",
+        "line": 26
+      }
+    }
+  ]
+}

@@ -1,0 +1,3794 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "suntech",
+  "protocolClass": "SuntechProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/SuntechProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "SuntechFrameDecoder": [
+      "suntech"
+    ],
+    "SuntechProtocolDecoder": [
+      "suntech"
+    ],
+    "SuntechProtocolEncoder": [
+      "suntech"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SuntechFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SuntechFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "02003210511340877028813f180c170016041051290c0635652d793653000038001a30e601665e560000000100750002712704000103"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "02003210511340877028813f180c170016041051290c0635652d793653000038001a30e601665e560000000100750002712704000103"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SuntechFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SuntechFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "53543330305545583b3531313639393339383b34353b3331353b32303232303632333b31383a32343a35383b3661313332393b2d32392e3735343934373b2d3035372e3038353838353b3030302e3030303b3030302e30303b31303b313b37323b302e30303b3030303030303b31323b0201100110011090011001100110011001100110fe3b39303b3030303030303b332e393b313b30303030303030303030303030303b300d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "53543330305545583b3531313639393339383b34353b3331353b32303232303632333b31383a32343a35383b3661313332393b2d32392e3735343934373b2d3035372e3038353838353b3030302e3030303b3030302e30303b31303b313b37323b302e30303b3030303030303b31323b0201100110011090011001100110011001100110fe3b39303b3030303030303b332e393b313b30303030303030303030303030303b30"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SuntechFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SuntechFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81004e05200013383fffff3401000301130a0512080400000000000000000000000047f9d5846a06810072225214010100020300a8002604c1000004b000000470000025a100000000000025c4000000a6"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "81004e05200013383fffff3401000301130a0512080400000000000000000000000047f9d5846a06810072225214010100020300a8002604c1000004b000000470000025a100000000000025c4000000a6"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SuntechFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SuntechFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5354363030414c563b3030383732383332370d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5354363030414c563b303038373238333237"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SuntechFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SuntechFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "53543630305545583b3030383732383332373b32303b3536383b32303139303432343b30383a33333a31313b30626631323833623b3333343b32303b326631393b31383b2b32302e3531343134353b2d3130302e3734333731303b3030302e3030343b3030302e30303b31303b313b31303337373836313b31322e39363b3030303030303b34343b745f303d31333b4e5f303d303839442e303b745f313d31423b4e5f313d304537342e303b515f443d30420d0a3b42343b3032383439383b342e313b310d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "53543630305545583b3030383732383332373b32303b3536383b32303139303432343b30383a33333a31313b30626631323833623b3333343b32303b326631393b31383b2b32302e3531343134353b2d3130302e3734333731303b3030302e3030343b3030302e30303b31303b313b31303337373836313b31322e39363b3030303030303b34343b745f303d31333b4e5f303d303839442e303b745f313d31423b4e5f313d304537342e303b515f443d30420d0a3b42343b3032383439383b342e313b31"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "02003210511340877028813f180c170016041051290c0635652d793653000038001a30e601665e560000000100750002712704000103"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST419STT;807587388;306;41;04;30062;724;2;-65;5221;255;30061;724;2;5221;0;0;30212;724;2;5221;0;0;30071;724;2;5221;0;0;30222;724;2;5221;0;0;30213;724;2;5221;0;0;30063;724;2;5221;0;0;3.92;1;0185;1;00010000;26.1;1;20240729;19:22:43;-22.754650;-043.437569;000.185;297.35;6;1",
+        "hex": "53543431395354543b3830373538373338383b3330363b34313b30343b33303036323b3732343b323b2d36353b353232313b3235353b33303036313b3732343b323b353232313b303b303b33303231323b3732343b323b353232313b303b303b33303037313b3732343b323b353232313b303b303b33303232323b3732343b323b353232313b303b303b33303231333b3732343b323b353232313b303b303b33303036333b3732343b323b353232313b303b303b332e39323b313b303138353b313b30303031303030303b32362e313b313b32303234303732393b31393a32323a34333b2d32322e3735343635303b2d3034332e3433373536393b3030302e3138353b3239372e33353b363b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "UEX;1610020241;03FFFFFF;161;3.0.9;0;20240506;15:52:55;00006697;724;11;4EDA;33;-5.129240;-42.797868;0.00;0.00;11;1;00000001;00000000;24;GTSL|6|1|0|22574684|1|\r\n;A7;;164;0;11.82",
+        "hex": "5545583b313631303032303234313b30334646464646463b3136313b332e302e393b303b32303234303530363b31353a35323a35353b30303030363639373b3732343b31313b344544413b33333b2d352e3132393234303b2d34322e3739373836383b302e30303b302e30303b31313b313b30303030303030313b30303030303030303b32343b4754534c7c367c317c307c32323537343638347c317c0d0a3b41373b3b3136343b303b31312e3832"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "22574684",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST410STT;109815653;445;03;16531;724;10;-77;6011;7;16273;724;10;7511;0;0;13903;724;10;6011;0;0;7671;724;10;7111;0;0;16533;724;10;6011;0;0;0;0;0;0;0;0;0;0;0;0;0;0;3.86;0;0098;1;003;;;;;;;;;",
+        "hex": "53543431305354543b3130393831353635333b3434353b30333b31363533313b3732343b31303b2d37373b363031313b373b31363237333b3732343b31303b373531313b303b303b31333930333b3732343b31303b363031313b303b303b373637313b3732343b31303b373131313b303b303b31363533333b3732343b31303b363031313b303b303b303b303b303b303b303b303b303b303b303b303b303b303b332e38363b303b303039383b313b3030333b3b3b3b3b3b3b3b3b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ALT;0840037569;FFFFFF;84;1.0.6;0;20221228;11:33:05;00004490;724;11;05D3;33;-22.845935;-46.322000;0.00;0.00;18;0;00000001;00000000;99;;;;08E3800F;4.1;12.37;0;0;0;0;4;;;;",
+        "hex": "414c543b303834303033373536393b4646464646463b38343b312e302e363b303b32303232313232383b31313a33333a30353b30303030343439303b3732343b31313b303544333b33333b2d32322e3834353933353b2d34362e3332323030303b302e30303b302e30303b31383b303b30303030303030313b30303030303030303b39393b3b3b3b30384533383030463b342e313b31322e33373b303b303b303b303b343b3b3b3b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ALT;0950030205;3FFFFF;95;1.0.11;0;20221017;21:41:30;02F2F402;334;20;0F1D;45;+25.791061;-100.170745;0.00;0.00;18;1;00000101;00000000;42;2;",
+        "hex": "414c543b303935303033303230353b3346464646463b39353b312e302e31313b303b32303232313031373b32313a34313a33303b30324632463430323b3333343b32303b304631443b34353b2b32352e3739313036313b2d3130302e3137303734353b302e30303b302e30303b31383b313b30303030303130313b30303030303030303b34323b323b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "sos",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ALT;0950030205;3FFFFF;95;1.0.11;0;20251001;19:34:41;02F2F402;334;20;5B11;28;+25.791061;-100.170745;0.00;0.00;17;1;00000000;00000000;134;1;1440,360,360,360;+23.0;0002;AABBCCDDEEFF",
+        "hex": "414c543b303935303033303230353b3346464646463b39353b312e302e31313b303b32303235313030313b31393a33343a34313b30324632463430323b3333343b32303b354231313b32383b2b32352e3739313036313b2d3130302e3137303734353b302e30303b302e30303b31373b313b30303030303030303b30303030303030303b3133343b313b313434302c3336302c3336302c3336303b2b32332e303b303030323b414142424343444445454646"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "assign1",
+                "value": "+23.0",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "RES;4309999001;04;02;TEST",
+        "hex": "5245533b343330393939393030313b30343b30323b54455354"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "04;02;TEST",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "BLE;1140000053;114;1.0.1;20211001;17:27:09;+28.433465;-82.565891;1;-43;-46;-41;ACB89523EF68;247;0;0",
+        "hex": "424c453b313134303030303035333b3131343b312e302e313b32303231313030313b31373a32373a30393b2b32382e3433333436353b2d38322e3536353839313b313b2d34333b2d34363b2d34313b4143423839353233454636383b3234373b303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "BLE;0820012345;82;1.0.0;20191203;17:00:51;+32.691615;-117.297160;2;-32;-100;33;AABBCCDDEEFF;12;18;52;1;-44;44;112233445566;32;69;101",
+        "hex": "424c453b303832303031323334353b38323b312e302e303b32303139313230333b31373a30303a35313b2b33322e3639313631353b2d3131372e3239373136303b323b2d33323b2d3130303b33333b4141424243434444454546463b31323b31383b35323b313b2d34343b34343b3131323233333434353536363b33323b36393b313031"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "BSA;0820012345;001FFF;82;1.0.0;1;20191203;17:00:51;+32.691615;-117.297160;1;-55;68:11:6A:FD:1A:A7;6AA5;1DE8",
+        "hex": "4253413b303832303031323334353b3030314646463b38323b312e302e303b313b32303139313230333b31373a30303a35313b2b33322e3639313631353b2d3131372e3239373136303b313b2d35353b36383a31313a36413a46443a31413a41373b364141353b31444538"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 55
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "53543330305545583b3531313639393339383b34353b3331353b32303232303632333b31383a32343a35383b3661313332393b2d32392e3735343934373b2d3035372e3038353838353b3030302e3030303b3030302e30303b31303b313b37323b302e30303b3030303030303b31323b0201100110011090011001100110011001100110fe3b39303b3030303030303b332e393b313b30303030303030303030303030303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300UEX;511248287;45;311;20220701;18:42:08;14c943;-22.975257;-043.373065;000.000;000.00;0;0;0;12.14;100010;19;RFID:008FB2BEBA39\r\n;3E;000135;4.1;1;00000000000000;0",
+        "hex": "53543330305545583b3531313234383238373b34353b3331313b32303232303730313b31383a34323a30383b3134633934333b2d32322e3937353235373b2d3034332e3337333036353b3030302e3030303b3030302e30303b303b303b303b31322e31343b3130303031303b31393b524649443a3030384642324245424133390d0a3b33453b3030303133353b342e313b313b30303030303030303030303030303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "serial",
+                "value": "RFID:008FB2BEBA39",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300UEX;100850000;01;010;20081017;07:41:56;2F100;+37.478519;+126.886819;000.012;000.00;9;1;0;15.30;001100;25;Welcome to Suntech World!;12;0;4.5;1",
+        "hex": "53543330305545583b3130303835303030303b30313b3031303b32303038313031373b30373a34313a35363b32463130303b2b33372e3437383531393b2b3132362e3838363831393b3030302e3031323b3030302e30303b393b313b303b31352e33303b3030313130303b32353b57656c636f6d6520746f2053756e7465636820576f726c64213b31323b303b342e353b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "serial",
+                "value": "Welcome to Suntech World!",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300UEX;511331307;45;311;20210420;12:41:01;12361;-01.280825;-047.931773;000.000;000.00;16;1;0;12.54;000000;23;GTSL|6|1|0|9255143|2|;6F;000276;0.0;1;00000000000000;0",
+        "hex": "53543330305545583b3531313333313330373b34353b3331313b32303231303432303b31323a34313a30313b31323336313b2d30312e3238303832353b2d3034372e3933313737333b3030302e3030303b3030302e30303b31363b313b303b31322e35343b3030303030303b32333b4754534c7c367c317c307c393235353134337c327c3b36463b3030303237363b302e303b313b30303030303030303030303030303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "9255143",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "buffer",
+        "text": "STT;0560001616;BFFFFF;56;1.0.15;1;20200219;20:52:25;00008D6C;334;20;0925;24;+20.741764;-103.430364;0.00;0.00;19;1;00000001;00000000;2;1;1765;00008003;0.0;12.14;136598",
+        "hex": "5354543b303536303030313631363b4246464646463b35363b312e302e31353b313b32303230303231393b32303a35323a32353b30303030384436433b3333343b32303b303932353b32343b2b32302e3734313736343b2d3130332e3433303336343b302e30303b302e30303b31393b313b30303030303030313b30303030303030303b323b313b313736353b30303030383030333b302e303b31322e31343b313336353938"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "index",
+                "keyRef": "Position.KEY_INDEX",
+                "value": 1765,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "buffer",
+        "text": "STT;0560001616;BFFFFF;56;1.0.15;1;20200219;20:52:25;00008D6C;334;20;0925;24;+20.741764;-103.430364;0.00;0.00;19;1;00000001;00000000;2;1;1765;00008003;0.0;12.14;136598",
+        "hex": "5354543b303536303030313631363b4246464646463b35363b312e302e31353b313b32303230303231393b32303a35323a32353b30303030384436433b3333343b32303b303932353b32343b2b32302e3734313736343b2d3130332e3433303336343b302e30303b302e30303b31393b313b30303030303030313b30303030303030303b323b313b313736353b30303030383030333b302e303b31322e31343b313336353938"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "input",
+                "keyRef": "Position.KEY_INPUT",
+                "value": 1,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "82004d05800000553fffff360100100114020410293902ccccf102dc007b00053c00476fa18469e87f000000000b0100003b00081d00000113f3f8010000049e00000000000000001d00000113f3f801"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "1d00000113f3f801",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 82
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST410STT;007638094;426;01;24153;724;4;-65;365;0;24161;724;4;365;0;0;24162;724;4;365;0;0;24363;724;4;365;0;0;24151;724;4;365;0;0;24991;724;4;365;0;0;24373;724;4;365;0;0;3.98;1;0176;2;016;20200106;19:18:04;-15.571860;-056.062637;000.852;238.28;6;1;201",
+        "hex": "53543431305354543b3030373633383039343b3432363b30313b32343135333b3732343b343b2d36353b3336353b303b32343136313b3732343b343b3336353b303b303b32343136323b3732343b343b3336353b303b303b32343336333b3732343b343b3336353b303b303b32343135313b3732343b343b3336353b303b303b32343939313b3732343b343b3336353b303b303b32343337333b3732343b343b3336353b303b303b332e39383b313b303137363b323b3031363b32303230303130363b31393a31383a30343b2d31352e3537313836303b2d3035362e3036323633373b3030302e3835323b3233382e32383b363b313b323031"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 86
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST390STT;007579860;18;302;20191101;11:28:51;145b49;-23.267030;-047.298142;000.000;000.00;9;1;5;11.93;000000;2;0003;000002;4.03;0;20010000;22470;724;05;-58;5211;1",
+        "hex": "53543339305354543b3030373537393836303b31383b3330323b32303139313130313b31313a32383a35313b3134356234393b2d32332e3236373033303b2d3034372e3239383134323b3030302e3030303b3030302e30303b393b313b353b31312e39333b3030303030303b323b303030333b3030303030323b342e30333b303b32303031303030303b32323437303b3732343b30353b2d35383b353231313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 90
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81004e05200013383fffff3401000300130b020b2a0500000000000000000000000047f9ec846a06500000000012010200000123a1002904ba00010fb40000000000000000000000000000000000005989"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": false,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 94
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "81004e05200013383fffff3401000301130a0512080400000000000000000000000047f9d5846a06810072225214010100020300a8002604c1000004b000000470000025a100000000000025c4000000a6"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 98
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ALT;0520000295;3FFFFF;52;1.0.2;0;20190703;01:03:24;00004697;732;101;0002;59;+4.682583;-74.128142;0.00;0.00;6;1;00000000;00000000;9;1;;4.1;12.92;103188",
+        "hex": "414c543b303532303030303239353b3346464646463b35323b312e302e323b303b32303139303730333b30313a30333a32343b30303030343639373b3733323b3130313b303030323b35393b2b342e3638323538333b2d37342e3132383134323b302e30303b302e30303b363b313b30303030303030303b30303030303030303b393b313b3b342e313b31322e39323b313033313838"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 102
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600UEX;008728327;20;568;20200602;17:10:03;0bf1a893;334;20;2f19;23;+20.514492;-100.743221;000.033;000.00;12;1;41564973;13.17;000000;44;t_0=1C;N_0=0419.0;t_1=22;N_1=0001.0;Q_D=09\n\r;76;113771;4.1;1",
+        "hex": "53543630305545583b3030383732383332373b32303b3536383b32303230303630323b31373a31303a30333b30626631613839333b3333343b32303b326631393b32333b2b32302e3531343439323b2d3130302e3734333232313b3030302e3033333b3030302e30303b31323b313b34313536343937333b31332e31373b3030303030303b34343b745f303d31433b4e5f303d303431392e303b745f313d32323b4e5f313d303030312e303b515f443d30390a0d3b37363b3131333737313b342e313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "fuel",
+                "keyRef": "Position.KEY_FUEL",
+                "value": 1050,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 106
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300UEX;109003241;08;1026;20190425;17:36:04;04402;+04.722553;-074.052583;000.020;000.00;10;1;0;12.04;010000;51;CabAVL\"CabMensaje,0,58.5,-1.0,,,FinMensaje\"FinAVL\r\n;B1;0000000000;4.1;1",
+        "hex": "53543330305545583b3130393030333234313b30383b313032363b32303139303432353b31373a33363a30343b30343430323b2b30342e3732323535333b2d3037342e3035323538333b3030302e3032303b3030302e30303b31303b313b303b31322e30343b3031303030303b35313b43616241564c224361624d656e73616a652c302c35382e352c2d312e302c2c2c46696e4d656e73616a652246696e41564c0d0a3b42313b303030303030303030303b342e313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "fuel1",
+                "value": 58.5,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 110
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600UEX;008728327;20;520;20190218;10:56:51;0bf1a893;334;20;2f19;18;+20.514195;-100.743597;000.015;000.00;9;1;3720808;12.89;000000;44;t_0=0D;N_0=0551.0;t_1=14;N_1=039F.0;Q_D=0B\r\n;9E;010440;4.1;1",
+        "hex": "53543630305545583b3030383732383332373b32303b3532303b32303139303231383b31303a35363a35313b30626631613839333b3333343b32303b326631393b31383b2b32302e3531343139353b2d3130302e3734333539373b3030302e3031353b3030302e30303b393b313b333732303830383b31322e38393b3030303030303b34343b745f303d30443b4e5f303d303535312e303b745f313d31343b4e5f313d303339462e303b515f443d30420d0a3b39453b3031303434303b342e313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 114
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600UEX;100850000;01;010;20081017;07:41:56;0000004f;450;20;0023;24;+37.478519;+126.886819;000.012;000.00;9;1;0;15.30;001100;25;Welcome to Suntech World!;12;0;4.5;1",
+        "hex": "53543630305545583b3130303835303030303b30313b3031303b32303038313031373b30373a34313a35363b30303030303034663b3435303b32303b303032333b32343b2b33372e3437383531393b2b3132362e3838363831393b3030302e3031323b3030302e30303b393b313b303b31352e33303b3030313130303b32353b57656c636f6d6520746f2053756e7465636820576f726c64213b31323b303b342e353b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 118
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;007238270;40;313;20190220;12:05:04;c99e48;+04.644623;-074.076922;010.390;202.77;20;1;997100;14.10;100000;2;8384;003634;4.1;1",
+        "hex": "53543330305354543b3030373233383237303b34303b3331333b32303139303232303b31323a30353a30343b6339396534383b2b30342e3634343632333b2d3037342e3037363932323b3031302e3339303b3230322e37373b32303b313b3939373130303b31342e31303b3130303030303b323b383338343b3030333633343b342e313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 122
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;109002029;08;1080;20190220;13:00:55;85405;+04.645710;-074.078525;007.760;005.19;10;1;6520802;13.86;100100;4;1716;0000039863;4.1;1;0.00;0000;0000;0;0",
+        "hex": "53543330305354543b3130393030323032393b30383b313038303b32303139303232303b31333a30303a35353b38353430353b2b30342e3634353731303b2d3037342e3037383532353b3030372e3736303b3030352e31393b31303b313b363532303830323b31332e38363b3130303130303b343b313731363b303030303033393836333b342e313b313b302e30303b303030303b303030303b303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 126
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;608945;129;20190215;15:04:53;3dce071558;+22.006721;-098.771016;001.198;000.00;11;1;2632589;12.21;010000;1;3211",
+        "hex": "53413230305354543b3630383934353b3132393b32303139303231353b31353a30343a35333b336463653037313535383b2b32322e3030363732313b2d3039382e3737313031363b3030312e3139383b3030302e30303b31313b313b323633323538393b31322e32313b3031303030303b313b33323131"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 130
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST410STT;007272376;408;01;10217;732;103;-87;51511;1;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;0;3.8;1;2503;6;20181031;20:12:58;+04.741277;-074.048238;052.375;189.87;20;1",
+        "hex": "53543431305354543b3030373237323337363b3430383b30313b31303231373b3733323b3130333b2d38373b35313531313b313b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b303b332e383b313b323530333b363b32303138313033313b32303a31323a35383b2b30342e3734313237373b2d3037342e3034383233383b3035322e3337353b3138392e38373b32303b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 134
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST410STT;007272376;408;01;21651;732;123;-65;1824;1;21654;732;123;1824;0;0;22542;732;123;1824;0;0;21656;732;123;1824;0;0;21655;732;123;1824;0;0;22541;732;123;1824;0;0;0;0;0;0;0;0;3.7;1;0156;1;20180816;05:18:52;+04.722322;-074.052776;000.074;000.00;10;1",
+        "hex": "53543431305354543b3030373237323337363b3430383b30313b32313635313b3733323b3132333b2d36353b313832343b313b32313635343b3733323b3132333b313832343b303b303b32323534323b3733323b3132333b313832343b303b303b32313635363b3733323b3132333b313832343b303b303b32313635353b3733323b3132333b313832343b303b303b32323534313b3733323b3132333b313832343b303b303b303b303b303b303b303b303b332e373b313b303135363b313b32303138303831363b30353a31383a35323b2b30342e3732323332323b2d3037342e3035323737363b3030302e3037343b3030302e30303b31303b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 138
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;008084783;20;419;20180308;18:00:36;0032cc3e;736;3;445c;41;-16.530023;-068.084267;018.640;267.99;10;1;11655;13.33;100000;2;0336;000061;4.5;0;0.00",
+        "hex": "53543630305354543b3030383038343738333b32303b3431393b32303138303330383b31383a30303a33363b30303332636333653b3733363b333b343435633b34313b2d31362e3533303032333b2d3036382e3038343236373b3031382e3634303b3236372e39393b31303b313b31313635353b31332e33333b3130303030303b323b303333363b3030303036313b342e353b303b302e3030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 142
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;107850496;20;419;20180227;14:30:45;00462b08;736;3;4524;50;-16.479091;-068.119119;000.346;000.00;4;1;0;13.89;000000;1;0223;000003;0.0;0;0.00",
+        "hex": "53543630305354543b3130373835303439363b32303b3431393b32303138303232373b31343a33303a34353b30303436326230383b3733363b333b343532343b35303b2d31362e3437393039313b2d3036382e3131393131393b3030302e3334363b3030302e30303b343b313b303b31332e38393b3030303030303b313b303232333b3030303030333b302e303b303b302e3030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 146
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;100850000;01;010;20081017;07:41:56;0000004f;450;20;0023;24;+37.478519;+126.886819;000.012;000.00;9;1;0;15.30;00110000;1;0072;0;4.5;1;12.35",
+        "hex": "53543630305354543b3130303835303030303b30313b3031303b32303038313031373b30373a34313a35363b30303030303034663b3435303b32303b303032333b32343b2b33372e3437383531393b2b3132362e3838363831393b3030302e3031323b3030302e30303b393b313b303b31352e33303b30303131303030303b313b303037323b303b342e353b313b31322e3335"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 150
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "buffer",
+        "text": "STT;100850000;3FFFFF;26;010;1;20161117;08:37:39;0000004F;450;0;0014;20;+37.479323;+126.887827;62.03;65.43;10;1;00000101;00001000;1;2;0492",
+        "hex": "5354543b3130303835303030303b3346464646463b32363b3031303b313b32303136313131373b30383a33373a33393b30303030303034463b3435303b303b303031343b32303b2b33372e3437393332333b2b3132362e3838373832373b36322e30333b36352e34333b31303b313b30303030303130313b30303030313030303b313b323b30343932"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 154
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "buffer",
+        "text": "STT;6009999006;3FFFFF;26;398;0;20170827;20:04:37;087d4760;310;410;0ba0;23;+40.123420;-074.995971;000.031;000.00;8;1;00000001;00000000;1;1;0006",
+        "hex": "5354543b363030393939393030363b3346464646463b32363b3339383b303b32303137303832373b32303a30343a33373b30383764343736303b3331303b3431303b306261303b32333b2b34302e3132333432303b2d3037342e3939353937313b3030302e3033313b3030302e30303b383b313b30303030303030313b30303030303030303b313b313b30303036"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 158
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST500STT;205450135;07;843;20170816;23:24:45;+19.338432;-099.179817;000.283;000.00;6;1;141121;12.89;0;0;1;4659;002.795;0;001.891;611;4.0",
+        "hex": "53543530305354543b3230353435303133353b30373b3834333b32303137303831363b32333a32343a34353b2b31392e3333383433323b2d3039392e3137393831373b3030302e3238333b3030302e30303b363b313b3134313132313b31322e38393b303b303b313b343635393b3030322e3739353b303b3030312e3839313b3631313b342e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 162
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;205170303;12;561;20170816;09:10:34;173f53;+19.082370;-098.214287;006.776;000.00;0;0;52982186;12.75;100000;2;6328;155747;4.2;1;0.00;0;0.00;0.00;00000000000000;0;28F2B7600600005D:+5.2;:;:",
+        "hex": "53543330305354543b3230353137303330333b31323b3536313b32303137303831363b30393a31303a33343b3137336635333b2b31392e3038323337303b2d3039382e3231343238373b3030362e3737363b3030302e30303b303b303b35323938323138363b31322e37353b3130303030303b323b363332383b3135353734373b342e323b313b302e30303b303b302e30303b302e30303b30303030303030303030303030303b303b323846324237363030363030303035443a2b352e323b3a3b3a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 166
+      }
+    },
+    {
+      "index": 44,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;205576803;500;20170319;12:18:17;-22.846014;-046.322176;000.000;000.00;0;3.8;0;1;9159",
+        "hex": "53543931303b4c6f636174696f6e3b3230353537363830333b3530303b32303137303331393b31323a31383a31373b2d32322e3834363031343b2d3034362e3332323137363b3030302e3030303b3030302e30303b303b332e383b303b313b39313539"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 170
+      }
+    },
+    {
+      "index": 45,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Emergency;205576803;500;20170319;12:15:22;-22.846014;-046.322176;000.000;000.00;0;2",
+        "hex": "53543931303b456d657267656e63793b3230353537363830333b3530303b32303137303331393b31323a31353a32323b2d32322e3834363031343b2d3034362e3332323137363b3030302e3030303b3030302e30303b303b32"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 174
+      }
+    },
+    {
+      "index": 46,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;205576803;500;20170312;12:56:52;-22.846014;-046.322176;000.000;000.00;0;3.8;0;0;0019",
+        "hex": "53543931303b4c6f636174696f6e3b3230353537363830333b3530303b32303137303331323b31323a35363a35323b2d32322e3834363031343b2d3034362e3332323137363b3030302e3030303b3030302e30303b303b332e383b303b303b30303139"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 178
+      }
+    },
+    {
+      "index": 47,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;100850000;01;010;20081017;07:41:56;00100;+37.478519;+126.886819;000.012;000.00;9;1;0;15.30;001100;1;0072;0;4.5;1;1750;012497F1160000;1;004f001454;450;00;-320;20;255;1",
+        "hex": "53543330305354543b3130303835303030303b30313b3031303b32303038313031373b30373a34313a35363b30303130303b2b33372e3437383531393b2b3132362e3838363831393b3030302e3031323b3030302e30303b393b313b303b31352e33303b3030313130303b313b303037323b303b342e353b313b313735303b30313234393746313136303030303b313b303034663030313435343b3435303b30303b2d3332303b32303b3235353b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 182
+      }
+    },
+    {
+      "index": 48,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;205589913;05;527;20170304;02:21:33;be139;-25.398868;-049.325636;000.476;000.00;6;1;427;12.57;100000010;1;0172;017.159;0;002.327;12;4.0",
+        "hex": "53543330305354543b3230353538393931333b30353b3532373b32303137303330343b30323a32313a33333b62653133393b2d32352e3339383836383b2d3034392e3332353633363b3030302e3437363b3030302e30303b363b313b3432373b31322e35373b3130303030303031303b313b303137323b3031372e3135393b303b3030322e3332373b31323b342e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 186
+      }
+    },
+    {
+      "index": 49,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 45
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;638947;803;20170117;07:40:44;5d309;-01.287213;-047.917462;000.035;000.00;10;1;2036194;12.57;000000;1;0376;010360;4.2;1",
+        "hex": "53413230305354543b3633383934373b3830333b32303137303131373b30373a34303a34343b35643330393b2d30312e3238373231333b2d3034372e3931373436323b3030302e3033353b3030302e30303b31303b313b323033363139343b31322e35373b3030303030303b313b303337363b3031303336303b342e323b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 190
+      }
+    },
+    {
+      "index": 50,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 46
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300ALT;205174410;14;712;20110101;00:00:07;00000;+20.593923;-100.336716;000.000;000.00;0;0;0;16.57;000000;81;000000;4.0;0;0.00;0000;0000;0;0",
+        "hex": "5354333030414c543b3230353137343431303b31343b3731323b32303131303130313b30303a30303a30373b30303030303b2b32302e3539333932333b2d3130302e3333363731363b3030302e3030303b3030302e30303b303b303b303b31362e35373b3030303030303b38313b3030303030303b342e303b303b302e30303b303030303b303030303b303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 194
+      }
+    },
+    {
+      "index": 51,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 47
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200ALV;317652",
+        "hex": "5341323030414c563b333137363532"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 198
+      }
+    },
+    {
+      "index": 52,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 48
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Alert;123456;410;20141018;18:30:12;+37.478774;+126.889690;000.000;000.00;0;4.0;1;6002",
+        "hex": "53543931303b416c6572743b3132333435363b3431303b32303134313031383b31383a33303a31323b2b33372e3437383737343b2b3132362e3838393639303b3030302e3030303b3030302e30303b303b342e303b313b36303032"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-10-18T18:30:12.000Z",
+              "fixTimeMs": 1413657012000,
+              "valid": false,
+              "latitude": 37.47877,
+              "longitude": 126.88969
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 201
+      }
+    },
+    {
+      "index": 53,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 49
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Alert;123456;410;20141018;18:30:12;+37.478774;+126.889690;000.000;000.00;0;4.0;1;6002;02;0;0310000100;450;01;-282;70;255;3;0",
+        "hex": "53543931303b416c6572743b3132333435363b3431303b32303134313031383b31383a33303a31323b2b33372e3437383737343b2b3132362e3838393639303b3030302e3030303b3030302e30303b303b342e303b313b363030323b30323b303b303331303030303130303b3435303b30313b2d3238323b37303b3235353b333b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 205
+      }
+    },
+    {
+      "index": 54,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 50
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;317652;042;20120718;15:37:12;16d41;-15.618755;-056.083241;000.024;000.00;8;1;41548;12.17;100000;2;1979",
+        "hex": "53413230305354543b3331373635323b3034323b32303132303731383b31353a33373a31323b31366434313b2d31352e3631383735353b2d3035362e3038333234313b3030302e3032343b3030302e30303b383b313b34313534383b31322e31373b3130303030303b323b31393739"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2012-07-18T15:37:12.000Z",
+              "fixTimeMs": 1342625832000,
+              "valid": true,
+              "latitude": -15.61876,
+              "longitude": -56.08324
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 209
+      }
+    },
+    {
+      "index": 55,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 51
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;317652;042;20120721;19:04:30;16d41;-15.618743;-056.083221;000.001;000.00;12;1;41557;12.21;000000;1;3125",
+        "hex": "53413230305354543b3331373635323b3034323b32303132303732313b31393a30343a33303b31366434313b2d31352e3631383734333b2d3035362e3038333232313b3030302e3030313b3030302e30303b31323b313b34313535373b31322e32313b3030303030303b313b33313235"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 213
+      }
+    },
+    {
+      "index": 56,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 52
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;317652;042;20120722;00:24:23;4f310;-15.618767;-056.083214;000.011;000.00;11;1;41557;12.21;000000;1;3205",
+        "hex": "53413230305354543b3331373635323b3034323b32303132303732323b30303a32343a32333b34663331303b2d31352e3631383736373b2d3035362e3038333231343b3030302e3031313b3030302e30303b31313b313b34313535373b31322e32313b3030303030303b313b33323035"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 217
+      }
+    },
+    {
+      "index": 57,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 53
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;315198;042;20120808;20:37:34;3fac25;-15.618731;-056.083216;000.007;000.00;12;1;48;0.00;000000;1;0127",
+        "hex": "53413230305354543b3331353139383b3034323b32303132303830383b32303a33373a33343b3366616332353b2d31352e3631383733313b2d3035362e3038333231363b3030302e3030373b3030302e30303b31323b313b34383b302e30303b3030303030303b313b30313237"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 221
+      }
+    },
+    {
+      "index": 58,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 54
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;315198;042;20120809;13:43:34;4f310;-15.618709;-056.083223;000.025;000.00;8;1;49;12.10;100000;2;0231",
+        "hex": "53413230305354543b3331353139383b3034323b32303132303830393b31333a34333a33343b34663331303b2d31352e3631383730393b2d3035362e3038333232333b3030302e3032353b3030302e30303b383b313b34393b31322e31303b3130303030303b323b30323331"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 225
+      }
+    },
+    {
+      "index": 59,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 55
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200EMG;317652;042;20120718;15:35:41;16d41;-15.618740;-056.083252;000.034;000.00;8;1;41548;12.17;110000;1",
+        "hex": "5341323030454d473b3331373635323b3034323b32303132303731383b31353a33353a34313b31366434313b2d31352e3631383734303b2d3035362e3038333235323b3030302e3033343b3030302e30303b383b313b34313534383b31322e31373b3131303030303b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 229
+      }
+    },
+    {
+      "index": 60,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 56
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200ALT;317652;042;20120829;14:25:58;16d41;-15.618770;-056.083242;000.029;000.00;0;0;2404240;0.00;000000;10",
+        "hex": "5341323030414c543b3331373635323b3034323b32303132303832393b31343a32353a35383b31366434313b2d31352e3631383737303b2d3035362e3038333234323b3030302e3032393b3030302e30303b303b303b323430343234303b302e30303b3030303030303b3130"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 233
+      }
+    },
+    {
+      "index": 61,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 57
+      },
+      "input": {
+        "type": "buffer",
+        "text": "SA200STT;430070;133;20130615;22:22:32;151347;+02.860514;-060.653351;000.003;000.00;12;1;0;12.39;000000;1;0208",
+        "hex": "53413230305354543b3433303037303b3133333b32303133303631353b32323a32323a33323b3135313334373b2b30322e3836303531343b2d3036302e3635333335313b3030302e3030333b3030302e30303b31323b313b303b31322e33393b3030303030303b313b30323038"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 237
+      }
+    },
+    {
+      "index": 62,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 58
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;344506;017;20130727;14:10:00;-25.398714;-049.296818;000.187;000.00;1;4.32;1;1;0001",
+        "hex": "53543931303b4c6f636174696f6e3b3334343530363b3031373b32303133303732373b31343a31303a30303b2d32352e3339383731343b2d3034392e3239363831383b3030302e3138373b3030302e30303b313b342e33323b313b313b30303031"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 241
+      }
+    },
+    {
+      "index": 63,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 59
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;205027329;03;374;20150108;17:54:42;177b38;-23.566052;-046.477588;000.000;000.00;0;0;0;12.11;000000;1;0312",
+        "hex": "53543330305354543b3230353032373332393b30333b3337343b32303135303130383b31373a35343a34323b3137376233383b2d32332e3536363035323b2d3034362e3437373538383b3030302e3030303b3030302e30303b303b303b303b31322e31313b3030303030303b313b30333132"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 245
+      }
+    },
+    {
+      "index": 64,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 60
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Emergency;205283272;500;20150716;19:12:01;-23.659019;-046.695403;000.602;000.00;0;4.2;1;1;02;10820;2fdb090736;724;05;0;2311;255;0;100",
+        "hex": "53543931303b456d657267656e63793b3230353238333237323b3530303b32303135303731363b31393a31323a30313b2d32332e3635393031393b2d3034362e3639353430333b3030302e3630323b3030302e30303b303b342e323b313b313b30323b31303832303b326664623039303733363b3732343b30353b303b323331313b3235353b303b313030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 249
+      }
+    },
+    {
+      "index": 65,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 61
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300CMD;Res;511848119;315;PresetA;NTW;0;eseye.com;user;pass;rastreamento.inviocar.com;6011;;;;;RPT;1800;80;80;3;1200;0;0;0;0;EVT;0;10;0;12;3;9;1;30;0;5;7;1;0;0;0;0;0;0;0;9;9;0;0;0;GSM;0;;;;;0;;;;;;;;SVC;1;200;0;0;0;0;1;0;1;0;0;0;0;ADP;T;T;0;;0;0;0;0;0;0;MSR;600;0.10;0.10;0.70;MBV;0.00;0.00;17.20;9.00;18.00;0.00;0.00;NPT;25.0;0;30;0;0;500;300;5;10;100;5;180;100;1;DEV;0;0;0;1;0;0;0;",
+        "hex": "5354333030434d443b5265733b3531313834383131393b3331353b507265736574413b4e54573b303b65736579652e636f6d3b757365723b706173733b726173747265616d656e746f2e696e76696f6361722e636f6d3b363031313b3b3b3b3b5250543b313830303b38303b38303b333b313230303b303b303b303b303b4556543b303b31303b303b31323b333b393b313b33303b303b353b373b313b303b303b303b303b303b303b303b393b393b303b303b303b47534d3b303b3b3b3b3b303b3b3b3b3b3b3b3b5356433b313b3230303b303b303b303b303b313b303b313b303b303b303b303b4144503b543b543b303b3b303b303b303b303b303b303b4d53523b3630303b302e31303b302e31303b302e37303b4d42563b302e30303b302e30303b31372e32303b392e30303b31382e30303b302e30303b302e30303b4e50543b32352e303b303b33303b303b303b3530303b3330303b353b31303b3130303b353b3138303b3130303b313b4445563b303b303b303b313b303b303b303b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "315;PresetA;NTW;0;eseye.com;user;pass;rastreamento.inviocar.com;6011;;;;;RPT;1800;80;80;3;1200;0;0;0;0;EVT;0;10;0;12;3;9;1;30;0;5;7;1;0;0;0;0;0;0;0;9;9;0;0;0;GSM;0;;;;;0;;;;;;;;SVC;1;200;0;0;0;0;1;0;1;0;0;0;0;ADP;T;T;0;;0;0;0;0;0;0;MSR;600;0.10;0.10;0.70;MBV;0.00;0.00;17.20;9.00;18.00;0.00;0.00;NPT;25.0;0;30;0;0;500;300;5;10;100;5;180;100;1;DEV;0;0;0;1;0;0;0;",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 253
+      }
+    },
+    {
+      "index": 66,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 62
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300CMD;Res;511848119;319H;Disable1",
+        "hex": "5354333030434d443b5265733b3531313834383131393b333139483b44697361626c6531"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "319H;Disable1",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 257
+      }
+    },
+    {
+      "index": 67,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 63
+      },
+      "input": {
+        "type": "buffer",
+        "text": "-Error",
+        "hex": "2d4572726f72"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 260
+      }
+    },
+    {
+      "index": 68,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 64
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;907510186;552;20180504;23:15:45;3af54e5331;+19.301833;-099.190657;000.246;000.00;1;28462;80;1;0;0423;02;334;05;-215;20051;1;4;100",
+        "hex": "53543931303b4c6f636174696f6e3b3930373531303138363b3535323b32303138303530343b32333a31353a34353b336166353465353333313b2b31392e3330313833333b2d3039392e3139303635373b3030302e3234363b3030302e30303b313b32383436323b38303b313b303b303432333b30323b3333343b30353b2d3231353b32303035313b313b343b313030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 264
+      }
+    },
+    {
+      "index": 69,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 65
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Alert;485195;20170409;22:37:41;3be0133057;+24.882410;-107.509152;000.070;000.00;1;286734;72;02;295;05;-415;4912;255;10;10",
+        "hex": "53543931303b416c6572743b3438353139353b32303137303430393b32323a33373a34313b336265303133333035373b2b32342e3838323431303b2d3130372e3530393135323b3030302e3037303b3030302e30303b313b3238363733343b37323b30323b3239353b30353b2d3431353b343931323b3235353b31303b3130"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 268
+      }
+    },
+    {
+      "index": 70,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 66
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;485195;528;20170410;01:18:57;f1dd134840;+24.787139;-107.434679;000.020;000.00;1;286734;100;1;0;0188;02;295;05;-339;4936;255;4;74",
+        "hex": "53543931303b4c6f636174696f6e3b3438353139353b3532383b32303137303431303b30313a31383a35373b663164643133343834303b2b32342e3738373133393b2d3130372e3433343637393b3030302e3032303b3030302e30303b313b3238363733343b3130303b313b303b303138383b30323b3239353b30353b2d3333393b343933363b3235353b343b3734"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 272
+      }
+    },
+    {
+      "index": 71,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 67
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Location;560266;500;20161207;21:33:11;af910be101;-25.504234;-049.278003;000.080;000.00;1;10054889;70;1;1;1311;02;724;06;-317;3041;2;10;92",
+        "hex": "53543931303b4c6f636174696f6e3b3536303236363b3530303b32303136313230373b32313a33333a31313b616639313062653130313b2d32352e3530343233343b2d3034392e3237383030333b3030302e3038303b3030302e30303b313b31303035343838393b37303b313b313b313331313b30323b3732343b30363b2d3331373b333034313b323b31303b3932"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 276
+      }
+    },
+    {
+      "index": 72,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 68
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST910;Emergency;238569;528;20170403;00:02:09;7574160020;+19.661292;-099.144473;000.176;000.00;1;228638;1",
+        "hex": "53543931303b456d657267656e63793b3233383536393b3532383b32303137303430333b30303a30323a30393b373537343136303032303b2b31392e3636313239323b2d3039392e3134343437333b3030302e3137363b3030302e30303b313b3232383633383b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 280
+      }
+    },
+    {
+      "index": 73,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecode#1",
+        "step": 69
+      },
+      "config": [
+        {
+          "method": "setProtocolType",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;007878646;40;319H;20250521;21:52:14;54728;-30.021829;-051.204818;000.000;077.61;0;0;35310247;14.33;000000;1;1306;069596;4.1;1;23675;724;5;-75;1351;1",
+        "hex": "53543330305354543b3030373837383634363b34303b333139483b32303235303532313b32313a35323a31343b35343732383b2d33302e3032313832393b2d3035312e3230343831383b3030302e3030303b3037372e36313b303b303b33353331303234373b31342e33333b3030303030303b313b313330363b3036393539363b342e313b313b32333637353b3732343b353b2d37353b313335313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 286
+      }
+    },
+    {
+      "index": 74,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeCrash",
+        "disabled": true
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeCrash#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4352523b303931303030303036333b313b313b303135303b16011c150f0ad82f6c0000000000ae037085fbff7700fd00faff6300f30000006800fb000d007100fa00f32f6c00000000005e044a80fcff6f000301e1ff5d00e900e1ff6400e600f4ff5b00ec000a306c00000000002104248306006c000501fcff5b00e00001006e000101eeff4e00e10022306c00000000005c041a7e00006a00010100005d00f800b5ff7cffdf0050009300fc003b44350d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none",
+            "attributes": [
+              {
+                "key": "gSensor",
+                "keyRef": "Position.KEY_G_SENSOR",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 298
+      }
+    },
+    {
+      "index": 75,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeTemperature"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeTemperature#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeAdc",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;008594432;20;492;20200212;18:58:30;060bb0e1;334;20;36bb;45;+19.337897;-099.064489;000.398;000.00;12;1;5049883;13.61;100100;2;1198;013762;4.2;1;4.68",
+        "hex": "53543630305354543b3030383539343433323b32303b3439323b32303230303231323b31383a35383a33303b30363062623065313b3333343b32303b333662623b34353b2b31392e3333373839373b2d3039392e3036343438393b3030302e3339383b3030302e30303b31323b313b353034393838333b31332e36313b3130303130303b323b313139383b3031333736323b342e323b313b342e3638"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "adc1",
+                "keyRef": "Position.PREFIX_ADC + 1",
+                "value": 4.68,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 312
+      }
+    },
+    {
+      "index": 76,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeTemperature"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeTemperature#1",
+        "step": 2
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeAdc",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setIncludeTemp",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;008350848;35;523;20191102;13:49:46;0bf14fdb;334;20;2f19;57;+20.466737;-100.825455;000.006;000.00;11;1;10274175;11.36;00000000;1;0300;018353;4.2;1;0.00;;;;00000000000000;0;28EE56B911160234:+13.7;:;:",
+        "hex": "53543630305354543b3030383335303834383b33353b3532333b32303139313130323b31333a34393a34363b30626631346664623b3333343b32303b326631393b35373b2b32302e3436363733373b2d3130302e3832353435353b3030302e3030363b3030302e30303b31313b313b31303237343137353b31312e33363b30303030303030303b313b303330303b3031383335333b342e323b313b302e30303b3b3b3b30303030303030303030303030303b303b323845453536423931313136303233343a2b31332e373b3a3b3a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp2",
+                "keyRef": "Position.PREFIX_TEMP + 2",
+                "value": 13.7,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 318
+      }
+    },
+    {
+      "index": 77,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeTemperature"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeTemperature#1",
+        "step": 3
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeAdc",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setIncludeTemp",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;205173382;07;564;20160322;23:23:18;232e19;+19.288278;-099.128750;000.122;000.00;9;1;478391;11.53;000100;1;9498;079324;4.3;1;0.00;0.00;0.00;00000000000000;0;2898E16006000058:-20.8;2861626006000039:+2.5;:",
+        "hex": "53543330305354543b3230353137333338323b30373b3536343b32303136303332323b32333a32333a31383b3233326531393b2b31392e3238383237383b2d3039392e3132383735303b3030302e3132323b3030302e30303b393b313b3437383339313b31312e35333b3030303130303b313b393439383b3037393332343b342e333b313b302e30303b302e30303b302e30303b30303030303030303030303030303b303b323839384531363030363030303035383a2d32302e383b323836313632363030363030303033393a2b322e353b3a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 322
+      }
+    },
+    {
+      "index": 78,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeTemperature"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeTemperature#1",
+        "step": 4
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeAdc",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setIncludeTemp",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300EVT;205173382;07;564;20160322;23:23:18;232e19;+19.288278;-099.128750;000.122;000.00;9;1;478391;11.53;000100;2;1;9498;079324;4.3;1;0.00;0.00;0.00;00000000000000;0;2898E16006000058:-20.8;2861626006000039:+2.5;:",
+        "hex": "53543330304556543b3230353137333338323b30373b3536343b32303136303332323b32333a32333a31383b3233326531393b2b31392e3238383237383b2d3039392e3132383735303b3030302e3132323b3030302e30303b393b313b3437383339313b31312e35333b3030303130303b323b313b393439383b3037393332343b342e333b313b302e30303b302e30303b302e30303b30303030303030303030303030303b303b323839384531363030363030303035383a2d32302e383b323836313632363030363030303033393a2b322e353b3a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 326
+      }
+    },
+    {
+      "index": 79,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeTemperature"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeTemperature#1",
+        "step": 5
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeAdc",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setIncludeTemp",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST600STT;008349958;35;523;20181112;00:49:30;0bf10d4e;334;20;2f19;22;+20.552718;-100.824478;050.021;095.41;12;1;1303603;14.30;10000000;4;8911;001987;4.1;0;0.00;;;;00000000000000;0;2826C8A70800000C:+26.6;:;:",
+        "hex": "53543630305354543b3030383334393935383b33353b3532333b32303138313131323b30303a34393a33303b30626631306434653b3333343b32303b326631393b32323b2b32302e3535323731383b2d3130302e3832343437383b3035302e3032313b3039352e34313b31323b313b313330333630333b31342e33303b31303030303030303b343b383931313b3030313938373b342e313b303b302e30303b3b3b3b30303030303030303030303030303b303b323832364338413730383030303030433a2b32362e363b3a3b3a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 330
+      }
+    },
+    {
+      "index": 80,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeRpm"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeRpm#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setIncludeRpm",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;907131077;04;706;20190227;23:59:34;cc719;-12.963490;-038.499587;000.067;000.00;7;1;57095;12.50;000000;1;0337;000207;0.0;1;0;012E717F010000;1",
+        "hex": "53543330305354543b3930373133313037373b30343b3730363b32303139303232373b32333a35393a33343b63633731393b2d31322e3936333439303b2d3033382e3439393538373b3030302e3036373b3030302e30303b373b313b35373039353b31322e35303b3030303030303b313b303333373b3030303230373b302e303b313b303b30313245373137463031303030303b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "rpm",
+                "keyRef": "Position.KEY_RPM",
+                "value": 0,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 344
+      }
+    },
+    {
+      "index": 81,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeHours"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeHours#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300ALT;007239104;40;313;20190112;01:07:16;c99139;+04.703287;-074.148897;000.000;189.72;21;1;425512;12.61;100000;33;003188;4.1;1",
+        "hex": "5354333030414c543b3030373233393130343b34303b3331333b32303139303131323b30313a30373a31363b6339393133393b2b30342e3730333238373b2d3037342e3134383839373b3030302e3030303b3138392e37323b32313b313b3432353531323b31322e36313b3130303030303b33333b3030333138383b342e313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "hours",
+                "keyRef": "Position.KEY_HOURS",
+                "value": 191280000,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 357
+      }
+    },
+    {
+      "index": 82,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeDriver"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeDriver#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300HTE;511050566;45;308;20200909;13:38:38;0;12.50;001354;0.0;1;0;1;1;0;-27.636632;-052.277933;-27.636675;-052.277947;000.000;002.296;0;00000000000000",
+        "hex": "53543330304854453b3531313035303536363b34353b3330383b32303230303930393b31333a33383a33383b303b31322e35303b3030313335343b302e303b313b303b313b313b303b2d32372e3633363633323b2d3035322e3237373933333b2d32372e3633363637353b2d3035322e3237373934373b3030302e3030303b3030322e3239363b303b3030303030303030303030303030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "00000000000000",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 368
+      }
+    },
+    {
+      "index": 83,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeDriver"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeDriver#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "ST300HTE;100850001;04;248;20110101;00:13:52;167559;12.28;004005;0.0;1;0;3;3;0;-22.881018;-047.070831;-22.881018;-047.070831;000.000;000.000;0;0;3;0;0;0;01E04D44160000",
+        "hex": "53543330304854453b3130303835303030313b30343b3234383b32303131303130313b30303a31333a35323b3136373535393b31322e32383b3030343030353b302e303b313b303b333b333b303b2d32322e3838313031383b2d3034372e3037303833313b2d32322e3838313031383b2d3034372e3037303833313b3030302e3030303b3030302e3030303b303b303b333b303b303b303b3031453034443434313630303030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "01E04D44160000",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 372
+      }
+    },
+    {
+      "index": 84,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeDriver"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeDriver#1",
+        "step": 3
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;807469112;45;315;20231215;15:25:03;104147;-16.030168;-047.989150;000.000;000.00;19;1;8600;12.14;000010;1;0456;000373;4.1;1;01B54221010000;0",
+        "hex": "53543330305354543b3830373436393131323b34353b3331353b32303233313231353b31353a32353a30333b3130343134373b2d31362e3033303136383b2d3034372e3938393135303b3030302e3030303b3030302e30303b31393b313b383630303b31322e31343b3030303031303b313b303435363b3030303337333b342e313b313b30314235343232313031303030303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "01B54221010000",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 378
+      }
+    },
+    {
+      "index": 85,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SuntechProtocolDecoderTest",
+        "method": "testDecodeDriver"
+      },
+      "handler": {
+        "class": "SuntechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolDecoderTest.testDecodeDriver#1",
+        "step": 4
+      },
+      "config": [
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "method": "setHbm",
+          "args": [
+            {
+              "type": "int",
+              "value": 2
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "ST300STT;007878646;40;319H;20250521;21:52:14;54728;-30.021829;-051.204818;000.000;077.61;0;0;35310247;14.33;000000;1;1306;069596;4.1;1;23675;724;5;-75;1351;1",
+        "hex": "53543330305354543b3030373837383634363b34303b333139483b32303235303532313b32313a35323a31343b35343732383b2d33302e3032313832393b2d3035312e3230343831383b3030302e3030303b3037372e36313b303b303b33353331303234373b31342e33333b3030303030303b313b313330363b3036393539363b342e313b313b32333637353b3732343b353b2d37353b313335313b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": null,
+                "type": "null"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "line": 384
+      }
+    },
+    {
+      "index": 86,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "SuntechProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "SuntechProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SuntechProtocolEncoderTest.testEncode#3",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "SuntechProtocolDecoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ],
+          "injected": true
+        },
+        {
+          "class": "SuntechProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "rebootDevice"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "SA200CMD;123456789012345;02;Reboot\r"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SuntechProtocolEncoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

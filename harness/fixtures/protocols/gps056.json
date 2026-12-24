@@ -1,0 +1,193 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gps056",
+  "protocolClass": "Gps056Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Gps056FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Gps056ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Gps056FrameDecoder": [
+      "gps056"
+    ],
+    "Gps056ProtocolDecoder": [
+      "gps056"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Gps056FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gps056FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Gps056FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242435314750534c5f30323836323436323033333738323934361905110f160b0b7710584e1cbd1b9b4500005b100300fb0a071700ffff230030"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242435314750534c5f30323836323436323033333738323934361905110f160b0b7710584e1cbd1b9b4500005b100300fb0a071700ffff23"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gps056FrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Gps056FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gps056FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Gps056FrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242432354c4f474e5f3131383632343632303333373832393436322e3123"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242432354c4f474e5f3131383632343632303333373832393436322e3123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gps056FrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Gps056ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gps056ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gps056ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$$25LOGN_118624620337829462.1#",
+        "hex": "242432354c4f474e5f3131383632343632303333373832393436322e3123"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gps056ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gps056ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gps056ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gps056ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242435314750534c5f30323836333037313031353034353834391d0a0e091a0a0b1112c34e1e23230a45ff00000000000000000000000023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gps056ProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gps056ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gps056ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gps056ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424323853594e435f313138363330373130313530343538343900000000000023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gps056ProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

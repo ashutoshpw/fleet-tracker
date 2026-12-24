@@ -1,0 +1,85 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "telemax",
+  "protocolClass": "TelemaxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TelemaxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TelemaxProtocolDecoder": [
+      "telemax"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelemaxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelemaxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelemaxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "%067374070128"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelemaxProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelemaxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelemaxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelemaxProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "Y000007C6999999067374074649003C00A7018074666F60D66818051304321900000000C5"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelemaxProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

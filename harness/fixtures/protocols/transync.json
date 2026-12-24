@@ -1,0 +1,126 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "transync",
+  "protocolClass": "TranSyncProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TranSyncFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/TranSyncProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TranSyncFrameDecoder": [
+      "transync"
+    ],
+    "TranSyncProtocolDecoder": [
+      "transync"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TranSyncFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TranSyncFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TranSyncFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3a3a2b003d086256707324962001571019031c063824016604c60856f93000015f2df8530700000f1f2a310000000105000001628802050000000000050225e02323"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "3a3a2b003d086256707324962001571019031c063824016604c60856f93000015f2df8530700000f1f2a310000000105000001628802050000000000050225e02323"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TranSyncFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TranSyncProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TranSyncProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TranSyncProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3a3a2b583f086065705154043900801017050b11190f01623ef40887dff00000c25e9ff707000007152a2d0000000105004794916902050000100000050252ee060200822323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TranSyncProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TranSyncProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TranSyncProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TranSyncProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3a3a2b583f086065705154043900801017050b11190f01623ef40887dff00000c25e9ff707000007152a2d0000000105004794916902050000000000050252ee060200822323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TranSyncProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

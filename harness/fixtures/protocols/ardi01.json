@@ -1,0 +1,96 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "ardi01",
+  "protocolClass": "Ardi01Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Ardi01ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Ardi01ProtocolDecoder": [
+      "ardi01"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Ardi01ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Ardi01ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Ardi01ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "013227003054776,20141010052719,24.4736042,56.8445807,110,289,40,7,5,78,-1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-10-10T05:27:19.000Z",
+              "fixTimeMs": 1412918839000,
+              "valid": true,
+              "latitude": 56.84458,
+              "longitude": 24.4736
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Ardi01ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Ardi01ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Ardi01ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Ardi01ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "013227003054776,20141010052719,24.4736042,56.8445807,110,289,40,7,5,78,-1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Ardi01ProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}
