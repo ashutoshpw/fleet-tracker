@@ -1,0 +1,26 @@
+[
+  {
+    "averageSpeed": "number",
+    "business": "boolean",
+    "deviceId": "integer|number",
+    "deviceName": "string",
+    "distance": "number",
+    "driverName": "null",
+    "driverUniqueId": "null",
+    "duration": "integer|number",
+    "endAddress": "null",
+    "endLat": "number",
+    "endLon": "number",
+    "endOdometer": "number",
+    "endPositionId": "integer|number",
+    "endTime": "string",
+    "maxSpeed": "number",
+    "spentFuel": "integer|number",
+    "startAddress": "null",
+    "startLat": "number",
+    "startLon": "number",
+    "startOdometer": "number",
+    "startPositionId": "integer|number",
+    "startTime": "string"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "accuracy": "integer|number",
+  "address": "null",
+  "altitude": "integer|number",
+  "attributes": {
+    "batteryLevel": "integer|number",
+    "distance": "integer|number",
+    "motion": "boolean",
+    "totalDistance": "integer|number"
+  },
+  "course": "integer|number",
+  "deviceId": "integer|number",
+  "deviceTime": "string",
+  "fixTime": "string",
+  "geofenceIds": "null",
+  "id": "integer|number",
+  "latitude": "number",
+  "longitude": "number",
+  "network": "null",
+  "protocol": "string",
+  "serverTime": "string",
+  "speed": "integer|number",
+  "valid": "boolean"
+}

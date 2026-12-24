@@ -1,0 +1,73 @@
+{
+  "geofence": [
+    "/description must be string",
+    "Geofence/description must be string"
+  ],
+  "point": [
+    "/description must be string",
+    "Point/description must be string"
+  ],
+  "position-latest": [
+    "/0/address must be string",
+    "/0/geofenceIds must be array",
+    "/0/network must be object",
+    "Position/address must be string",
+    "Position/geofenceIds must be array",
+    "Position/network must be object"
+  ],
+  "report-combined": [
+    "/0/positions/0/address must be string",
+    "/0/positions/0/geofenceIds must be array",
+    "/0/positions/0/network must be object"
+  ],
+  "report-route": [
+    "/0/address must be string",
+    "/0/geofenceIds must be array",
+    "/0/network must be object",
+    "/1/address must be string",
+    "/1/geofenceIds must be array",
+    "/1/network must be object",
+    "/2/address must be string",
+    "/2/geofenceIds must be array",
+    "/2/network must be object",
+    "/3/address must be string",
+    "/3/geofenceIds must be array",
+    "/3/network must be object"
+  ],
+  "report-stops": [
+    "/0/address must be string"
+  ],
+  "report-trips": [
+    "/0/driverName must be string",
+    "/0/driverUniqueId must be string",
+    "/0/endAddress must be string",
+    "/0/startAddress must be string"
+  ],
+  "server": [
+    "/announcement must be string",
+    "/bingKey must be string",
+    "/coordinateFormat must be string",
+    "/map must be string",
+    "/mapUrl must be string",
+    "/poiLayer must be string",
+    "Server/announcement must be string",
+    "Server/bingKey must be string",
+    "Server/coordinateFormat must be string",
+    "Server/map must be string",
+    "Server/mapUrl must be string",
+    "Server/poiLayer must be string"
+  ],
+  "session-user": [
+    "/password must be string",
+    "User/password must be string"
+  ],
+  "socket-position": [
+    "Position/address must be string",
+    "Position/geofenceIds must be array",
+    "Position/network must be object"
+  ],
+  "user": [
+    "/password must be string",
+    "User/password must be string"
+  ]
+}

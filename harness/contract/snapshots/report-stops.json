@@ -1,0 +1,20 @@
+[
+  {
+    "address": "null",
+    "averageSpeed": "integer|number",
+    "deviceId": "integer|number",
+    "deviceName": "string",
+    "distance": "integer|number",
+    "duration": "integer|number",
+    "endOdometer": "number",
+    "endTime": "string",
+    "engineHours": "integer|number",
+    "latitude": "number",
+    "longitude": "number",
+    "maxSpeed": "integer|number",
+    "positionId": "integer|number",
+    "spentFuel": "integer|number",
+    "startOdometer": "integer|number",
+    "startTime": "string"
+  }
+]

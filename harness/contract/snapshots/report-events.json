@@ -1,0 +1,12 @@
+[
+  {
+    "attributes": {},
+    "deviceId": "integer|number",
+    "eventTime": "string",
+    "geofenceId": "integer|number",
+    "id": "integer|number",
+    "maintenanceId": "integer|number",
+    "positionId": "integer|number",
+    "type": "string"
+  }
+]

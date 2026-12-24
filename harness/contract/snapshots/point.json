@@ -1,0 +1,8 @@
+{
+  "attributes": {},
+  "description": "null",
+  "id": "integer|number",
+  "latitude": "number",
+  "longitude": "number",
+  "name": "string"
+}

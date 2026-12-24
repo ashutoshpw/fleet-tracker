@@ -33,6 +33,9 @@ services:
       DATABASE_USER: traccar
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       LOGGER_CONSOLE: "true"
+      # Traccar's default reverse geocoder sends positions to a third-party service. Keep it off
+      # unless a geocoder is chosen and configured on purpose.
+      GEOCODER_ENABLE: "false"
     volumes:
       - traccar-logs:/opt/traccar/logs
     ports:

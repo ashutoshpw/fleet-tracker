@@ -1,0 +1,8 @@
+{
+  "attributes": {},
+  "id": "integer|number",
+  "name": "string",
+  "period": "integer|number",
+  "start": "integer|number",
+  "type": "string"
+}

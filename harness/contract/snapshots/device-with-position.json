@@ -1,0 +1,17 @@
+{
+  "attributes": {},
+  "calendarId": "integer|number",
+  "category": "null",
+  "contact": "null",
+  "disabled": "boolean",
+  "expirationTime": "null",
+  "groupId": "integer|number",
+  "id": "integer|number",
+  "lastUpdate": "string",
+  "model": "null",
+  "name": "string",
+  "phone": "null",
+  "positionId": "integer|number",
+  "status": "string",
+  "uniqueId": "string"
+}
