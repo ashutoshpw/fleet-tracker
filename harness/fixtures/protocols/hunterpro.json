@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "hunterpro",
+  "protocolClass": "HunterProProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/HunterProProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "HunterProProtocolDecoder": [
+      "hunterpro"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "HunterProProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "HunterProProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "HunterProProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": ">0002<$GPRMC,170559.000,A,0328.3045,N,07630.0735,W,0.73,266.16,200816,,,A77, s000078015180\",0MD"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/HunterProProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "freematics",
+  "protocolClass": "FreematicsProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "FreematicsProtocolDecoder": [
+      "freematics"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "UCFLFAYM#EV=4,TS=373624,ID=UCFLFAYM,SSI=-79,VIN=WAUZZZ8K9CA123456*D7"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "vin",
+                "keyRef": "Position.KEY_VIN",
+                "value": "WAUZZZ8K9CA123456",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "UCFLFAYM#0:33770,24:300,82:53.000000,*F9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "M0ZR4X0#0:204391,11:140221,10:8445000,A:49.215920,B:18.737755,C:410,D:0,E:208,24:1252,20:0;0;0,82:47*B5"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "1#EV=2,TS=1871902,ID=ESP32305C06C40A24*AC"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "0#EV=1,TS=23930,ID=ID1C6606C40A24,SK=TEST_SERVER_KEY*49"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "1#0:102560,20:0;0;0,24:425,10:4285580,A:-35.803696,B:175.748413,C:0.22,D:0.41,F:5,0:103174,20:0;0;0,24:423,10:4285660,A:-35.803696,B:175.748413,C:0.22,D:0.41,F:5,30:88193792*21"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "1#0:49244,20:0;0;0,24:423,0:50779,20:0;0;0,24:425,30:32924444*38"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "1#0:47607,20:0;0;0,24:423,0:48732,20:0;0;0,24:428,10:4280140,A:0.000000,B:0.000000,C:0.00,D:18520000.00,F:2,30:32924444*BA"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "none"
+          },
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "1#0:68338,10D:79,30:1010,105:199,10C:4375,104:56,111:62,20:0;-1;95,10:6454200,A:-32.727482,B:150.150301,C:159,D:0,F:5,24:1250*7A"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "1#0=68338,10D=79,30=1010,105=199,10C=4375,104=56,111=62,20=0;-1;95,10=6454200,A=-32.727482,B=150.150301,C=159,D=0,F=5,24=1250*7A"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "text",
+        "text": "M0ZR4X0#0:566624,24:1246,20:0;0;0*D"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 55
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "FreematicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreematicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreematicsProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "text",
+        "text": "M0ZR4X0#DF=4208,SSI=-71,EV=1,TS=20866,ID=M0ZR4X0*9E"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java",
+        "line": 59
+      }
+    }
+  ]
+}

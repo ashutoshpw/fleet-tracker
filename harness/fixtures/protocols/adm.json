@@ -1,0 +1,626 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "adm",
+  "protocolClass": "AdmProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/AdmFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/AdmProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "AdmFrameDecoder": [
+      "adm"
+    ],
+    "AdmProtocolDecoder": [
+      "adm"
+    ],
+    "AdmProtocolEncoder": [
+      "adm"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AdmFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AdmFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "38363931353330343235323337383400003728e000001402441d5f42c3711642930d000000c7000a461954f25fd82ed508000000000000000044000000010000000000140000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "38363931353330343235323337383400003728e000001402441d5f42c3711642930d000000c7000a461954f25fd82ed508000000000000000044000000010000000000140000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AdmFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AdmFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "000042033836393135333034323532333738340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000078"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "000042033836393135333034323532333738340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000078"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AdmFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AdmFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "010022003300072020000000000000000044062a330000000000107f10565d4a8310"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "010022003300072020000000000000000044062a330000000000107f10565d4a8310"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "38363931353330343235323337383400003728e000001402441d5f42c3711642930d000000c7000a461954f25fd82ed508000000000000000044000000010000000000140000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "000042033836393135333034323532333738340000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000078"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00003728e000001402591d5f42e8711642f100000000df0007483223f35fe02eab0800000000000000004400000001000000000018000000003728e000001402591d5f42e8711642f100000000df0006496e23f35fe22e9a0800000000000000004400000001000000000017000000003728e000001402591d5f42e8711642f100000000df000748aa23f35fe22e4a07000000000000000043000100010000000000180000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "010042033836313331313030323639343838320501000000000000000000000000000000000000000000000000000000000000000000000000000000000000000073"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01002e40041c0744009dfe6742c6c860427402000000f4ff077752c8f55b000000000b4132010213430100041e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01002680336510002062a34c423dcf8e42a50b1700005801140767e30f568f2534107d220000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "010022003300072020000000000000000044062a330000000000107f10565d4a8310"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0100268033641080207aa34c424ccf8e4239030800005b01140755e30f560000f00f70220000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01002680336510002062a34c423dcf8e42a50b1700005801140767e30f568f2534107d220000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01002200333508202000000000000000007f0d9f030000000000e39a1056e24a8210"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AdmProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AdmProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01008449443d3120536f66743d30783531204750533d313036382054696d653d30383a35393a32302031302e30392e31372056616c3d30204c61743d36312e36373738204c6f6e3d35302e3832343520563d3020536174436e743d342b3720537461743d30783030313020496e5f616c61726d3d30783030000000000000000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 14,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "AdmProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "AdmProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "getDeviceStatus"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "STATUS\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolEncoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 15,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "AdmProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "AdmProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AdmProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "INPUT 0"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "INPUT 0\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AdmProtocolEncoderTest.java",
+        "line": 40
+      }
+    }
+  ]
+}

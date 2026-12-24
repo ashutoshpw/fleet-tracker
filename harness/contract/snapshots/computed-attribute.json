@@ -1,0 +1,8 @@
+{
+  "attribute": "string",
+  "description": "string",
+  "expression": "string",
+  "id": "integer|number",
+  "priority": "integer|number",
+  "type": "string"
+}

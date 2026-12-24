@@ -1,0 +1,89 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "flexiblereport",
+  "protocolClass": "FlexibleReportProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/FlexibleReportProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "FlexibleReportProtocolDecoder": [
+      "flexiblereport"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FlexibleReportProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FlexibleReportProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FlexibleReportProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7d010015875000013001001028fd98991830002e7fffffff0c28fd989903f6540a07f250ed00000f02f2140f5ea20000000000000202d4000a1f8b0100000708ffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FlexibleReportProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FlexibleReportProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FlexibleReportProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FlexibleReportProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7d010860112040978399000027e3cfc30130002e7fffffff0c00000000055d4a800aba9500000000000000002f5d0e800000000000ffffffff158a0000000000ffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FlexibleReportProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "ramac",
+  "protocolClass": "RamacProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RamacProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RamacProtocolDecoder": [
+      "ramac"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RamacProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RamacProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RamacProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"PacketType\": 0,\"SeqNumber\": 4,\"UpdateDate\": \"2022-05-06 12:25:35\",\"Alert\": 42,\"AlertMessage\": \"Low Battery\",\"Mode\": 1,\"ModeText\": \"Help Me\",\"SigfoxTXInterval\": 2,\"GpsFixInterval\": 3,\"SigfoxTXIntervalText\": \"2 Seconds\",\"GpsFixIntervalText\": \"3 Seconds\",\"BatteryPercentage\": 4,\"Battery\": 0.1,\"Temperature\": -22,\"HwVersion\": 7,\"FirmwareVersion\": 8,\"DeviceId\": \"A10001\",\"DeviceType\": \"12\",\"DeviceTypeText\": \"RAMAC P1\"}",
+          "hex": "7b225061636b657454797065223a20302c225365714e756d626572223a20342c2255706461746544617465223a2022323032322d30352d30362031323a32353a3335222c22416c657274223a2034322c22416c6572744d657373616765223a20224c6f772042617474657279222c224d6f6465223a20312c224d6f646554657874223a202248656c70204d65222c22536967666f785458496e74657276616c223a20322c22477073466978496e74657276616c223a20332c22536967666f785458496e74657276616c54657874223a202232205365636f6e6473222c22477073466978496e74657276616c54657874223a202233205365636f6e6473222c224261747465727950657263656e74616765223a20342c2242617474657279223a20302e312c2254656d7065726174757265223a202d32322c22487756657273696f6e223a20372c224669726d7761726556657273696f6e223a20382c224465766963654964223a2022413130303031222c2244657669636554797065223a20223132222c224465766963655479706554657874223a202252414d4143205031227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RamacProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RamacProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RamacProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RamacProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"PacketType\": 1,\"SeqNumber\": 4,\"UpdateDate\": \"2022-05-06 12:25:35\",\"Alert\": 0,\"AlertMessage\": \"\",\"Latitude\": -25.87586735939189,\"Longitude\": 28.179579268668846,\"Speed\": 1,\"COG\": 3,\"EstimatedAccuracy\": 3,\"LastLocation\": 0,\"LastLocationText\": \"NEW LOCATION\",\"IsMoving\": 0,\"IsMovingText\": \"STATIONARY\",\"GpsEvent\": 5,\"GpsEventText\": \"Heartbeat\",\"DeviceId\": \"A10001\",\"DeviceType\": \"12\",\"DeviceTypeText\": \"RAMAC P1\"}",
+          "hex": "7b225061636b657454797065223a20312c225365714e756d626572223a20342c2255706461746544617465223a2022323032322d30352d30362031323a32353a3335222c22416c657274223a20302c22416c6572744d657373616765223a2022222c224c61746974756465223a202d32352e38373538363733353933393138392c224c6f6e676974756465223a2032382e3137393537393236383636383834362c225370656564223a20312c22434f47223a20332c22457374696d617465644163637572616379223a20332c224c6173744c6f636174696f6e223a20302c224c6173744c6f636174696f6e54657874223a20224e4557204c4f434154494f4e222c2249734d6f76696e67223a20302c2249734d6f76696e6754657874223a202253544154494f4e415259222c224770734576656e74223a20352c224770734576656e7454657874223a2022486561727462656174222c224465766963654964223a2022413130303031222c2244657669636554797065223a20223132222c224465766963655479706554657874223a202252414d4143205031227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RamacProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RamacProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RamacProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RamacProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"PacketType\": 2,\"SeqNumber\": 4,\"UpdateDate\": \"2022-05-06 12:25:35\",\"Alert\": 19,\"AlertMessage\": \"P1 Panic\",\"Event\": 16,\"DeviceId\": \"A10001\",\"DeviceType\": \"12\",\"DeviceTypeText\": \"RAMAC P1\",\"Latitude\": -25.875867359392,\"Longitude\": 28.179579268669,\"LocationDateTime\": \"2022-05-05 08:48:11\"}",
+          "hex": "7b225061636b657454797065223a20322c225365714e756d626572223a20342c2255706461746544617465223a2022323032322d30352d30362031323a32353a3335222c22416c657274223a2031392c22416c6572744d657373616765223a202250312050616e6963222c224576656e74223a2031362c224465766963654964223a2022413130303031222c2244657669636554797065223a20223132222c224465766963655479706554657874223a202252414d4143205031222c224c61746974756465223a202d32352e3837353836373335393339322c224c6f6e676974756465223a2032382e3137393537393236383636392c224c6f636174696f6e4461746554696d65223a2022323032322d30352d30352030383a34383a3131227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RamacProtocolDecoderTest.java",
+        "line": 22
+      }
+    }
+  ]
+}

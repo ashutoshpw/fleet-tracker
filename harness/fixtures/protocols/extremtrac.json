@@ -1,0 +1,225 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "extremtrac",
+  "protocolClass": "ExtremTracProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ExtremTracProtocolDecoder": [
+      "extremtrac"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,862106020628733,050859.000,A,1404.8573,N,08710.9967,W,0.00,0,080117,0,,00C8,00218,99,,,,,,0.00"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,10000000001,092313.299,A,2238.8947,N,11355.2253,E,0.00,311.19,010307,0,,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,00000000000,092244.000,A,0000.0000,S,00000.0000,E,0.00,0.00,101016,0,,8000,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,092313.299,A,2238.8947,N,11355.2253,E,0.00,311.19,010307,0,,1111,1111"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,092313.299,A,2238.8947,N,11355.2253,E,0.00,311.19,010307,0,,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ExtremTracProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ExtremTracProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ExtremTracProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,100936.000,A,0000.0000,S,00000.0000,E,0.00,0.00,101016,0,,8000,0"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java",
+        "line": 31
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pretrace",
+  "protocolClass": "PretraceProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PretraceProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/PretraceProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "PretraceProtocolDecoder": [
+      "pretrace"
+    ],
+    "PretraceProtocolEncoder": [
+      "pretrace"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PretraceProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PretraceProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PretraceProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "(867967021915915U1110A1701201500102238.1700N11401.9324E000264000000000009001790000000,&P11A4,F1050^47"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PretraceProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PretraceProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PretraceProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PretraceProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "(864244029498838U1110A1509250653072238.1641N11401.9213E000196000000000406002990000000,&P195%,T1050,F14A5,R104C51E47B^30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PretraceProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "PretraceProtocolEncoderTest",
+        "method": "testEncodePositionPeriodic"
+      },
+      "handler": {
+        "class": "PretraceProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PretraceProtocolEncoderTest.testEncodePositionPeriodic#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 300
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(123456789012345D221300,300,,^69)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PretraceProtocolEncoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "PretraceProtocolEncoderTest",
+        "method": "testEncodeCustom"
+      },
+      "handler": {
+        "class": "PretraceProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PretraceProtocolEncoderTest.testEncodeCustom#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "D21012"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(123456789012345D21012^44)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PretraceProtocolEncoderTest.java",
+        "line": 34
+      }
+    }
+  ]
+}

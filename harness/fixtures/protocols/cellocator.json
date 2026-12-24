@@ -1,0 +1,545 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "cellocator",
+  "protocolClass": "CellocatorProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/CellocatorFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/CellocatorProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "CellocatorFrameDecoder": [
+      "cellocator"
+    ],
+    "CellocatorProtocolDecoder": [
+      "cellocator"
+    ],
+    "CellocatorProtocolEncoder": [
+      "cellocator"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "CellocatorFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "CellocatorFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500ba9880b00c80a7e003800000000000806000001210a14000613000000000d4457a5f71442ac02e80300000100040707000011171408060e1c08000100000200020000fd"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "4d4347500ba9880b00c80a7e003800000000000806000001210a14000613000000000d4457a5f71442ac02e80300000100040707000011171408060e1c08000100000200020000fd"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500003310f004018331424641a1d002000638000002a00b67ff6000000b8a5c7010000402d00040210af1ba9f88fb383fc10080100000000000000190015050ce80714"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "b8a5c7010000",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500098ab31000856b12b2c041016002c0023b3000021f3f5ffb04c8f0100000000000078dd0004020f716445f75f3b0701126e0200b303000036002538151b0ce607ab"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": true,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d43475000856308000004b2de1f04009e00200100000000696cf7ab002f1a00000000000000325c000402069bfde70857e22502f41c000036000000df0b0932100b09dc0719"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500bde66220048165400cb0000000000080600000124161400061300050402095501aaf8218787fcac390100010000070700013133150f07131905001e000100000293001e00697e6f24148240040000000083400400000000844004000000008540040000000086400400000000874004000000008840040000000089400400000000814004000000008c4004000000008d4004000000008e4004000000009140040000000090400400000000804004000000008a400400000000974004000000008b4004000000009d4004000000009b400400000000da"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500ba9880b00880a3900ee00000000000806000001210a140002b6001e0034419b1b1900400401000000014004000000000240046000000003400480000000044004da0a0000054004000000000640045e000000074004310000000840042b000000094004870000000b4004b10b00000c4004590000000d40040000000010400465000000114004780c000012400465650700144004a4000000154004207f000016400400000000174004000000001e4004000000001f40040000000020400400000000214004000000002440040000000006130003040211d67da4f7883aaf028403000001000007070001250a1004090e1905001e0001000062"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4350470041420f000402021226d8a70221d801010000000001000000000000000000000000c4d90000000ca7a741ff0096dd15a40700000000000000001619130c01e307e4"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d434750008ad01500080103011804000000460020000000005e750000000000000000000000c34300040204da4da30367195703e803000000000000000001030f0802e10778"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d434750008ad01500080102011804000000360060000000005e750000000000000000000000c24300040204da4da30367195703e80300000000000000003b020f0802e107df"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d4347500006000000081a02021204000000210062300000006b00e100000000000000000000e5a100040206614ea303181a57034e1200000000000000001525071403d60749"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d434750000101000008011f041804000000200100000000005e750000000000000000000000548500040204da4da30367195703e80300000000000000002014151007dd07f7"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CellocatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CellocatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4d434750005e930100080102041804000000200f20000000005e7500000000000000000000005af400040204da4da30367195703e8030000000000000000021a111e08dd0760"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 12,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "CellocatorProtocolEncoderTest",
+        "method": "testEncode",
+        "disabled": true
+      },
+      "handler": {
+        "class": "CellocatorProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CellocatorProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "outputControl"
+          },
+          "attributes": [
+            {
+              "key": "index",
+              "keyRef": "Command.KEY_INDEX",
+              "value": {
+                "type": "int",
+                "value": 0
+              }
+            },
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "1"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "4d434750000000000000000000000303101000000000000026"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CellocatorProtocolEncoderTest.java",
+        "line": 22
+      }
+    }
+  ]
+}

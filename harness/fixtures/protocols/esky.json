@@ -1,0 +1,491 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "esky",
+  "protocolClass": "EskyProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "EskyFrameDecoder": [
+      "esky"
+    ],
+    "EskyProtocolDecoder": [
+      "esky"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "EskyFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "EskyFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00"
+      },
+      "expect": {
+        "count": 0,
+        "frames": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "EskyFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "EskyFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454f3b303b3836313331313030363436313930383b523b363b3138303432303130343735313b322e39373839363b3130312e36353039313b302e37353b3332303b333339383b313b7c"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "454f3b303b3836313331313030363436313930383b523b363b3138303432303130343735313b322e39373839363b3130312e36353039313b302e37353b3332303b333339383b313b7c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "EskyFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "EskyFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454c3b313b3836343930363032393139363632363b3137303832323134333432363b"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "454c3b313b3836343930363032393139363632363b3137303832323134333432363b"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "EskyFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "EskyFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "EskyFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "EskyFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333"
+      },
+      "expect": {
+        "count": 2,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333"
+          },
+          {
+            "type": "binary",
+            "hex": "454f3b303b3836343930363032393139363632363b523b302b3137303830383135353335322b302e30303030302b302e30303030302b302e30302b302b3078312b302b302b302b31323333"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "ET;1;864431045310325;R;0+240303180628+-33.40958+149.56797+0.00+63+0xb+0+17814846+1168+0+0+WVWZZZ6RZFY242201+135+DTCNULL"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "ET;0;860337031066546;R;9+200717114059+41.32053+19.80761+0.30+0+0x2+8+40381744+0+1409+11"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "battery",
+                "keyRef": "Position.KEY_BATTERY",
+                "value": 14.09,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "ET;0;860337031078319;R;6+190317162511+41.32536+19.83144+0.14+0+0x0+0+18460312+0+1233+192"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": true,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "EO;0;861311006461908;R;6;180420104751;2.97896;101.65091;0.75;320;3398;1;|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "EL;1;864906029196626;170822143426;"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "EO;0;864906029196626;R;7+170822143646+-26.10806+27.94600+0.40+0+0x1+0+102540+0+1242"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "EO;0;864906029196626;R;0+170808155352+0.00000+0.00000+0.00+0+0x1+0+0+0+1233"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EskyProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EskyProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EskyProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "ET;1;014682000989425;R;0+171216001250+33.34405+-111.96682+0.00+0+0x1+0+25598+0+1257+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java",
+        "line": 41
+      }
+    }
+  ]
+}

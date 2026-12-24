@@ -1,0 +1,1153 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "navis",
+  "protocolClass": "NavisProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/NavisProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "NavisFrameDecoder": [
+      "navis"
+    ],
+    "NavisProtocolDecoder": [
+      "navis"
+    ],
+    "NavisProtocolEncoder": [
+      "navis"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeNtcb#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000000000000059009adb2a3e54250000000000ff1500040b0a1008291838001200760ee600000000000000000000000f1500040b0a10ac20703fb1aec23f00000000320149668f430000000000000000000000000000000000000000000000f3808080"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "404e5443010000000000000059009adb2a3e54250000000000ff1500040b0a1008291838001200760ee600000000000000000000000f1500040b0a10ac20703fb1aec23f00000000320149668f430000000000000000000000000000000000000000000000f3808080"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeNtcb#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000000000000013004e452a3e533a383636373935303331343130363839"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "404e5443010000000000000013004e452a3e533a383636373935303331343130363839"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeNtcb#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7f"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeFlex10#2",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setFlexDataSize",
+          "args": [
+            {
+              "type": "int",
+              "value": 73
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "7e54040000000400000030129957405c000b00632f9857405ccace03021e129101a103000000000000c4005ba3fe3b00000000120046100000000000001aff7f000080bfffff80000080bfffffffff9f"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7e54040000000400000030129957405c000b00632f9857405ccace03021e129101a103000000000000c4005ba3fe3b00000000120046100000000000001aff7f000080bfffff80000080bfffffffff9f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeFlex10#2",
+        "step": 2
+      },
+      "config": [
+        {
+          "method": "setFlexDataSize",
+          "args": [
+            {
+              "type": "int",
+              "value": 73
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "7e4101080000000917c057405c002b001833c057405cbbce030225129101a00300007c6102408900400c1b3cfce3b23a12004710e000000000001bff7f000080bfffff80000080bfffffffffb2"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7e4101080000000917c057405c002b001833c057405cbbce030225129101a00300007c6102408900400c1b3cfce3b23a12004710e000000000001bff7f000080bfffff80000080bfffffffffb2"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeFlex30Negotiation"
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeFlex30Negotiation#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000002a005e6c2a3e464c4558b01e1efffffe300a08080ffffe08000000580028002bc0000000000000b4000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "404e544301000000000000002a005e6c2a3e464c4558b01e1efffffe300a08080ffffe08000000580028002bc0000000000000b4000000000000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "NavisFrameDecoderTest",
+        "method": "testDecodeFlex30Data",
+        "disabled": true
+      },
+      "handler": {
+        "class": "NavisFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "NavisFrameDecoderTest.testDecodeFlex30Data#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e4104022106000517c4ae2f6180a9000e2fc4ae2f61471dff0171b35801d2050000a9870e412801d9d096466a37061000009474270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0308000000000000090cf70900000826fa000200b3ad2b00000826fa000200aad75200000826fa000200aa9cae2f6158020000000000000000000a14000000000000000000000000000000000000000026000000032106000b17dbae2f6180a9000e33daae2f61a11dff01edb15801d00500009c50e83f2f01ecd09646793706100000ab74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f61fd080000000000000000000a140100000000000000000000000000000000000000260000000421060054a0e7ae2f6180a9000e33e6ae2f61ba1dff01beb15801d305000038b977402201f0d09646163706100000b674270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0309000000000000080bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f6173040000000000000000000a14080000000000000000000000000000000000000026000000052106000517efae2f6180a9000f33efae2f61c21dff0166b15801df05000017f145404d00f5d09646693706100000bf74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090cf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f615b030000000000000000000a14020000000000000000000000000000000000000026000000a9"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7e4104022106000517c4ae2f6180a9000e2fc4ae2f61471dff0171b35801d2050000a9870e412801d9d096466a37061000009474270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0308000000000000090cf70900000826fa000200b3ad2b00000826fa000200aad75200000826fa000200aa9cae2f6158020000000000000000000a14000000000000000000000000000000000000000026000000032106000b17dbae2f6180a9000e33daae2f61a11dff01edb15801d00500009c50e83f2f01ecd09646793706100000ab74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f61fd080000000000000000000a140100000000000000000000000000000000000000260000000421060054a0e7ae2f6180a9000e33e6ae2f61ba1dff01beb15801d305000038b977402201f0d09646163706100000b674270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0309000000000000080bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f6173040000000000000000000a14080000000000000000000000000000000000000026000000052106000517efae2f6180a9000f33efae2f61c21dff0166b15801df05000017f145404d00f5d09646693706100000bf74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090cf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f615b030000000000000000000a14020000000000000000000000000000000000000026000000a9"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000007b000000130044342a3e533a383631373835303035323035303739"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000007b000000130047372a3e533a383631373835303035313236303639"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000000000000059009adb2a3e54250000000000ff1500040b0a1008291838001200760ee600000000000000000000000f1500040b0a10ac20703fb1aec23f00000000320149668f430000000000000000000000000000000000000000000000f3808080"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2016-11-11T21:00:04.000Z",
+              "fixTimeMs": 1478898004000,
+              "valid": true,
+              "latitude": 53.74336,
+              "longitude": 87.14437
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544300000000040000005a00c6812a3e410125e3a60700011705071503011030210c0000fa200910e6000000000000000000000001082106150010ae97643f88a39f3f0000000090001fcc6c450000000000000000000000000000000000000000000000f6808080"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000005a002e6c2a3e410125d7540100001512233a0b0a0f08026300000a000b000b00020000000000000000000c12233b0b0a0f03fd6d3f0fde603f00000000ba0051e0c845000000000000000000000000000000000000000000000080808080"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000007b0000005a0050692a3e410125db0e00000015110707110a0c0880630000aa39a2381600020000000000000000000c110708110a0cb389793f1aef263f00000000120034f516440000000000000000000000faff000000faff000000faff80808080"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000cdfbf5027200852e2a3e5406aa170000c11116162410001310a9110e80996b281003000a0008000000000000000000d207d207ffffff00fbff00fbff00fbff00fbff00fbff00fbff00fbff2d808080ffffffffffff2b161624100013509b0302b0f89201830500000000000037002fb8cf43eed5843a35003500"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2019-01-16T22:22:36.000Z",
+              "fixTimeMs": 1547677356000,
+              "valid": true,
+              "latitude": 56.318,
+              "longitude": 44.01523
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeNtcb"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeNtcb#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e54430100000045635902730081972a3e4101060b7e0e000b171328050d00133029110e00bc6141100200000000000000000000000000d207d307ffffff00fbff00fbff00fbff00fbff00fbff00fbff00fbff02808080ffffffffffff4f1328050d001371cd0302c5109101a60300000000000000003d1b37470000000096009600"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex10#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000c9b5f602130046c52a3e533a383639363936303439373232383235"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex10#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000aaecf6021300c8712a3e464c4558b00a0a45ffff300a08080f8388"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex10#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e54040000000400000030129957405c000b00632f9857405ccace03021e129101a103000000000000c4005ba3fe3b00000000120046100000000000001aff7f000080bfffff80000080bfffffffff9f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2019-01-17T10:23:20.000Z",
+              "fixTimeMs": 1547720600000,
+              "valid": true,
+              "latitude": 56.33996,
+              "longitude": 43.80762
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex10"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex10#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e4101080000000917c057405c002b001833c057405cbbce030225129101a00300007c6102408900400c1b3cfce3b23a12004710e000000000001bff7f000080bfffff80000080bfffffffffb2"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex20"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex20#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000a9eef602130043fb2a3e533a383639363936303439373337333835"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex20"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex20#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000a9eef6021a003f8e2a3e464c4558b014147afffff008080800000e00000000000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex20"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex20#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e5428000000280000002111d16b435c00a900154bd16b435ce19e030259f6920133050000b7623e429300c9e7f03f2ba45a3e1f001f007b6c5910850f0100001629080a000000000000060947"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2019-01-19T18:26:25.000Z",
+              "fixTimeMs": 1547922385000,
+              "valid": true,
+              "latitude": 56.31952,
+              "longitude": 44.01423
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex20"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex20#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e4101270000000b17b16b435c00a9000d4bb26b435caaa2030229f29201620500000000000093004493d53fee892d3e1f001f00ac6c591081f00000001700080a0000000000000609f2"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e5443010000000000000013004e452a3e533a383636373935303331343130363839"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 90
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000002a005e6c2a3e464c4558b01e1efffffe300a08080ffffe08000000580028002bc0000000000000b4000000000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 93
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000000d005e4b2a40434e43545f445243204f4b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "*@CNCT_DRC OK",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e4104022106000517c4ae2f6180a9000e2fc4ae2f61471dff0171b35801d2050000a9870e412801d9d096466a37061000009474270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0308000000000000090cf70900000826fa000200b3ad2b00000826fa000200aad75200000826fa000200aa9cae2f6158020000000000000000000a14000000000000000000000000000000000000000026000000032106000b17dbae2f6180a9000e33daae2f61a11dff01edb15801d00500009c50e83f2f01ecd09646793706100000ab74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f61fd080000000000000000000a140100000000000000000000000000000000000000260000000421060054a0e7ae2f6180a9000e33e6ae2f61ba1dff01beb15801d305000038b977402201f0d09646163706100000b674270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0309000000000000080bf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f6173040000000000000000000a14080000000000000000000000000000000000000026000000052106000517efae2f6180a9000f33efae2f61c21dff0166b15801df05000017f145404d00f5d09646693706100000bf74270080ff7f00000000ffff8000000000ffffffffffffffffffffffffffff7f00000000ffffff0408000000000000090cf70900000826fa000200af8bc70000256cfa000200ab3e7c0000256cfa000200aad7ae2f615b030000000000000000000a14020000000000000000000000000000000000000026000000a9"
+      },
+      "expect": {
+        "count": 4,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 100
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000001300f7fc2a3e464c4558b00a0a45fffe00000000000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 104
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavisProtocolDecoderTest",
+        "method": "testDecodeFlex30"
+      },
+      "handler": {
+        "class": "NavisProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolDecoderTest.testDecodeFlex30#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "404e544301000000000000001300cbc02a3e464c4558b00a0a45fffe300a0e08000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "line": 107
+      }
+    },
+    {
+      "index": 29,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "NavisProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "NavisProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavisProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "*!SETOUT 1Y"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "404e544300000000010000000b004f5c2a215345544f5554203159"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavisProtocolEncoderTest.java",
+        "line": 19
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "neos",
+  "protocolClass": "NeosProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NeosProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "NeosProtocolDecoder": [
+      "neos"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NeosProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NeosProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NeosProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": ">12345678,1,1,070201,144111,W05829.2613,S3435.2313,,00,034,25,00,126-000,0,3,11111111*2d!\r\n"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NeosProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

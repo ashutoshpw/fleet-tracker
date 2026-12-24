@@ -1,0 +1,153 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "flespi",
+  "protocolClass": "FlespiProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/FlespiProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "FlespiProtocolDecoder": [
+      "flespi"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "FlespiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FlespiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FlespiProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "[{\"position.speed\":0,\"position.latitude\":53.90573,\"time.valid.status\":true,\"timestamp\":1506956075,\"position.satellites\":10,\"message.buffered.status\":false,\"business.mode.status\":true,\"gps.status\":true,\"position.longitude\":27.455848,\"position.direction\":0,\"ident\":\"605630\"},{\"siren.status\":false,\"business.mode.status\":true,\"position.satellites\":8,\"timestamp\":1506695785,\"led.status\":false,\"position.latitude\":53.905569,\"position.longitude\":27.455986,\"position.speed\":0,\"gradual.stop.status\":false,\"position.direction\":262.643854,\"hardware.version.enum\":223,\"vehicle.mileage\":160,\"message.buffered.status\":false,\"blinkers.status\":false,\"ident\":\"605630\",\"position.altitude\":233.48,\"immobilizer.status\":false}]",
+          "hex": "5b7b22706f736974696f6e2e7370656564223a302c22706f736974696f6e2e6c61746974756465223a35332e39303537332c2274696d652e76616c69642e737461747573223a747275652c2274696d657374616d70223a313530363935363037352c22706f736974696f6e2e736174656c6c69746573223a31302c226d6573736167652e62756666657265642e737461747573223a66616c73652c22627573696e6573732e6d6f64652e737461747573223a747275652c226770732e737461747573223a747275652c22706f736974696f6e2e6c6f6e676974756465223a32372e3435353834382c22706f736974696f6e2e646972656374696f6e223a302c226964656e74223a22363035363330227d2c7b22736972656e2e737461747573223a66616c73652c22627573696e6573732e6d6f64652e737461747573223a747275652c22706f736974696f6e2e736174656c6c69746573223a382c2274696d657374616d70223a313530363639353738352c226c65642e737461747573223a66616c73652c22706f736974696f6e2e6c61746974756465223a35332e3930353536392c22706f736974696f6e2e6c6f6e676974756465223a32372e3435353938362c22706f736974696f6e2e7370656564223a302c226772616475616c2e73746f702e737461747573223a66616c73652c22706f736974696f6e2e646972656374696f6e223a3236322e3634333835342c2268617264776172652e76657273696f6e2e656e756d223a3232332c2276656869636c652e6d696c65616765223a3136302c226d6573736167652e62756666657265642e737461747573223a66616c73652c22626c696e6b6572732e737461747573223a66616c73652c226964656e74223a22363035363330222c22706f736974696f6e2e616c746974756465223a3233332e34382c22696d6d6f62696c697a65722e737461747573223a66616c73657d5d"
+        }
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FlespiProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "FlespiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FlespiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FlespiProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "[{\"geofence.inside.status\":false,\"position.valid\":false,\"ain#4\":0,\"rs232.sensor.value#1\":0,\"position.direction\":0,\"rs232.sensor.value#0\":0,\"position.speed\":0,\"position.latitude\":10.11223,\"refrigerator.sensor.temperature#1\":62.5,\"gnss.antenna.cut.status\":true,\"din\":3,\"ain#3\":0,\"refrigerator.sensor.temperature#3\":71.4,\"position.altitude\":0,\"shock.event.trigger\":false,\"alarm.mode.status\":false,\"ibutton.event.connect\":false,\"refrigerator.sensor.temperature#4\":66.7,\"internal.battery.voltage.limit.lower.status\":false,\"ain#2\":0,\"gsm.signal.level\":0,\"refrigerator.connection.status\":0,\"position.satellites\":0,\"external.powersource.voltage.range.outside.status\":false,\"refrigerator.sensor.temperature#2\":68.2,\"incline.event.trigger\":false,\"alarm.event.trigger\":false,\"movement.status\":true,\"refrigerator.sensor.temperature#6\":68.9,\"ident\":\"605630\",\"timestamp\":946684840,\"engine.ignition.status\":true,\"gsm.sim.status\":true,\"record.seqnum\":8165,\"external.powersource.voltage\":15.298,\"gnss.enum\":\"glonass\",\"position.longitude\":20.88774,\"battery.voltage\":4.088,\"refrigerator.sensor.temperature#5\":71.3,\"ain#1\":0,\"internal.bus.supply.voltage.range.outside.status\":false},{\"geofence.inside.status\":false,\"position.valid\":true,\"ain#4\":0,\"rs232.sensor.value#1\":0,\"position.direction\":0,\"rs232.sensor.value#0\":0,\"position.speed\":0,\"position.latitude\":57.986744,\"refrigerator.sensor.temperature#1\":74.1,\"gnss.antenna.cut.status\":false,\"ain#3\":0,\"position.hdop\":21.1,\"refrigerator.sensor.temperature#3\":71.4,\"position.altitude\":219,\"shock.event.trigger\":false,\"alarm.mode.status\":false,\"ibutton.event.connect\":false,\"refrigerator.sensor.temperature#4\":70.5,\"internal.battery.voltage.limit.lower.status\":false,\"ain#2\":0,\"gsm.signal.level\":0,\"refrigerator.connection.status\":0,\"position.satellites\":5,\"external.powersource.voltage.range.outside.status\":false,\"refrigerator.sensor.temperature#2\":71.3,\"incline.event.trigger\":false,\"alarm.event.trigger\":false,\"movement.status\":true,\"refrigerator.sensor.temperature#6\":69.3,\"ident\":\"605630\",\"timestamp\":1392272112,\"engine.ignition.status\":true,\"gsm.sim.status\":true,\"record.seqnum\":8174,\"external.powersource.voltage\":15.303,\"gnss.enum\":\"glonass\",\"position.longitude\":56.207576,\"battery.voltage\":3.934,\"refrigerator.sensor.temperature#5\":68.1,\"ain#1\":0,\"internal.bus.supply.voltage.range.outside.status\":false}]",
+          "hex": "5b7b2267656f66656e63652e696e736964652e737461747573223a66616c73652c22706f736974696f6e2e76616c6964223a66616c73652c2261696e2334223a302c2272733233322e73656e736f722e76616c75652331223a302c22706f736974696f6e2e646972656374696f6e223a302c2272733233322e73656e736f722e76616c75652330223a302c22706f736974696f6e2e7370656564223a302c22706f736974696f6e2e6c61746974756465223a31302e31313232332c22726566726967657261746f722e73656e736f722e74656d70657261747572652331223a36322e352c22676e73732e616e74656e6e612e6375742e737461747573223a747275652c2264696e223a332c2261696e2333223a302c22726566726967657261746f722e73656e736f722e74656d70657261747572652333223a37312e342c22706f736974696f6e2e616c746974756465223a302c2273686f636b2e6576656e742e74726967676572223a66616c73652c22616c61726d2e6d6f64652e737461747573223a66616c73652c2269627574746f6e2e6576656e742e636f6e6e656374223a66616c73652c22726566726967657261746f722e73656e736f722e74656d70657261747572652334223a36362e372c22696e7465726e616c2e626174746572792e766f6c746167652e6c696d69742e6c6f7765722e737461747573223a66616c73652c2261696e2332223a302c2267736d2e7369676e616c2e6c6576656c223a302c22726566726967657261746f722e636f6e6e656374696f6e2e737461747573223a302c22706f736974696f6e2e736174656c6c69746573223a302c2265787465726e616c2e706f776572736f757263652e766f6c746167652e72616e67652e6f7574736964652e737461747573223a66616c73652c22726566726967657261746f722e73656e736f722e74656d70657261747572652332223a36382e322c22696e636c696e652e6576656e742e74726967676572223a66616c73652c22616c61726d2e6576656e742e74726967676572223a66616c73652c226d6f76656d656e742e737461747573223a747275652c22726566726967657261746f722e73656e736f722e74656d70657261747572652336223a36382e392c226964656e74223a22363035363330222c2274696d657374616d70223a3934363638343834302c22656e67696e652e69676e6974696f6e2e737461747573223a747275652c2267736d2e73696d2e737461747573223a747275652c227265636f72642e7365716e756d223a383136352c2265787465726e616c2e706f776572736f757263652e766f6c74616765223a31352e3239382c22676e73732e656e756d223a22676c6f6e617373222c22706f736974696f6e2e6c6f6e676974756465223a32302e38383737342c22626174746572792e766f6c74616765223a342e3038382c22726566726967657261746f722e73656e736f722e74656d70657261747572652335223a37312e332c2261696e2331223a302c22696e7465726e616c2e6275732e737570706c792e766f6c746167652e72616e67652e6f7574736964652e737461747573223a66616c73657d2c7b2267656f66656e63652e696e736964652e737461747573223a66616c73652c22706f736974696f6e2e76616c6964223a747275652c2261696e2334223a302c2272733233322e73656e736f722e76616c75652331223a302c22706f736974696f6e2e646972656374696f6e223a302c2272733233322e73656e736f722e76616c75652330223a302c22706f736974696f6e2e7370656564223a302c22706f736974696f6e2e6c61746974756465223a35372e3938363734342c22726566726967657261746f722e73656e736f722e74656d70657261747572652331223a37342e312c22676e73732e616e74656e6e612e6375742e737461747573223a66616c73652c2261696e2333223a302c22706f736974696f6e2e68646f70223a32312e312c22726566726967657261746f722e73656e736f722e74656d70657261747572652333223a37312e342c22706f736974696f6e2e616c746974756465223a3231392c2273686f636b2e6576656e742e74726967676572223a66616c73652c22616c61726d2e6d6f64652e737461747573223a66616c73652c2269627574746f6e2e6576656e742e636f6e6e656374223a66616c73652c22726566726967657261746f722e73656e736f722e74656d70657261747572652334223a37302e352c22696e7465726e616c2e626174746572792e766f6c746167652e6c696d69742e6c6f7765722e737461747573223a66616c73652c2261696e2332223a302c2267736d2e7369676e616c2e6c6576656c223a302c22726566726967657261746f722e636f6e6e656374696f6e2e737461747573223a302c22706f736974696f6e2e736174656c6c69746573223a352c2265787465726e616c2e706f776572736f757263652e766f6c746167652e72616e67652e6f7574736964652e737461747573223a66616c73652c22726566726967657261746f722e73656e736f722e74656d70657261747572652332223a37312e332c22696e636c696e652e6576656e742e74726967676572223a66616c73652c22616c61726d2e6576656e742e74726967676572223a66616c73652c226d6f76656d656e742e737461747573223a747275652c22726566726967657261746f722e73656e736f722e74656d70657261747572652336223a36392e332c226964656e74223a22363035363330222c2274696d657374616d70223a313339323237323131322c22656e67696e652e69676e6974696f6e2e737461747573223a747275652c2267736d2e73696d2e737461747573223a747275652c227265636f72642e7365716e756d223a383137342c2265787465726e616c2e706f776572736f757263652e766f6c74616765223a31352e3330332c22676e73732e656e756d223a22676c6f6e617373222c22706f736974696f6e2e6c6f6e676974756465223a35362e3230373537362c22626174746572792e766f6c74616765223a332e3933342c22726566726967657261746f722e73656e736f722e74656d70657261747572652335223a36382e312c2261696e2331223a302c22696e7465726e616c2e6275732e737570706c792e766f6c746167652e72616e67652e6f7574736964652e737461747573223a66616c73657d5d"
+        }
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FlespiProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FlespiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FlespiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FlespiProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "[{\"ain#1\":1,\"ain#2\":0,\"ain#3\":0,\"ain#4\":0,\"alarm.event.trigger\":true,\"custom.SOS\":1,\"custom.dparam\":3.141593,\"custom.ign\":1,\"custom.iparam\":-55,\"custom.tparam\":\"lorem\",\"din\":722,\"dout\":1048576,\"ident\":\"namo:namo\",\"position.altitude\":300,\"position.direction\":0,\"position.hdop\":1.1,\"position.latitude\":53.90821,\"position.longitude\":27.524165,\"position.satellites\":7,\"position.speed\":0,\"timestamp\":1508508510.013227}]",
+          "hex": "5b7b2261696e2331223a312c2261696e2332223a302c2261696e2333223a302c2261696e2334223a302c22616c61726d2e6576656e742e74726967676572223a747275652c22637573746f6d2e534f53223a312c22637573746f6d2e64706172616d223a332e3134313539332c22637573746f6d2e69676e223a312c22637573746f6d2e69706172616d223a2d35352c22637573746f6d2e74706172616d223a226c6f72656d222c2264696e223a3732322c22646f7574223a313034383537362c226964656e74223a226e616d6f3a6e616d6f222c22706f736974696f6e2e616c746974756465223a3330302c22706f736974696f6e2e646972656374696f6e223a302c22706f736974696f6e2e68646f70223a312e312c22706f736974696f6e2e6c61746974756465223a35332e39303832312c22706f736974696f6e2e6c6f6e676974756465223a32372e3532343136352c22706f736974696f6e2e736174656c6c69746573223a372c22706f736974696f6e2e7370656564223a302c2274696d657374616d70223a313530383530383531302e3031333232377d5d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FlespiProtocolDecoderTest.java",
+        "line": 24
+      }
+    }
+  ]
+}

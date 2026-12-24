@@ -1,0 +1,67 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "smartcar",
+  "protocolClass": "SmartcarProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SmartcarProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SmartcarProtocolDecoder": [
+      "smartcar"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SmartcarProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SmartcarProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SmartcarProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"version\":\"4.0\",\"eventId\":\"f4f5f122-26bc-458f-b5d8-c7782f49f1c7\",\"eventType\":\"VEHICLE_STATE\",\"meta\":{\"deliveredAt\":1731940433067},\"vehicleId\":\"9af1324f-c44f-4846-a65b-f72fce04f929\",\"data\":{\"user\":{\"id\":\"265f5f9e-f20f-43f6-8ca9-a177b049f43e\"},\"vehicle\":{\"id\":\"9af1324f-c44f-4846-a65b-f72fce04f929\"},\"triggers\":[{\"id\":\"2f9e57f9-9f8c-4f4e-bf94-27f6f6f71d2a\",\"version\":\"v2\"}],\"signals\":[{\"code\":\"location-preciselocation\",\"body\":{\"latitude\":37.4292,\"longitude\":-122.1381},\"meta\":{\"fetchedAt\":1731940328000,\"oemUpdatedAt\":1731940330000}},{\"code\":\"tractionbattery-stateofcharge\",\"body\":{\"value\":78,\"unit\":\"percent\"},\"meta\":{\"fetchedAt\":1731940328000,\"oemUpdatedAt\":1731940330000}},{\"code\":\"charge-voltage\",\"body\":{\"value\":240,\"unit\":\"volt\"},\"meta\":{\"fetchedAt\":1731940328000,\"oemUpdatedAt\":1731940330000}}]}}",
+          "hex": "7b2276657273696f6e223a22342e30222c226576656e744964223a2266346635663132322d323662632d343538662d623564382d633737383266343966316337222c226576656e7454797065223a2256454849434c455f5354415445222c226d657461223a7b2264656c6976657265644174223a313733313934303433333036377d2c2276656869636c654964223a2239616631333234662d633434662d343834362d613635622d663732666365303466393239222c2264617461223a7b2275736572223a7b226964223a2232363566356639652d663230662d343366362d386361392d613137376230343966343365227d2c2276656869636c65223a7b226964223a2239616631333234662d633434662d343834362d613635622d663732666365303466393239227d2c227472696767657273223a5b7b226964223a2232663965353766392d396638632d346634652d626639342d323766366636663731643261222c2276657273696f6e223a227632227d5d2c227369676e616c73223a5b7b22636f6465223a226c6f636174696f6e2d707265636973656c6f636174696f6e222c22626f6479223a7b226c61746974756465223a33372e343239322c226c6f6e676974756465223a2d3132322e313338317d2c226d657461223a7b22666574636865644174223a313733313934303332383030302c226f656d557064617465644174223a313733313934303333303030307d7d2c7b22636f6465223a227472616374696f6e626174746572792d73746174656f66636861726765222c22626f6479223a7b2276616c7565223a37382c22756e6974223a2270657263656e74227d2c226d657461223a7b22666574636865644174223a313733313934303332383030302c226f656d557064617465644174223a313733313934303333303030307d7d2c7b22636f6465223a226368617267652d766f6c74616765222c22626f6479223a7b2276616c7565223a3234302c22756e6974223a22766f6c74227d2c226d657461223a7b22666574636865644174223a313733313934303332383030302c226f656d557064617465644174223a313733313934303333303030307d7d5d7d7d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "energyLevel",
+                "keyRef": "Position.KEY_ENERGY_LEVEL",
+                "value": 78,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SmartcarProtocolDecoderTest.java",
+        "line": 15
+      }
+    }
+  ]
+}
