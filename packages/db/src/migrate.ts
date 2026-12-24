@@ -22,7 +22,8 @@ export async function migrateDatabase(url: string): Promise<void> {
 }
 
 if (import.meta.main) {
-  const url = process.env.DATABASE_URL;
+  // Migrations need a session of their own, which a transaction pooler doesn't give.
+  const url = process.env.DATABASE_URL_DIRECT || process.env.DATABASE_URL;
   if (!url) {
     console.error('DATABASE_URL is not set.');
     process.exit(1);

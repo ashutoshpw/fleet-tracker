@@ -3,7 +3,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { sql } from 'drizzle-orm';
 import { type Config, Keys } from '../config/index';
-import { ApiException, CodeRequiredException, NullPointerException, SecurityException } from '../errors';
+import { ApiException, CodeRequiredException, NullPointerException, SecurityException, UnverifiedEmailException, WrongCodeException } from '../errors';
 import { create, User } from '../model/index';
 import { serviceAccount } from '../permissions';
 import { equals, type Storage } from '../storage/index';
@@ -26,12 +26,24 @@ export interface UserPlacement {
   registrationAllowed(): Promise<boolean>;
 }
 
+/** Slows down people who guess passwords and codes. */
+export interface AttemptLimiter {
+  /** Rejects when there were too many failures for this name. */
+  check(login: string): Promise<void>;
+  failed(login: string): void;
+}
+
 export function setUserDefaults(user: User, config: Config): void {
   user.deviceLimit = config.number(Keys.USERS_DEFAULT_DEVICE_LIMIT);
   const days = config.number(Keys.USERS_DEFAULT_EXPIRATION_DAYS);
   if (days > 0) {
     user.expirationTime = new Date(Date.now() + days * 86_400_000);
   }
+}
+
+/** Remembers that the email belongs to this user. */
+export async function markVerified(storage: Storage, userId: number): Promise<void> {
+  await storage.execute(sql`UPDATE tc_users SET emailverified = true WHERE id = ${userId}`);
 }
 
 function sameText(first: string, second: string): boolean {
@@ -48,6 +60,7 @@ export class LoginService {
     private readonly tokens: TokenManager,
     private readonly ldap: LdapProvider | null,
     private readonly placement: UserPlacement,
+    private readonly attempts: AttemptLimiter,
   ) {}
 
   async bySession(sessions: SessionManager): Promise<LoginResult | null> {
@@ -113,6 +126,19 @@ export class LoginService {
       throw new NullPointerException('String.trim()', 'email');
     }
     const login = email.trim().toLowerCase();
+    await this.attempts.check(login);
+    let result: LoginResult | null;
+    try {
+      result = await this.matchPassword(login, password, code);
+    } catch (error) {
+      if (error instanceof WrongCodeException) this.attempts.failed(login);
+      throw error;
+    }
+    if (!result) this.attempts.failed(login);
+    return result;
+  }
+
+  private async matchPassword(login: string, password: string | null, code: number | null): Promise<LoginResult | null> {
     const byEmail = await this.storage.getObject(User, { condition: equals('email', login) });
     // Login names are not unique, and tenants choose them independently.
     const candidates = byEmail ? [byEmail]
@@ -151,7 +177,13 @@ export class LoginService {
       setUserDefaults(user, this.config);
       if (administrator !== null) user.administrator = administrator;
       user = await this.placement.addUser(user);
+      await markVerified(this.storage, user.id);
     } else {
+      // Registration doesn't check the email, so in saas mode the account may be a trap that a stranger has set up.
+      if (this.config.mode === 'saas' && !user.emailVerified && user.hashedPassword !== null) {
+        throw new UnverifiedEmailException();
+      }
+      if (!user.emailVerified) await markVerified(this.storage, user.id);
       const roleChanged = administrator !== null && user.fixedEmail && user.administrator !== administrator;
       const nameChanged = name !== null && name !== user.name;
       if (roleChanged || nameChanged) {
@@ -184,7 +216,7 @@ export class LoginService {
     if (!user.totpKey) return;
     if (code === null) throw new CodeRequiredException();
     if (!verifyTotp(user.totpKey, code)) {
-      throw new SecurityException('User authorization failed');
+      throw new WrongCodeException();
     }
   }
 }

@@ -107,6 +107,23 @@ database_test! {
         assert_eq!(get("/api/media/van-1/a.jpg", "").await.0, 401);
         let stream = fleet.client.get(fleet.url("/api/stream/1/0/live.m3u8")).header("cookie", &owner);
         assert!(stream.send().await.unwrap().text().await.unwrap().starts_with("#EXTM3U"));
+
+        // The next owner of an identifier doesn't get the files with it.
+        let unknown = fleet.internal("PUT", "/internal/media/nobody/a.jpg").body("picture").send().await.unwrap();
+        assert_eq!(unknown.status(), 404);
+        database.run("DELETE FROM tc_devices WHERE id = 1; INSERT INTO fleet_tenants (id, name) VALUES (7, 'Next')").await;
+        let next = "INSERT INTO tc_users (id, name, email, administrator) VALUES (70, 'Next', 'next@x.test', true); \
+                    INSERT INTO tc_devices (id, name, uniqueid) VALUES (70, 'Van', 'van-1')";
+        database.run_as(7, next).await;
+        let next = database.sign_in(7, 70).await;
+        for _ in 0..50 {
+            if get("/api/media/van-1/a.jpg", &next).await.0 != 403 {
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(100)).await;
+        }
+        assert_eq!(get("/api/media/van-1/a.jpg", &next).await.0, 404);
+        assert_eq!(fleet.internal("GET", "/internal/media/van-1/a.jpg").send().await.unwrap().status(), 404);
         fleet.app.stop().await;
     }
 

@@ -138,7 +138,7 @@ async function addTenant(context: RequestContext): Promise<Response> {
     const user = create(User, { name: text(body, 'userName') ?? email, email: email.toLowerCase() });
     setUserDefaults(user, config);
     user.administrator = true;
-    user.password = text(body, 'password');
+    user.password = typeof body.password === 'string' && body.password ? body.password : null;
     await applyPassword(user);
     await storage.execute(sql`SELECT set_config('fleet.tenant_id', ${String(id)}, true)`);
     user.id = await storage.addObject(User, user);

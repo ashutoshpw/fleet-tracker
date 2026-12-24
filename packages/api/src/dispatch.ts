@@ -4,6 +4,7 @@ import type { LoginResult } from './auth/login';
 import { Keys } from './config/index';
 import { RequestContext, type Services } from './context';
 import { ApiException, BodyException, HttpException, SecurityException } from './errors';
+import { enforceLimit, type Limit } from './fleet/rate-limit';
 import { errorText } from './logger';
 import { JSON_TYPE, TEXT_TYPE, accepts, consumes, type Route } from './route';
 import { firstTenantId } from './tenants';
@@ -85,6 +86,7 @@ export async function dispatch(
 
   const errorType = route.errorType ?? route.produces ?? JSON_TYPE;
   const tasks: (() => Promise<unknown>)[] = [];
+  let failures: readonly Limit[] = [];
   try {
     // Both may open a transaction of their own, which must not wait for the one below.
     await services.tokens.ready();
@@ -92,6 +94,7 @@ export async function dispatch(
 
     const response = await services.db.transaction(async (tx) => {
       const context = new RequestContext(services, tx, request, parameters, anonymousTenant);
+      failures = context.failures;
       try {
         await enterSystem(tx, anonymousTenant);
         const login = await authenticate(context);
@@ -123,5 +126,10 @@ export async function dispatch(
     return response;
   } catch (error) {
     return errorResponse(services, request, error, errorType);
+  } finally {
+    for (const limit of failures) {
+      // Requests at the same time may use up the limit together. The next one hears of it.
+      await withSystem(services.db, (tx) => enforceLimit({ tx }, limit)).catch(() => {});
+    }
   }
 }

@@ -27,3 +27,19 @@ test('schedules equal those of Traccar', async () => {
   }
   expect(checks).toBeGreaterThan(5000);
 });
+
+test('a rule with very many dates is refused, so that one tenant cannot stop the others', () => {
+  const list = (end: number) => Array.from({ length: end }, (_, index) => index).join();
+  const event = (end: string, rules: string) => new Schedule([
+    'BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'DTSTART:20250101T000000', `DTEND:${end}`, rules, 'END:VEVENT', 'END:VCALENDAR',
+  ].join('\n'));
+  const everySecond = `BYHOUR=${list(24)};BYMINUTE=${list(60)};BYSECOND=${list(60)}`;
+  const start = performance.now();
+  for (const schedule of [
+    event('20250101T000001', `RRULE:FREQ=YEARLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;${everySecond}`),
+    event('20250101T000001', 'RRULE:FREQ=SECONDLY;COUNT=2000000000\n'.repeat(200).trimEnd()),
+  ]) {
+    expect(() => schedule.findPeriods(new Date('2025-08-09T10:30:00Z'))).toThrow('too many repetitions');
+  }
+  expect(performance.now() - start).toBeLessThan(5000);
+});

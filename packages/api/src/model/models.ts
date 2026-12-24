@@ -92,6 +92,7 @@ export const User = defineModel('User', 'tc_users', {
   /** Fleet columns, never shown or accepted by Traccar's endpoints. */
   tenantId: long({ ...readOnly, ...hidden }),
   platformAdmin: boolean({ ...readOnly, ...hidden }),
+  emailVerified: boolean({ ...readOnly, ...hidden }),
 }, { ignored: ['hashedPassword', 'salt', 'manager'] });
 export type User = EntityOf<typeof User>;
 

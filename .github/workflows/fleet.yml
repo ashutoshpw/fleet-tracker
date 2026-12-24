@@ -1,0 +1,223 @@
+name: Fleet
+
+# Everything that makes up Fleet's own server and web app, and its comparison with stock Traccar.
+
+on:
+  pull_request:
+    paths-ignore:
+      - apps/android/**
+      - apps/mobile/**
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fleet-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  BUN_VERSION: "1.4.5"
+  CARGO_TERM_COLOR: always
+  NEXT_TELEMETRY_DISABLED: "1"
+  # Only exists inside the job.
+  TEST_DATABASE_URL: postgres://fleet_super:fleet@localhost:5433/postgres
+
+jobs:
+  rust:
+    name: Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services: &postgres
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: fleet_super
+          POSTGRES_PASSWORD: fleet
+          POSTGRES_DB: postgres
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U fleet_super" --health-interval 2s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: fleet
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-server
+          path: target/debug/fleet-server
+          retention-days: 3
+
+  typescript:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services: *postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run --filter @fleet/web lint
+      - run: bun run --filter @fleet/web test
+      - run: bun run --filter @fleet/db test
+      - run: bun run --filter @fleet/api test
+      - run: bun run --filter @fleet/jobs test
+
+  browser:
+    name: Whole system in a browser
+    needs: rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services: *postgres
+    env:
+      FLEET_SERVER: target/debug/fleet-server
+      FLEET_WEB_URL: http://localhost:3100
+      # Next.js puts these into the pages at build time.
+      NEXT_PUBLIC_FLEET_SOCKET_URL: ws://localhost:18082/api/socket
+      NEXT_PUBLIC_FLEET_TRACKER_URL: http://localhost:15055
+      TRACCAR_SOCKET_URL: ws://localhost:18082/api/socket
+      TRACCAR_TRACKER_URL: http://localhost:15055
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: fleet-server
+          path: target/debug
+      - run: chmod +x target/debug/fleet-server
+      - run: bun run --filter @fleet/web build
+      - name: Traccar's contract, against Fleet
+        run: |
+          parity/stack/start.sh
+          cd harness/contract
+          bun install --frozen-lockfile
+          CONTRACT_API_URL=http://localhost:18082 CONTRACT_OSMAND_URL=http://localhost:15055 CONTRACT_TARGET=fleet \
+            bun run test
+      - name: Web app against the real server
+        run: |
+          FLEET_DEMO=1 parity/stack/start.sh
+          cd apps/web
+          bun run test:integration
+      - run: bunx playwright install --with-deps chromium
+        working-directory: apps/web
+      - name: Web app in Chromium
+        run: |
+          FLEET_DEMO=1 parity/stack/start.sh
+          cd apps/web
+          bun run test:e2e
+      - if: always()
+        run: cp -r /tmp/fleet-stack/*.log apps/web/test-results/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-results
+          path: |
+            apps/web/test-results/
+            harness/contract/reports/
+          if-no-files-found: ignore
+
+  parity:
+    name: Parity with stock Traccar
+    needs: rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services: *postgres
+    env:
+      FLEET_SERVER: ${{ github.workspace }}/target/debug/fleet-server
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: fleet-server
+          path: target/debug
+      - run: chmod +x target/debug/fleet-server
+      - name: Every REST resource and report, answer by answer
+        run: |
+          eval "$(parity/stock.sh contract reports)"
+          cd packages/api
+          bun test test/contract test/reports
+      - name: The same positions through both servers
+        run: |
+          eval "$(parity/stock.sh stream)"
+          cd parity/stream
+          bun run.ts
+          bun api.ts
+      - if: failure()
+        run: docker logs --tail 100 stock-contract; docker logs --tail 100 stock-stream
+
+  images:
+    name: Docker images and self-hosting
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the server
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: crates/server/Dockerfile
+          load: true
+          tags: ghcr.io/ashutoshpw/fleet-server:latest
+          cache-from: type=gha,scope=server
+          cache-to: type=gha,scope=server,mode=max
+      - name: Build the web app
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: apps/web/Dockerfile
+          load: true
+          tags: ghcr.io/ashutoshpw/fleet-web:latest
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+      - name: Run everything on one machine
+        working-directory: deploy/fleet
+        run: ./smoke-test.sh
+      - name: Publish
+        if: github.ref == 'refs/heads/main' && github.repository == 'ashutoshpw/fleet-tracker'
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for image in fleet-server fleet-web; do
+            docker tag "ghcr.io/ashutoshpw/$image:latest" "ghcr.io/ashutoshpw/$image:$GITHUB_SHA"
+            docker push "ghcr.io/ashutoshpw/$image:$GITHUB_SHA"
+            docker push "ghcr.io/ashutoshpw/$image:latest"
+          done

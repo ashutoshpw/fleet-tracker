@@ -38,6 +38,20 @@ export class SecurityException extends ApiException {
   }
 }
 
+/** Someone else may have registered the email of the person who signs in through an identity provider. */
+export class UnverifiedEmailException extends SecurityException {
+  constructor() {
+    super('This email has a password account. Reset its password first.');
+  }
+}
+
+/** The password was right, but not the one-time code. */
+export class WrongCodeException extends SecurityException {
+  constructor() {
+    super('User authorization failed');
+  }
+}
+
 /** The password was right and the account also needs a one-time code. */
 export class CodeRequiredException extends SecurityException {
   constructor() {

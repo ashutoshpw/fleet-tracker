@@ -1,1 +1,1 @@
-export { default } from '@/features/NotBuiltPage';
+export { default } from '@/features/NotFoundPage';

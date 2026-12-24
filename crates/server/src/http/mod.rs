@@ -65,7 +65,8 @@ impl From<anyhow::Error> for Failure {
 }
 
 pub fn router(core: Arc<Core>, sockets: TaskTracker, stop: CancellationToken) -> Router {
-    let proxy = core.settings.web_origin.as_deref().and_then(proxy::Proxy::new);
+    let secret = core.settings.internal_secret.as_deref();
+    let proxy = core.settings.web_origin.as_deref().and_then(|origin| proxy::Proxy::new(origin, secret));
     let state = WebState { core, proxy, sockets, stop };
     Router::new()
         .route("/healthz", get(async || "OK"))

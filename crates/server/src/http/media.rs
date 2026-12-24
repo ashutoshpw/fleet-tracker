@@ -52,7 +52,9 @@ pub(super) async fn get_media(
     let mut response = match login(core, &headers).await {
         Err(status) => status.into_response(),
         Ok(login) => match core.cache.find_device(&unique_id) {
-            Some(device) if core.may_see_device(&login, device.id) => send_file(core, &unique_id, &file, request).await,
+            Some(device) if core.may_see_device(&login, device.id) => {
+                send_file(core, device.tenant, &unique_id, &file, request).await
+            }
             _ => StatusCode::FORBIDDEN.into_response(),
         },
     };
@@ -62,8 +64,8 @@ pub(super) async fn get_media(
 }
 
 /// Sends a file, or the part of it that the request asks for.
-pub(super) async fn send_file(core: &Core, unique_id: &str, file: &str, request: Request) -> Response {
-    let Ok(path) = core.media.path(unique_id, file) else { return StatusCode::NOT_FOUND.into_response() };
+pub(super) async fn send_file(core: &Core, tenant: i64, unique_id: &str, file: &str, request: Request) -> Response {
+    let Ok(path) = core.media.path(tenant, unique_id, file) else { return StatusCode::NOT_FOUND.into_response() };
     match ServeFile::new(path).oneshot(request).await {
         Ok(response) => response.into_response(),
         Err(never) => match never {},

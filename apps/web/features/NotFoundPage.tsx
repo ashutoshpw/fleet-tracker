@@ -6,8 +6,8 @@ import { ReportsMenu } from '@/components/reports/ReportsMenu';
 import { SettingsMenu } from '@/components/settings/SettingsMenu';
 import { useTranslation } from '@/lib/i18n/provider';
 
-/** Stands in for pages that nobody has made yet. Remove it with its route once all of them exist. */
-export default function NotBuiltPage() {
+/** Any address that has no page. */
+export default function NotFoundPage() {
   const t = useTranslation();
   const reports = usePathname().startsWith('/reports');
   return (
@@ -15,7 +15,7 @@ export default function NotBuiltPage() {
       menu={reports ? <ReportsMenu /> : <SettingsMenu />}
       breadcrumbs={[reports ? 'reportTitle' : 'settingsTitle']}
     >
-      <p className="p-4 text-muted-foreground">{t('fleetNotBuilt')}</p>
+      <p className="p-4 text-muted-foreground">{t('fleetPageNotFound')}</p>
     </PageLayout>
   );
 }

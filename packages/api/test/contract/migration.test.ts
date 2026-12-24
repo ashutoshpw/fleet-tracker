@@ -11,6 +11,10 @@ describe.skipIf(!contractEnabled)('data that comes from Traccar', () => {
     await fetch(`${process.env.TRACCAR_URL}/api/users`, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
     });
+    // Traccar makes its signing key when it first needs one.
+    await fetch(`${process.env.TRACCAR_URL}/api/session/token`, {
+      method: 'POST', headers: { Authorization: `Basic ${btoa('old@fleet.test:old-password')}` }, body: new URLSearchParams(),
+    });
     await api.copyFromStock('tc_keystore', ['id', 'publickey', 'privatekey']);
     await api.copyFromStock('tc_users', [
       'id', 'name', 'email', 'hashedpassword', 'salt', 'administrator', 'disabled', 'readonly',

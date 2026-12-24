@@ -126,7 +126,7 @@ export function Combobox({
             <button
               type="button"
               aria-label={t('fleetClear')}
-              className="pointer-events-auto rounded-sm p-0.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="pointer-events-auto -mx-1 rounded-sm p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
               onClick={onClear}
             >
               <XIcon className="size-4" />

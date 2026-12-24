@@ -191,7 +191,9 @@ describe.skipIf(!available)('reports of a real server', () => {
       const row = rowOf((await screen.findAllByText(description))[0]!);
       expect(row.getByText('Stops')).toBeTruthy();
       await actor.click(row.getByRole('button', { name: 'Remove' }));
-      await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+      await actor.click(
+        within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+      );
       await waitFor(() => expect(screen.queryAllByText(description)).toHaveLength(0));
       expect(messages()).toEqual([]);
     } finally {

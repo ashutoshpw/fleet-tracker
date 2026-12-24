@@ -13,6 +13,7 @@ type Filters = Record<string, string | number | boolean | undefined>;
 export const useCollection = <K extends ResourceName>(name: K, filters: Filters = {}) => {
   const [items, setItems] = useState<Resources[K][]>([]);
   const [hasMore, setHasMore] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [keyword, setKeyword] = useState('');
   const [reloadKey, reload] = useReducer((count: number) => count + 1, 0);
   const filterKey = JSON.stringify(filters);
@@ -37,9 +38,12 @@ export const useCollection = <K extends ResourceName>(name: K, filters: Filters 
   useAsyncTask(
     async ({ signal }) => {
       void reloadKey;
-      setItems([]);
-      setHasMore(true);
+      // The old rows stay until the new ones are here, so that an open menu or question stays too.
+      setLoading(true);
       await load(0, signal);
+      if (!signal.aborted) {
+        setLoading(false);
+      }
     },
     [load, reloadKey],
   );
@@ -53,6 +57,6 @@ export const useCollection = <K extends ResourceName>(name: K, filters: Filters 
     setKeyword,
     reload,
     /** Null until the first page is there, so that it is not asked for twice. */
-    sentinelRef: items.length > 0 ? sentinel : null,
+    sentinelRef: items.length > 0 && !loading ? sentinel : null,
   };
 };

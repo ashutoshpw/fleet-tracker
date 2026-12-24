@@ -57,13 +57,14 @@ async function getSession(context: RequestContext): Promise<Response> {
 
 /** Continues as a managed user, for support by their manager. */
 async function switchUser(context: RequestContext): Promise<Response> {
-  const { userId, storage, permissions, path, principal } = context;
+  const { userId, storage, permissions, config, path, principal } = context;
   const id = path.long('id');
   await permissions.checkUser(userId, id);
   const user = await storage.getById(User, id);
   if (!user) {
     throw new NullPointerException('org.traccar.model.User.getId()', 'user');
   }
+  if (config.mode === 'saas') await permissions.checkPlatformAdmin(userId, user);
   await startSession(context, user, principal!);
   return entity(User, user);
 }

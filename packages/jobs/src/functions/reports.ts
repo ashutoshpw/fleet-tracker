@@ -55,21 +55,30 @@ function finishedPeriods(schedule: Schedule, { after, until }: Window): Period[]
   return schedule.findPeriods(after).filter((period) => !current.some((other) => isSame(period, other)));
 }
 
+/** Time to read the calendars of one tenant, in milliseconds. The others wait for them. */
+const TENANT_TIME = 5000;
+
 async function findDueReports(services: Services, window: Window): Promise<ReportDue[]> {
   const rows = await inSystem(services, (storage) => storage.execute<{ id: string; tenantid: string; data: Uint8Array }>(sql`
     SELECT r.id, r.tenantid, c.data FROM tc_reports r
     INNER JOIN tc_calendars c ON c.id = r.calendarid
     INNER JOIN fleet_tenants t ON t.id = r.tenantid
     WHERE NOT t.disabled ORDER BY r.id`));
+  const spent = new Map<number, number>();
   return rows.flatMap((row) => {
     const report = { tenantId: Number(row.tenantid), reportId: Number(row.id) };
+    const before = spent.get(report.tenantId) ?? 0;
+    const started = performance.now();
     try {
+      if (before > TENANT_TIME) throw new Error('The calendars of the tenant take too long');
       return finishedPeriods(new Schedule(row.data), window)
         .map(({ start, end }) => ({ ...report, from: start.toISOString(), to: end.toISOString() }));
     } catch (error) {
       // Traccar stops here and sends none of the reports that follow.
       services.logger.warn('Scheduled reports error', { ...report, error: errorText(error) });
       return [];
+    } finally {
+      spent.set(report.tenantId, before + performance.now() - started);
     }
   });
 }

@@ -41,6 +41,15 @@ export function wellKnown(path: string, config: Config = new Config()): Response
         ...common,
         ...methods,
       });
+    case 'oauth-protected-resource':
+    case 'oauth-protected-resource/api/mcp':
+      return Response.json({
+        issuer,
+        authorization_servers: [issuer],
+        jwks_uri: `${issuer}/jwks`,
+        scopes_supported: common.scopes_supported,
+        resource: `${config.webUrl}/api/mcp`,
+      });
     default:
       return null;
   }

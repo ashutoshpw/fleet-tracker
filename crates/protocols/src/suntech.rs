@@ -2,6 +2,7 @@
 // Apache License 2.0. Modified: rewritten in Rust.
 
 use fleet_core::config::Key;
+use fleet_core::frame::MAX_FRAME_LENGTH_LARGE;
 use fleet_core::prelude::*;
 
 pub fn protocol() -> Protocol {
@@ -864,6 +865,10 @@ impl SuntechDecoder {
 
         let part = buf.read_bytes(buf.readable_bytes() - 3)?;
         let crash = self.crash.get_or_insert_default();
+        // A whole report is a tenth of this. A device that never sends the last part must not fill the memory.
+        if crash.readable_bytes() + part.len() as i32 > MAX_FRAME_LENGTH_LARGE {
+            bail!("crash report is too long");
+        }
         crash.write_bytes(&part);
 
         if current_index != total_index {

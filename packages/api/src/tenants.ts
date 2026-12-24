@@ -1,6 +1,7 @@
 import type { Transaction } from '@fleet/db';
 import { sql } from 'drizzle-orm';
 import type { Config } from './config/index';
+import { SecurityException } from './errors';
 import { User } from './model/index';
 import type { Storage } from './storage/index';
 
@@ -35,10 +36,14 @@ export const signupOpen = (config: Config): boolean =>
 /**
  * Stores someone who has no account yet, in the tenant where they belong: the very first user in the
  * first tenant, and in saas mode every later one as administrator of a new tenant. The first user also
- * looks after the tenants. Needs system mode; the user's tenant becomes the default for new rows.
+ * looks after the tenants, so FLEET_OWNER_EMAIL can say whose email it has to be. Needs system mode; the user's tenant becomes the default for new rows.
  */
 export async function placeNewUser(storage: Storage, config: Config, user: User, firstTenant: number): Promise<User> {
   const first = await hasNoUsers(storage);
+  const owner = config.env('FLEET_OWNER_EMAIL')?.trim().toLowerCase();
+  if (first && owner && user.email?.trim().toLowerCase() !== owner) {
+    throw new SecurityException('The first account belongs to the owner of this server');
+  }
   const ownTenant = !first && config.mode === 'saas';
   const tenantId = ownTenant ? await createTenant(storage, user.name ?? user.email ?? 'Fleet') : firstTenant;
   if (first || ownTenant) {

@@ -5,7 +5,9 @@ function Table({ className, ...props }: React.ComponentProps<'table'>) {
   return (
     <div
       data-slot="table-container"
-      className="relative w-full overflow-x-auto print:overflow-visible"
+      // Reachable by keyboard, because it scrolls.
+      tabIndex={0}
+      className="relative w-full overflow-x-auto outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset print:overflow-visible"
     >
       <table
         data-slot="table"

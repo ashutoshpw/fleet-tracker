@@ -142,6 +142,16 @@ export class PermissionsService {
     }
   }
 
+  /**
+   * The first tenant has the people who look after all tenants. Its other administrators must not take over
+   * such an account, for example with a new password.
+   */
+  async checkPlatformAdmin(userId: number, target: User): Promise<void> {
+    if (target.platformAdmin && target.id !== userId && !(await this.requireUser(userId)).platformAdmin) {
+      throw new SecurityException('Platform administrator access required');
+    }
+  }
+
   async checkUserUpdate(userId: number, before: User, after: User): Promise<void> {
     if (before.administrator !== after.administrator || before.deviceLimit !== after.deviceLimit
         || before.userLimit !== after.userLimit || before.login !== after.login) {
@@ -167,6 +177,17 @@ export class PermissionsService {
     }
     if (before.fixedEmail && before.email !== after.email) {
       await this.checkAdmin(userId);
+    }
+  }
+
+  /**
+   * Whether the user may ask the Fleet server about a device. The server knows the devices of all tenants, and
+   * checkPermission() believes whatever id an administrator gives.
+   */
+  async checkServerDevice(userId: number, deviceId: number): Promise<void> {
+    await this.checkPermission(Device, userId, deviceId);
+    if (!(await this.storage.getById(Device, deviceId))) {
+      throw new SecurityException('Device access denied');
     }
   }
 

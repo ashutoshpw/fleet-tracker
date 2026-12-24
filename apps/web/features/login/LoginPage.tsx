@@ -26,7 +26,14 @@ const linkClass =
   'rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** Signs in with email first. What comes next depends on whether the account exists. */
-export function LoginPage({ googleEnabled }: { googleEnabled: boolean }) {
+export function LoginPage({
+  googleEnabled,
+  signInError,
+}: {
+  googleEnabled: boolean;
+  /** Why the sign-in through another service did not work. */
+  signInError?: string;
+}) {
   const t = useTranslation();
   const finishLogin = useFinishLogin();
   const server = useServer();
@@ -132,6 +139,17 @@ export function LoginPage({ googleEnabled }: { googleEnabled: boolean }) {
           >
             <XIcon />
           </IconButton>
+        </Alert>
+      )}
+
+      {signInError && step === 'email' && (
+        <Alert variant="destructive">
+          <InfoIcon />
+          <span className="min-w-0 flex-1">
+            {t(
+              signInError === 'w3dev_unverified' ? 'fleetEmailNotVerified' : 'fleetSomethingWrong',
+            )}
+          </span>
         </Alert>
       )}
 

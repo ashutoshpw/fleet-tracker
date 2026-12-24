@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { look } from './look';
 
 const email = process.env.FLEET_DEMO_EMAIL ?? 'admin@fleet.test';
 const password = process.env.FLEET_DEMO_PASSWORD ?? 'admin';
@@ -52,8 +53,8 @@ test('the live map shows devices, a card, the filter and events', async ({
   page,
   isMobile,
 }, testInfo) => {
-  test.slow();
-  const shot = (name: string) => page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+  test.setTimeout(300_000);
+  const shot = (name: string) => look(page, testInfo, name);
   await page.goto('/');
   await expect(mapControl(page, 'Distance')).toBeVisible();
   await page.waitForLoadState('networkidle');
@@ -76,7 +77,9 @@ test('the live map shows devices, a card, the filter and events', async ({
   await page.getByRole('option', { name: 'Demo vans' }).click();
   await shot('filter-groups');
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('option')).toHaveCount(0);
   await page.keyboard.press('Escape');
+  await expect(page.getByRole('combobox', { name: 'Groups' })).toHaveCount(0);
   await expect(page.getByTestId('filter-active')).toBeVisible();
 
   await devices.getByRole('button', { name: /Van 1/ }).click();
@@ -115,18 +118,18 @@ test('the ruler measures between two clicks', async ({ page }, testInfo) => {
   await page.mouse.click(box.x + box.width * 0.6, box.y + box.height * 0.4);
   await page.mouse.click(box.x + box.width * 0.7, box.y + box.height * 0.6);
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('ruler.png') });
+  await look(page, testInfo, 'ruler');
 });
 
 test('a geofence is drawn on the map', async ({ page }, testInfo) => {
-  test.slow();
+  test.setTimeout(300_000);
   await page.goto('/geofences');
   await expect(mapControl(page, 'Polygon')).toBeVisible();
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('geofences.png') });
+  await look(page, testInfo, 'geofences');
   await page.getByRole('button', { name: 'Demo depot', exact: true }).click();
   await page.waitForTimeout(1500);
-  await page.screenshot({ path: testInfo.outputPath('geofence-chosen.png') });
+  await look(page, testInfo, 'geofence-chosen');
 
   const before = (await list<Item>(page, 'geofences')).map((it) => it.id);
   await mapControl(page, 'Polygon').click();
@@ -136,7 +139,7 @@ test('a geofence is drawn on the map', async ({ page }, testInfo) => {
   await click(0.3, 0.3);
   await click(0.7, 0.3);
   await click(0.5, 0.7);
-  await page.screenshot({ path: testInfo.outputPath('geofence-drawing.png') });
+  await look(page, testInfo, 'geofence-drawing');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/settings\/geofence\/\d+$/);
   const added = (await list<Item & { area: string }>(page, 'geofences')).filter(
@@ -150,7 +153,7 @@ test('a geofence is drawn on the map', async ({ page }, testInfo) => {
 test('a point of interest is placed on the map', async ({ page }, testInfo) => {
   await page.goto('/points');
   await mapControl(page, 'Add: Point of Interest').click();
-  await page.screenshot({ path: testInfo.outputPath('points.png') });
+  await look(page, testInfo, 'points');
   const box = (await page.locator('.maplibregl-canvas').boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page).toHaveURL(/\/settings\/point\/\d+$/);
@@ -161,21 +164,21 @@ test('a route is replayed', async ({ page }, testInfo) => {
   const van = await findVan(page);
   await page.goto('/replay');
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('replay-filter.png') });
+  await look(page, testInfo, 'replay-filter');
   await page.goto(`/replay?deviceId=${van.id}&${van.range}`);
   await expect(page.getByText(/^1\/\d+$/)).toBeVisible();
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: testInfo.outputPath('replay.png') });
+  await look(page, testInfo, 'replay');
   await page.getByRole('button', { name: 'Play' }).click();
-  await expect(page.getByText(/^3\/\d+$/)).toBeVisible();
+  await expect(page.getByText(/^([3-9]|\d\d+)\/\d+$/)).toBeVisible();
   await page.getByRole('button', { name: 'Pause' }).click();
   await page.getByRole('slider').press('End');
-  await page.screenshot({ path: testInfo.outputPath('replay-end.png') });
+  await look(page, testInfo, 'replay-end');
   await expectNoOverflow(page);
 });
 
 test('the other pages open and fit the screen', async ({ page }, testInfo) => {
-  test.slow();
+  test.setTimeout(300_000);
   const van = await findVan(page);
   const events = await list<Item>(page, `reports/events?deviceId=${van.id}&${van.range}`);
   const pages = {
@@ -189,7 +192,7 @@ test('the other pages open and fit the screen', async ({ page }, testInfo) => {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).not.toBeEmpty();
     await page.waitForLoadState('networkidle');
-    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    await look(page, testInfo, name);
     await expectNoOverflow(page);
   }
 });

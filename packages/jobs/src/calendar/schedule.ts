@@ -2,7 +2,7 @@
 // Apache License 2.0, and from ical4j (https://github.com/ical4j/ical4j), Copyright (c) 2012 Ben Fortuna,
 // BSD 3-Clause License. Modified: rewritten in TypeScript.
 import { type Amount, customZone, Moment, regionZone, type Transition, windowsZone, type Zone } from './moment';
-import { Rule } from './rule';
+import { Budget, Rule } from './rule';
 import { type Component, parseAmount, parseCalendar, parseLocal, parseMoment, parseOffset, type Property } from './text';
 
 /** One occurrence of an event. */
@@ -19,7 +19,7 @@ interface Span {
 const END_OF_ZONES = Moment.floating(Date.UTC(2100, 0, 1) / 1000);
 
 /** The clock changes of a `VTIMEZONE`, up to 2100. */
-function parseZone(component: Component): Zone {
+function parseZone(component: Component, budget: Budget): Zone {
   const transitions = component.childrenOf('STANDARD', 'DAYLIGHT').flatMap((observance): Transition[] => {
     const required = (name: string) => {
       const value = observance.first(name)?.value;
@@ -30,7 +30,7 @@ function parseZone(component: Component): Zone {
     const start = parseMoment(required('DTSTART'));
     const onsets = [
       start,
-      ...observance.all('RRULE').flatMap(({ value }) => new Rule(value).dates(start, start, END_OF_ZONES)),
+      ...observance.all('RRULE').flatMap(({ value }) => new Rule(value).dates(start, start, END_OF_ZONES, budget)),
       ...observance.all('RDATE').flatMap(({ value }) => value.split(',').map(parseMoment)),
     ];
     return onsets.map(({ local }) => ({ local, ...change }));
@@ -45,9 +45,10 @@ class Zones {
   private readonly custom = new Map<string, Zone>();
 
   constructor(calendar: Component) {
+    const budget = new Budget();
     for (const component of calendar.childrenOf('VTIMEZONE')) {
       const id = component.first('TZID')?.value ?? '';
-      if (regionZone(id) === null) this.custom.set(id, parseZone(component));
+      if (regionZone(id) === null) this.custom.set(id, parseZone(component, budget));
     }
   }
 
@@ -69,7 +70,7 @@ class ScheduledEvent {
   private readonly rules: Rule[];
   private readonly exceptionRules: Rule[];
   private readonly extra: Span[];
-  private readonly exceptions: number[];
+  private readonly exceptions: ReadonlySet<number>;
   /** The start names a zone that Java knows. */
   private readonly inRegion: boolean;
 
@@ -85,7 +86,7 @@ class ScheduledEvent {
     const values = (name: string) => component.all(name)
       .flatMap((property) => property.value.split(',').map((value) => ({ property, value })));
     this.extra = values('RDATE').map(({ property, value }) => this.readExtra(property, value, zones));
-    this.exceptions = values('EXDATE').map(({ property, value }) => zones.moment(property, value).instant);
+    this.exceptions = new Set(values('EXDATE').map(({ property, value }) => zones.moment(property, value).instant));
   }
 
   private readLength(component: Component, zones: Zones): Amount {
@@ -104,18 +105,18 @@ class ScheduledEvent {
   }
 
   /** Occurrences that contain the moment, or start at it, in seconds since 1970. */
-  periodsAt(instant: number): [number, number][] {
+  periodsAt(instant: number, budget: Budget): [number, number][] {
     const now = this.start.at(instant);
     const from = now.minusAmount(this.length);
     const spanFrom = (start: Moment): Span => ({ start, end: start.plusAmount(this.length) });
-    const repeat = (rule: Rule) => rule.dates(this.start, from, now).map(spanFrom);
+    const repeat = (rule: Rule) => rule.dates(this.start, from, now, budget).map(spanFrom);
     const isCurrent = ({ start, end }: Span) =>
       start.instant === now.instant || (start.instant < now.instant && now.instant < end.instant);
 
     const regular = this.rules.length === 0 ? [spanFrom(this.start)] : this.rules.flatMap(repeat);
     const excluded = new Set(this.exceptionRules.flatMap(repeat).map(({ start }) => start.key));
     return [...this.extra, ...regular]
-      .filter((span) => isCurrent(span) && !this.exceptions.includes(span.start.instant) && !excluded.has(span.start.key))
+      .filter((span) => isCurrent(span) && !this.exceptions.has(span.start.instant) && !excluded.has(span.start.key))
       .map(({ start, end }) => [this.toInstant(start), this.toInstant(end)]);
   }
 
@@ -142,7 +143,8 @@ export class Schedule {
   /** Occurrences that contain the moment, or start at it, sorted by start. */
   findPeriods(date: Date): Period[] {
     const instant = Math.floor(date.getTime() / 1000);
-    const periods = new Map(this.events.flatMap((event) => event.periodsAt(instant)).map((period) => [period.join(), period]));
+    const budget = new Budget();
+    const periods = new Map(this.events.flatMap((event) => event.periodsAt(instant, budget)).map((period) => [period.join(), period]));
     return [...periods.values()]
       .sort(([startA, endA], [startB, endB]) => startA - startB || endA - endB)
       .map(([start, end]) => ({ start: new Date(start * 1000), end: new Date(end * 1000) }));

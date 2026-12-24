@@ -16,7 +16,7 @@ use anyhow::{Context as _, Result, bail};
 use chrono::{NaiveDate, NaiveDateTime};
 use fleet_core::date::Date;
 
-use rule::Rule;
+use rule::{Budget, Rule};
 use zone::{Amount, Moment, Precision, Transition, Zone};
 
 /// The events of an iCalendar file.
@@ -61,8 +61,9 @@ impl Schedule {
     /// Occurrences that contain the moment, or start at it, sorted by start.
     pub fn find_periods(&self, date: Date) -> Result<Vec<Period>> {
         let mut periods = BTreeSet::new();
+        let budget = Budget::new();
         for event in &self.events {
-            periods.extend(event.periods_at(date.millis().div_euclid(1000))?);
+            periods.extend(event.periods_at(date.millis().div_euclid(1000), &budget)?);
         }
         let date = Date::from_seconds;
         Ok(periods.into_iter().map(|(start, end)| Period { start: date(start), end: date(end) }).collect())
@@ -117,7 +118,7 @@ impl Event {
     }
 
     /// Start and end in seconds since 1970.
-    fn periods_at(&self, instant: i64) -> Result<Vec<(i64, i64)>> {
+    fn periods_at(&self, instant: i64, budget: &Budget) -> Result<Vec<(i64, i64)>> {
         let now = self.start.like(instant);
         let moment = now.instant();
         let current = |(start, end): &(Moment, Moment)| {
@@ -125,7 +126,7 @@ impl Event {
         };
         let from = now.minus_amount(self.length)?;
         let repeat = |rule: &Rule| -> Result<Vec<(Moment, Moment)>> {
-            let dates = rule.dates(&self.start, &from, &now)?.into_iter();
+            let dates = rule.dates(&self.start, &from, &now, budget)?.into_iter();
             dates.map(|start| start.plus_amount(self.length).map(|end| (start, end))).collect()
         };
 
@@ -136,9 +137,11 @@ impl Event {
         for rule in &self.rules {
             periods.extend(repeat(rule)?.into_iter().filter(current));
         }
+        budget.spend(periods.len().saturating_mul(self.exceptions.len()))?;
         periods.retain(|(start, _)| !self.exceptions.contains(&start.instant()));
         for rule in &self.exception_rules {
             let excluded = repeat(rule)?;
+            budget.spend(periods.len().saturating_mul(excluded.len()))?;
             periods.retain(|period| !excluded.contains(period));
         }
         Ok(periods.iter().map(|(start, end)| (self.to_instant(start), self.to_instant(end))).collect())
@@ -162,10 +165,11 @@ struct Zones {
 impl Zones {
     fn parse(calendar: &Component) -> Result<Self> {
         let mut custom = HashMap::new();
+        let budget = Budget::new();
         for component in calendar.children("VTIMEZONE") {
             let id = component.property("TZID").map(|id| id.value.clone()).unwrap_or_default();
             if Zone::region(&id).is_none() {
-                custom.insert(id, parse_zone(component)?);
+                custom.insert(id, parse_zone(component, &budget)?);
             }
         }
         Ok(Self { custom })
@@ -259,7 +263,7 @@ fn parse_amount(text: &str) -> Result<Amount> {
 }
 
 /// Clock changes of a `VTIMEZONE`, up to 2100.
-fn parse_zone(component: &Component) -> Result<Zone> {
+fn parse_zone(component: &Component, budget: &Budget) -> Result<Zone> {
     let end = Moment::floating(NaiveDate::from_ymd_opt(2100, 1, 1).unwrap_or_default().into());
     let mut transitions = Vec::new();
     for observance in component.children.iter().filter(|child| matches!(child.name.as_str(), "STANDARD" | "DAYLIGHT")) {
@@ -271,7 +275,7 @@ fn parse_zone(component: &Component) -> Result<Zone> {
         let start = parse_moment(&observance.property("DTSTART").context("time zone has no DTSTART")?.value)?;
         let mut onsets = vec![start.clone()];
         for rule in observance.properties("RRULE") {
-            onsets.extend(Rule::parse(&rule.value)?.dates(&start, &start, &end)?);
+            onsets.extend(Rule::parse(&rule.value)?.dates(&start, &start, &end, budget)?);
         }
         for dates in observance.properties("RDATE") {
             onsets.extend(dates.value.split(',').map(parse_moment).collect::<Result<Vec<_>>>()?);

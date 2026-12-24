@@ -8,15 +8,19 @@
     "assets": "node scripts/copy-assets.mjs",
     "dev": "bun run assets && next dev",
     "build": "bun run assets && next build",
+    "vercel-build": "node scripts/vercel-build.mjs",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint --max-warnings 0 .",
-    "test": "bun test tests/unit",
+    "test": "bun run assets && bun test tests/unit",
     "test:integration": "bun test tests/integration",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@expo-google-fonts/roboto": "^0.4.3",
+    "@fleet/api": "workspace:*",
+    "@fleet/db": "workspace:*",
+    "@fleet/jobs": "workspace:*",
     "@mapbox/mapbox-gl-draw": "^1.5.2",
     "@tmcw/togeojson": "^7.1.4",
     "@turf/circle": "^7.5.1",
@@ -40,6 +44,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-qr-code": "^2.2.0",
+    "server-only": "^0.0.1",
     "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
@@ -47,6 +52,7 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@happy-dom/global-registrator": "^21.0.4",
     "@maplibre/maplibre-gl-style-spec": "^27.7.0",
     "@playwright/test": "^1.66.1",

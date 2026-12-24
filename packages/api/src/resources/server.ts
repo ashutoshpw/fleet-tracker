@@ -73,7 +73,9 @@ export async function readUploadedFile(context: RequestContext, path: string): P
   if (!row) return empty(404);
   const response = file(Buffer.from(row.content), row.contentType ?? 'application/octet-stream');
   response.headers.set('Content-Security-Policy', 'sandbox');
-  response.headers.set('Cache-Control', 'public, max-age=300');
+  // Each tenant has files of its own at the same address, so nothing between here and the browser may keep them.
+  response.headers.set('Cache-Control', 'private, max-age=300');
+  response.headers.set('Vary', 'Cookie, Authorization');
   return response;
 }
 

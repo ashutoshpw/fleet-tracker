@@ -28,13 +28,17 @@ function FilesSection() {
   const [files, setFiles] = useState<string[]>([]);
   const [removed, setRemoved] = useState<string | null>(null);
 
-  useAsyncTask(async ({ signal }) => setFiles(await api.json('server/file', { signal })), []);
+  // The list can arrive after the first upload.
+  const add = (names: string[]) =>
+    setFiles((previous) => [...new Set([...previous, ...names])].sort());
+
+  useAsyncTask(async ({ signal }) => add(await api.json('server/file', { signal })), []);
 
   const handleUpload = useCatch(async (file: File | null) => {
     if (file) {
       const path = `server/file/${encodeURIComponent(file.name)}`;
       await api.send(path, { method: 'POST', body: file });
-      setFiles((previous) => [...new Set([...previous, file.name])].sort());
+      add([file.name]);
     }
   });
 

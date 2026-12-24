@@ -1,0 +1,10 @@
+*
+!package.json
+!bun.lock
+!apps/web
+!packages
+**/node_modules
+**/.next
+**/test
+**/tests
+**/.env*

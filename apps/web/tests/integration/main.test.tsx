@@ -144,7 +144,9 @@ describe.skipIf(!available)('the live map with a real server', () => {
     );
     expect(check()).toEqual([]);
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+    await actor.click(
+      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+    );
     await waitFor(() => expect(screen.queryAllByRole('button', { name: label })).toHaveLength(0));
     expect(messages()).toEqual([]);
   });
@@ -168,7 +170,9 @@ describe.skipIf(!available)('the live map with a real server', () => {
     await waitFor(() => expect(JSON.stringify(allData())).toContain(label));
     expect(check()).toEqual([]);
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+    await actor.click(
+      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+    );
     await waitFor(() => expect(screen.queryAllByRole('button', { name: label })).toHaveLength(0));
     expect(messages()).toEqual([]);
   });

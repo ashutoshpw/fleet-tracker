@@ -23,6 +23,8 @@ use crate::db;
 use crate::sessions::ConnectionKey;
 
 const MAX_REJECTED_IDS: usize = 10_000;
+/// Size of `tc_devices.uniqueid`. No device has a longer ID, so nothing has to look for one or remember it.
+const MAX_ID_LENGTH: usize = 128;
 /// Changes of devices clear the list at once. This is only for a change that went unnoticed.
 const REJECTION_LIFETIME: Duration = Duration::from_secs(300);
 
@@ -71,7 +73,7 @@ impl Core {
             let entry = match self.cache.find_device(id) {
                 Some(entry) => Some(entry),
                 // The database can't even be asked about a zero character.
-                None if id.contains('\0') || self.unknown_ids.contains(id) => None,
+                None if id.contains('\0') || shorten(id) != *id || self.unknown_ids.contains(id) => None,
                 None => {
                     let (cache, unique_id) = (self.cache.clone(), (*id).to_owned());
                     let pool = self.blocking_pool.clone();
@@ -186,6 +188,11 @@ async fn take_commands(
     }
 }
 
+/// The start of an ID that a sender made up, short enough to keep and to log.
+fn shorten(id: &str) -> &str {
+    id.char_indices().nth(MAX_ID_LENGTH).map_or(id, |(end, _)| &id[..end])
+}
+
 /// `Core` as decoders see it.
 pub struct DecoderServices(pub Arc<Core>);
 
@@ -211,9 +218,10 @@ impl Services for DecoderServices {
         }
         let entry = core.lookup(unique_ids)?.or_else(|| core.register(unique_ids[0]));
         let Some(entry) = entry else {
-            core.sessions.set_unknown(key, unique_ids[0]);
+            core.sessions.set_unknown(key, shorten(unique_ids[0]));
             let address = remote.map(|remote| remote.ip().to_string()).unwrap_or_default();
-            tracing::warn!(ids = unique_ids.join(" "), address, "unknown device");
+            let ids: Vec<_> = unique_ids.iter().map(|id| shorten(id)).collect();
+            tracing::warn!(ids = ids.join(" "), address, "unknown device");
             return Ok(None);
         };
         let device = entry.device();
@@ -234,7 +242,10 @@ impl Services for DecoderServices {
     }
 
     fn write_media(&self, unique_id: &str, data: &[u8], extension: &str) -> Result<Option<String>> {
-        let written = tokio::task::block_in_place(|| self.0.media.write_received(unique_id, data, extension));
+        let core = &self.0;
+        let Some(device) = core.cache.find_device(unique_id) else { return Ok(None) };
+        let written =
+            tokio::task::block_in_place(|| core.media.write_received(device.tenant, unique_id, data, extension));
         Ok(written.inspect_err(|error| tracing::warn!("saving a media file failed: {error:#}")).ok())
     }
 
@@ -290,6 +301,12 @@ fn info(device: &Device) -> DeviceInfo {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn shortens_ids_that_no_device_can_have() {
+        assert_eq!(shorten("862462030142276"), "862462030142276");
+        assert_eq!(shorten(&"é".repeat(60_000)), "é".repeat(MAX_ID_LENGTH));
+    }
 
     #[test]
     fn remembers_a_limited_number_of_unknown_ids() {

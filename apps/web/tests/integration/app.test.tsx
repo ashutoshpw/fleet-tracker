@@ -137,7 +137,9 @@ describe.skipIf(!available)('with a real server', () => {
     await waitFor(() => expect(screen.queryAllByText('Demo vans').length).toBe(0));
     const row = (await screen.findByText(`${name} B`)).closest('tr')!;
     await actor.click(within(row).getByRole('button', { name: 'Remove' }));
-    await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
+    await actor.click(
+      within(await screen.findByRole('dialog')).getByRole('button', { name: 'Remove' }),
+    );
     await screen.findByText('No data');
     expect(messages()).toEqual([]);
     expect(errors).toEqual([]);

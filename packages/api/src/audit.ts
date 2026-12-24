@@ -1,11 +1,23 @@
 // Ported from Traccar (https://github.com/traccar/traccar), Copyright 2023 - 2026 Anton Tananaev (anton@traccar.org),
 // Apache License 2.0. Modified: rewritten in TypeScript.
+import { timingSafeEqual } from 'node:crypto';
 import type { Attributes } from './json/attributes';
 import type { Model } from './model/define';
 import { Action, create } from './model/index';
 import type { Storage } from './storage/index';
 
 const PROXY_HEADERS = ['CF-Connecting-IP', 'X-Real-IP', 'X-Forwarded-For'];
+
+/**
+ * Address of a caller that came through the Rust server, which vouches for it with the shared secret. Null for any other
+ * request.
+ */
+export function vouchedAddress(headers: Headers, secret: string | undefined): string | null {
+  const given = headers.get('X-Fleet-Client-Secret');
+  if (!secret || given === null) return null;
+  const [a, b] = [Buffer.from(given), Buffer.from(secret)];
+  return a.length === b.length && timingSafeEqual(a, b) ? headers.get('X-Fleet-Client-Address')?.slice(0, 48) ?? null : null;
+}
 
 /** Address of the caller, as reported by the proxy in front of the API. Vercel's own header cannot be forged there. */
 export function remoteAddress(headers: Headers, fallback: string | null = null, onVercel = false): string | null {

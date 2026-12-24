@@ -3,6 +3,7 @@
 
 //! Recurrence rules (`RRULE`).
 
+use std::cell::Cell;
 use std::collections::HashSet;
 
 use anyhow::{Context as _, Result, bail};
@@ -12,8 +13,23 @@ use super::zone::{Moment, Precision, Unit};
 
 /// Repetitions without a match after which a rule counts as finished.
 const MAX_EMPTY_REPETITIONS: usize = 1000;
-/// Bounds the work for a rule such as `FREQ=SECONDLY;COUNT=1000000000`.
-const MAX_REPETITIONS: usize = 200_000;
+/// Dates that all rules of a calendar may produce for one question.
+const MAX_DATES: usize = 200_000;
+
+/// Bounds the work for rules such as `FREQ=SECONDLY;COUNT=1000000000`, or one that names every second of a year. One
+/// server works for all tenants, so nobody's calendar may keep it busy.
+pub struct Budget(Cell<usize>);
+
+impl Budget {
+    pub fn new() -> Self {
+        Self(Cell::new(MAX_DATES))
+    }
+
+    pub fn spend(&self, count: usize) -> Result<()> {
+        self.0.set(self.0.get().checked_sub(count).context("recurrence rule has too many repetitions")?);
+        Ok(())
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Frequency {
@@ -189,7 +205,7 @@ impl Rule {
     }
 
     /// Occurrences from `start` to `end`, both included, for an event that begins at `seed`.
-    pub fn dates(&self, seed: &Moment, start: &Moment, end: &Moment) -> Result<Vec<Moment>> {
+    pub fn dates(&self, seed: &Moment, start: &Moment, end: &Moment, budget: &Budget) -> Result<Vec<Moment>> {
         let mut candidate_seed = seed.clone();
         let mut multiplier = 1;
         if self.count.is_none() {
@@ -221,8 +237,9 @@ impl Rule {
         let mut dates: Vec<Moment> = Vec::new();
         let mut outside = HashSet::new();
         let mut empty = 0;
-        for _ in 0..MAX_REPETITIONS {
-            let candidates = self.candidates(seed, &candidate_seed)?;
+        loop {
+            budget.spend(1)?;
+            let candidates = self.candidates(seed, &candidate_seed, budget)?;
             if candidates.is_empty() {
                 empty += 1;
                 if empty > MAX_EMPTY_REPETITIONS || past_end(candidate_seed.instant()) {
@@ -247,7 +264,6 @@ impl Rule {
             candidate_seed = self.step(seed, multiplier)?;
             multiplier += 1;
         }
-        bail!("recurrence rule has too many repetitions")
     }
 
     fn day_filter(&self) -> Frequency {
@@ -263,39 +279,53 @@ impl Rule {
         }
     }
 
-    fn candidates(&self, seed: &Moment, date: &Moment) -> Result<Vec<Moment>> {
+    fn candidates(&self, seed: &Moment, date: &Moment, budget: &Budget) -> Result<Vec<Moment>> {
         use Frequency::{Monthly, Weekly, Yearly};
         let frequency = self.frequency;
         let mut dates = vec![date.clone()];
         if !self.months.is_empty() {
-            dates = flat_map(&dates, |date| Ok(self.by_month(date)))?;
+            dates = flat_map(&dates, budget, |date| Ok(self.by_month(date)))?;
         }
         if !self.weeks.is_empty() {
-            dates = flat_map(&dates, |date| self.by_week(date))?;
+            dates = flat_map(&dates, budget, |date| self.by_week(date))?;
         }
         if !self.year_days.is_empty() {
-            dates = flat_map(&dates, |date| self.by_year_day(date))?;
+            dates = flat_map(&dates, budget, |date| self.by_year_day(date))?;
         }
         if !self.month_days.is_empty() {
-            dates = flat_map(&dates, |date| self.by_month_day(date, &self.month_days))?;
+            dates = flat_map(&dates, budget, |date| self.by_month_day(date, &self.month_days))?;
         } else if self.days.is_empty()
             && (frequency == Monthly || frequency == Yearly && self.year_days.is_empty() && self.weeks.is_empty())
         {
             let day = [seed.local.day() as i32];
-            dates = flat_map(&dates, |date| self.by_month_day(date, &day))?;
+            dates = flat_map(&dates, budget, |date| self.by_month_day(date, &day))?;
         }
         if !self.days.is_empty() {
-            dates = flat_map(&dates, |date| self.by_day(date, &self.days))?;
+            dates = flat_map(&dates, budget, |date| self.by_day(date, &self.days))?;
         } else if frequency == Weekly
             || frequency == Yearly && self.year_days.is_empty() && !self.weeks.is_empty() && self.month_days.is_empty()
         {
             let day = [(seed.local.weekday(), 0)];
-            dates = flat_map(&dates, |date| self.by_day(date, &day))?;
+            dates = flat_map(&dates, budget, |date| self.by_day(date, &day))?;
         }
-        dates = by_time(dates, &self.hours, frequency >= Frequency::Daily, |t| t.hour(), |t, v| t.with_hour(v))?;
-        dates = by_time(dates, &self.minutes, frequency >= Frequency::Hourly, |t| t.minute(), |t, v| t.with_minute(v))?;
         dates =
-            by_time(dates, &self.seconds, frequency >= Frequency::Minutely, |t| t.second(), |t, v| t.with_second(v))?;
+            by_time(dates, budget, &self.hours, frequency >= Frequency::Daily, |t| t.hour(), |t, v| t.with_hour(v))?;
+        dates = by_time(
+            dates,
+            budget,
+            &self.minutes,
+            frequency >= Frequency::Hourly,
+            |t| t.minute(),
+            |t, v| t.with_minute(v),
+        )?;
+        dates = by_time(
+            dates,
+            budget,
+            &self.seconds,
+            frequency >= Frequency::Minutely,
+            |t| t.second(),
+            |t, v| t.with_second(v),
+        )?;
         dates = distinct(dates);
         if !self.positions.is_empty() && !dates.is_empty() {
             dates.sort_by_key(Moment::instant);
@@ -399,10 +429,12 @@ fn at_position<T>(items: &[T], position: i32) -> Option<&T> {
     items.get(index)
 }
 
-fn flat_map(dates: &[Moment], expand: impl Fn(&Moment) -> Result<Vec<Moment>>) -> Result<Vec<Moment>> {
+fn flat_map(dates: &[Moment], budget: &Budget, expand: impl Fn(&Moment) -> Result<Vec<Moment>>) -> Result<Vec<Moment>> {
     let mut result = Vec::new();
     for date in dates {
-        result.append(&mut expand(date)?);
+        let mut expanded = expand(date)?;
+        budget.spend(expanded.len())?;
+        result.append(&mut expanded);
     }
     Ok(result)
 }
@@ -416,6 +448,7 @@ fn distinct(dates: Vec<Moment>) -> Vec<Moment> {
 /// more often than that.
 fn by_time(
     dates: Vec<Moment>,
+    budget: &Budget,
     values: &[i32],
     expand: bool,
     get: impl Fn(&NaiveDateTime) -> u32,
@@ -427,7 +460,7 @@ fn by_time(
     if dates.iter().any(|date| date.precision == Precision::Day) {
         bail!("Invalid temporal type for this rule");
     }
-    flat_map(&dates, |date| {
+    flat_map(&dates, budget, |date| {
         if !expand {
             let keep = values.contains(&(get(&date.local) as i32));
             return Ok(if keep { vec![date.clone()] } else { Vec::new() });

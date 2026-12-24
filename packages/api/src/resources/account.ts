@@ -1,8 +1,10 @@
 // Ported from Traccar (https://github.com/traccar/traccar), Copyright 2021 - 2026 Anton Tananaev (anton@traccar.org),
 // Apache License 2.0. Modified: rewritten in TypeScript, with tenants.
+import { sql } from 'drizzle-orm';
 import { Keys } from '../config/index';
 import type { RequestContext } from '../context';
 import { ApiException, HttpException, NullPointerException, SecurityException } from '../errors';
+import { enforceLimit } from '../fleet/rate-limit';
 import { getBoolean } from '../json/attributes';
 import { writeDate } from '../json/writer';
 import { passwordResetMail } from '../mail/index';
@@ -11,6 +13,8 @@ import { empty, entities, jsonText, noContent } from '../reply';
 import { FORM_TYPE, type Route } from '../route';
 import { and, equals, ownedBy } from '../storage/index';
 import { userLanguage } from '../user-settings';
+import { markVerified } from '../auth/login';
+import { hashSecret } from '../auth/sessions';
 import { applyPassword, savePassword } from './users';
 
 const FORM = [FORM_TYPE];
@@ -21,6 +25,7 @@ async function resetPassword(context: RequestContext): Promise<Response> {
   if (email === null) {
     throw new NullPointerException('String.toLowerCase(java.util.Locale)', 'email');
   }
+  await enforceLimit(context, { scope: 'reset:email', subject: email.toLowerCase(), max: 5, windowSeconds: 900 });
   const user = await context.system(() =>
     storage.getObject(User, { condition: equals('email', email.toLowerCase()) }));
   if (user) {
@@ -30,7 +35,7 @@ async function resetPassword(context: RequestContext): Promise<Response> {
       to: user.email!,
       language: userLanguage(server, user),
       webUrl: config.webUrl,
-      token: await tokens.generate(user.id, null, 'password'),
+      token: await tokens.generate(user.id, null, 'password', user.email),
     }));
   }
   return empty();
@@ -40,12 +45,18 @@ async function updatePassword(context: RequestContext): Promise<Response> {
   const { storage, tokens } = context;
   const form = await context.form();
   return context.system(async () => {
-    const { userId } = await tokens.verify(storage, form.string('token'), 'password');
+    const { userId, emailHash } = await tokens.verify(storage, form.string('token'), 'password');
     const user = await storage.getById(User, userId);
     if (!user) return empty(404);
     user.password = form.string('password');
     await applyPassword(user);
     await savePassword(storage, user);
+    // The link came by mail, unless this is some other token of the account or the address has changed since.
+    if (emailHash !== null && emailHash === hashSecret(user.email ?? '')) {
+      await markVerified(storage, user.id);
+    }
+    // Whoever used the account until now has to sign in again.
+    await storage.execute(sql`DELETE FROM fleet_sessions WHERE userid = ${user.id}`);
     return empty();
   });
 }

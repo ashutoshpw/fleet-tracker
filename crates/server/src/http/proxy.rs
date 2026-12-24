@@ -14,6 +14,9 @@ const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 /// Longest silence of the web app. Large reports take a while.
 const READ_TIMEOUT: Duration = Duration::from_secs(300);
 
+const CLIENT_ADDRESS: &str = "x-fleet-client-address";
+const CLIENT_SECRET: &str = "x-fleet-client-secret";
+
 /// Headers that concern one connection only.
 const HOP_BY_HOP: [HeaderName; 7] = [
     header::CONNECTION,
@@ -29,10 +32,12 @@ const HOP_BY_HOP: [HeaderName; 7] = [
 pub struct Proxy {
     client: reqwest::Client,
     origin: String,
+    /// Proves to the API that the client's address comes from this server.
+    secret: Option<HeaderValue>,
 }
 
 impl Proxy {
-    pub fn new(origin: &str) -> Option<Self> {
+    pub fn new(origin: &str, secret: Option<&str>) -> Option<Self> {
         let client = reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
             .connect_timeout(CONNECT_TIMEOUT)
@@ -41,7 +46,11 @@ impl Proxy {
             .build();
         match (reqwest::Url::parse(origin), client) {
             (Ok(url), Ok(client)) if matches!(url.scheme(), "http" | "https") => {
-                Some(Self { client, origin: origin.to_owned() })
+                let secret = secret.and_then(|secret| HeaderValue::try_from(secret).ok()).map(|mut secret| {
+                    secret.set_sensitive(true);
+                    secret
+                });
+                Some(Self { client, origin: origin.to_owned(), secret })
             }
             _ => {
                 tracing::error!("FLEET_WEB_ORIGIN is not a web address, other requests get 502");
@@ -85,6 +94,22 @@ fn add_forwarded(headers: &mut HeaderMap, peer: Option<SocketAddr>) {
     }
 }
 
+/// The API only sees this server's address. It trusts these two headers when the secret is right.
+fn add_client(headers: &mut HeaderMap, peer: Option<SocketAddr>, secret: Option<&HeaderValue>) {
+    headers.remove(CLIENT_ADDRESS);
+    headers.remove(CLIENT_SECRET);
+    let Some(secret) = secret else { return };
+    // Cloudflare's header can be trusted, because the tunnel is the only way in.
+    let address = headers
+        .get("cf-connecting-ip")
+        .cloned()
+        .or_else(|| peer.and_then(|peer| HeaderValue::try_from(peer.ip().to_canonical().to_string()).ok()));
+    if let Some(address) = address {
+        headers.insert(CLIENT_ADDRESS, address);
+        headers.insert(CLIENT_SECRET, secret.clone());
+    }
+}
+
 pub(super) async fn forward(State(state): State<WebState>, request: Request) -> Response {
     let Some(proxy) = &state.proxy else {
         return Failure::new(StatusCode::BAD_GATEWAY, "The web app is not configured (FLEET_WEB_ORIGIN)")
@@ -97,6 +122,7 @@ pub(super) async fn forward(State(state): State<WebState>, request: Request) -> 
     let mut headers = parts.headers;
     add_forwarded(&mut headers, peer);
     remove_hop_by_hop(&mut headers);
+    add_client(&mut headers, peer, proxy.secret.as_ref());
     // The web app is found by its own name, which the client sets.
     headers.remove(header::HOST);
 
@@ -124,6 +150,25 @@ pub(super) async fn forward(State(state): State<WebState>, request: Request) -> 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_the_client_to_the_api() {
+        let mut headers = HeaderMap::new();
+        headers.insert(CLIENT_ADDRESS, HeaderValue::from_static("6.6.6.6"));
+        headers.insert(CLIENT_SECRET, HeaderValue::from_static("guess"));
+        let peer = Some("10.0.0.1:5".parse().unwrap());
+        add_client(&mut headers, peer, None);
+        assert!(headers.is_empty());
+        let secret = HeaderValue::from_static("secret");
+        add_client(&mut headers, peer, Some(&secret));
+        assert_eq!(
+            (&headers[CLIENT_ADDRESS], &headers[CLIENT_SECRET]),
+            (&HeaderValue::from_static("10.0.0.1"), &secret)
+        );
+        headers.insert("cf-connecting-ip", HeaderValue::from_static("1.2.3.4"));
+        add_client(&mut headers, peer, Some(&secret));
+        assert_eq!(headers[CLIENT_ADDRESS], "1.2.3.4");
+    }
 
     #[test]
     fn passes_on_only_what_concerns_the_other_side() {
