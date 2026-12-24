@@ -1,0 +1,129 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "trackbox",
+  "protocolClass": "TrackboxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TrackboxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TrackboxProtocolDecoder": [
+      "trackbox"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TrackboxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TrackboxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TrackboxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "a=connect&v=11&i=111111111111111"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TrackboxProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TrackboxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TrackboxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TrackboxProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "183457.999,5126.0247N,00002.8686E,5.2,70.4,3,57.63,32.11,17.32,150507,05"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2007-05-15T18:34:57.999Z",
+              "fixTimeMs": 1179254097999,
+              "valid": true,
+              "latitude": 51.43375,
+              "longitude": 0.04781
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TrackboxProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TrackboxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TrackboxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TrackboxProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "183558.999,5126.3979N,00003.0745E,5.2,70.4,3,57.63,32.11,17.32,150507,05"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TrackboxProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

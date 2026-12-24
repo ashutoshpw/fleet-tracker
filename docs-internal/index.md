@@ -13,3 +13,4 @@ Fleet is a rewrite of the Traccar GPS tracking server in Rust and TypeScript, bu
 - [Phone apps](guides/phone-apps.md): the Kotlin and Expo tracker apps, how they report and how they build.
 - [Stock Traccar on the VM](guides/traccar-vm.md): running the baseline with Docker Compose and Cloudflare Tunnel.
 - [CI and releases](guides/ci-and-releases.md): what runs on pull requests and on main, and the signing secrets.
+- [Parity harness](guides/parity-harness.md): the tests that prove Fleet behaves like Traccar.

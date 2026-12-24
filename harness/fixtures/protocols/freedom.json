@@ -1,0 +1,96 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "freedom",
+  "protocolClass": "FreedomProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/FreedomProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "FreedomProtocolDecoder": [
+      "freedom"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreedomProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreedomProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreedomProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "IMEI,353358011714362,2014/05/22, 20:49:32, N, Lat:4725.9624, E, Lon:01912.5483, Spd:5.05"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-05-22T20:49:32.000Z",
+              "fixTimeMs": 1400791772000,
+              "valid": true,
+              "latitude": 47.43271,
+              "longitude": 19.20914
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreedomProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FreedomProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FreedomProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FreedomProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "IMEI,353358011714362,2014/05/22, 20:49:32, N, Lat:4725.9624, E, Lon:01912.5483, Spd:5.05"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FreedomProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "polte",
+  "protocolClass": "PolteProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PolteProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PolteProtocolDecoder": [
+      "polte"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PolteProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PolteProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PolteProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"_id\":\"5f75cf7b02c5023bfc0beaf7\",\"location\":{\"LocationMetrics\":{\"EnvironmentDensity\":1,\"LocationType\":2,\"carrierInfo\":{\"aux\":{\"PLMN\":\"310410\",\"country\":\"United States\",\"name\":\"ATT Wireless Inc\"},\"crs\":{\"PLMN\":\"310410\",\"country\":\"United States\",\"name\":\"ATT Wireless Inc\"}},\"hdop\":1850000,\"leversion\":\"2.2.18-20200729T140651\",\"towercount\":1},\"altitude\":0.0011297669261693954,\"confidence\":783.7972188868215,\"detected_at\":1601556342,\"latitude\":29.77368956725161,\"longitude\":-98.26530342694024,\"towerDB\":\"default\",\"ueToken\":\"ALT12503DE04336CB2E3A4A113FCDE05DF05A6F\",\"uid\":\"WZuDMv5Je\"},\"report\":{\"battery\":{\"count\":555,\"level\":100,\"voltage\":3.52},\"event\":3,\"time\":\"2020-10-01T12:45:48.207Z\"},\"time\":\"2020-10-01T12:45:42Z\",\"ueToken\":\"ALT12503DE04336CB2E3A4A113FCDE05DF05A6F\",\"uid\":\"WZuDMv5Je\"}",
+          "hex": "7b225f6964223a22356637356366376230326335303233626663306265616637222c226c6f636174696f6e223a7b224c6f636174696f6e4d657472696373223a7b22456e7669726f6e6d656e7444656e73697479223a312c224c6f636174696f6e54797065223a322c2263617272696572496e666f223a7b22617578223a7b22504c4d4e223a22333130343130222c22636f756e747279223a22556e6974656420537461746573222c226e616d65223a2241545420576972656c65737320496e63227d2c22637273223a7b22504c4d4e223a22333130343130222c22636f756e747279223a22556e6974656420537461746573222c226e616d65223a2241545420576972656c65737320496e63227d7d2c2268646f70223a313835303030302c226c6576657273696f6e223a22322e322e31382d323032303037323954313430363531222c22746f776572636f756e74223a317d2c22616c746974756465223a302e303031313239373636393236313639333935342c22636f6e666964656e6365223a3738332e373937323138383836383231352c2264657465637465645f6174223a313630313535363334322c226c61746974756465223a32392e37373336383935363732353136312c226c6f6e676974756465223a2d39382e32363533303334323639343032342c22746f7765724442223a2264656661756c74222c227565546f6b656e223a22414c54313235303344453034333336434232453341344131313346434445303544463035413646222c22756964223a22575a75444d76354a65227d2c227265706f7274223a7b2262617474657279223a7b22636f756e74223a3535352c226c6576656c223a3130302c22766f6c74616765223a332e35327d2c226576656e74223a332c2274696d65223a22323032302d31302d30315431323a34353a34382e3230375a227d2c2274696d65223a22323032302d31302d30315431323a34353a34325a222c227565546f6b656e223a22414c54313235303344453034333336434232453341344131313346434445303544463035413646222c22756964223a22575a75444d76354a65227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PolteProtocolDecoderTest.java",
+        "line": 14
+      }
+    }
+  ]
+}

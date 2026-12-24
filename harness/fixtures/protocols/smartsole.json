@@ -1,0 +1,89 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "smartsole",
+  "protocolClass": "SmartSoleProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SmartSoleProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SmartSoleProtocolDecoder": [
+      "smartsole"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SmartSoleProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SmartSoleProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SmartSoleProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "#GTXRP=359366080000385,8,180514200051,34.041981,-118.255806,60,1,1,7,1.80,180514200051,4.16,11"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SmartSoleProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SmartSoleProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SmartSoleProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SmartSoleProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "#GTXRP=359372090000290,11,180919105751,46.477173,6.445475,389,0,0,0,1.08,180919105751,4.10,10"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SmartSoleProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

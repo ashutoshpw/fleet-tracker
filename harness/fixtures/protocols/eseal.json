@@ -1,0 +1,277 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "eseal",
+  "protocolClass": "EsealProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/EsealProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "EsealProtocolDecoder": [
+      "eseal"
+    ],
+    "EsealProtocolEncoder": [
+      "eseal"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000821,256,3.0.6,Normal,34,2017-08-31,08:14:40,15,A,25.708828N 100.372870W,10,0,Close,0.71,0:0:3:0,3.8,-73,E##"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000821,256,3.0.6,Startup,1,2017-08-31,02:01:19,3,V,0.000000N 0.000000E,0,0,Close,3.25,0:0:5:0,3.8,-93,E##"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000821,256,3.0.6,Startup OK,1,180,30,30,16,1,E##"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000821,256,3.0.6,Startup OK,1,180,30,30,16,1,E##"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000898,256,3.0.6,Normal,6,2017-09-06,23:48:39,3,V,0.000000N 0.000000E,0,0,Close,1.0,0:0:3:0,4.0,-81,E##"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EsealProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EsealProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "##S,eSeal,1000898,256,3.0.6,RC-NFC DEL ACK,,E##"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 6,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "EsealProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "EsealProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EsealProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmDisarm"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "##S,eSeal,123456789012345,256,3.0.8,RC-Unlock,E##"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EsealProtocolEncoderTest.java",
+        "line": 18
+      }
+    }
+  ]
+}

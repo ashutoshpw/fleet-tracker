@@ -1,0 +1,142 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "orbcomm",
+  "protocolClass": "OrbcommProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/OrbcommProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "OrbcommProtocolDecoder": [
+      "orbcomm"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "OrbcommProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OrbcommProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OrbcommProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "httpResponse",
+        "status": 200,
+        "body": {
+          "type": "buffer",
+          "text": "{\"ErrorID\":0,\"NextStartUTC\":\"\",\"Messages\":null}",
+          "hex": "7b224572726f724944223a302c224e6578745374617274555443223a22222c224d65737361676573223a6e756c6c7d"
+        }
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OrbcommProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OrbcommProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OrbcommProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OrbcommProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "httpResponse",
+        "status": 200,
+        "body": {
+          "type": "buffer",
+          "text": "{\"ErrorID\":0,\"NextStartUTC\":\"2022-02-17 08:44:45\",\"Messages\":[{\"ID\":10343663424,\"MessageUTC\":\"2022-02-17 08:44:45\",\"ReceiveUTC\":\"2022-02-17 08:44:45\",\"SIN\":126,\"MobileID\":\"01452955SKYB444\",\"Payload\":{\"Name\":\"MovingIntervalSat\",\"SIN\":126,\"MIN\":22,\"Fields\":[{\"Name\":\"Latitude\",\"Value\":\"727668\"},{\"Name\":\"Longitude\",\"Value\":\"902276\"},{\"Name\":\"Speed\",\"Value\":\"0\"},{\"Name\":\"Heading\",\"Value\":\"361\"},{\"Name\":\"EventTime\",\"Value\":\"1645087473\"}]},\"RegionName\":\"EMEARB6\",\"OTAMessageSize\":16,\"CustomerID\":0,\"Transport\":1,\"MobileOwnerID\":60003097}]}",
+          "hex": "7b224572726f724944223a302c224e6578745374617274555443223a22323032322d30322d31372030383a34343a3435222c224d65737361676573223a5b7b224944223a31303334333636333432342c224d657373616765555443223a22323032322d30322d31372030383a34343a3435222c2252656365697665555443223a22323032322d30322d31372030383a34343a3435222c2253494e223a3132362c224d6f62696c654944223a223031343532393535534b5942343434222c225061796c6f6164223a7b224e616d65223a224d6f76696e67496e74657276616c536174222c2253494e223a3132362c224d494e223a32322c224669656c6473223a5b7b224e616d65223a224c61746974756465222c2256616c7565223a22373237363638227d2c7b224e616d65223a224c6f6e676974756465222c2256616c7565223a22393032323736227d2c7b224e616d65223a225370656564222c2256616c7565223a2230227d2c7b224e616d65223a2248656164696e67222c2256616c7565223a22333631227d2c7b224e616d65223a224576656e7454696d65222c2256616c7565223a2231363435303837343733227d5d7d2c22526567696f6e4e616d65223a22454d4541524236222c224f54414d65737361676553697a65223a31362c22437573746f6d65724944223a302c225472616e73706f7274223a312c224d6f62696c654f776e65724944223a36303030333039377d5d7d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OrbcommProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OrbcommProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OrbcommProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OrbcommProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "httpResponse",
+        "status": 200,
+        "body": {
+          "type": "buffer",
+          "text": "{\"ErrorID\":0,\"NextStartUTC\":\"2016-10-13 15:19:59\",\"Messages\":[{\"ID\":120213064,\"MessageUTC\":\"2016-10-12 12:42:01\",\"ReceiveUTC\":\"2016-10-12 12:42:01\",\"SIN\":0,\"MobileID\":\"01173096SKY0E45\",\"Payload\":{\"Name\":\"modemRegistration\",\"SIN\":0,\"MIN\":0,\"Fields\":[{\"Name\":\"hardwareMajorVersion\",\"Value\":\"4\"},{\"Name\":\"hardwareMinorVersion\",\"Value\":\"2\"},{\"Name\":\"softwareMajorVersion\",\"Value\":\"13\"},{\"Name\":\"softwareMinorVersion\",\"Value\":\"1\"},{\"Name\":\"product\",\"Value\":\"4\"},{\"Name\":\"wakeupPeriod\",\"Value\":\"None\"},{\"Name\":\"lastResetReason\",\"Value\":\"Software\"},{\"Name\":\"virtualCarrier\",\"Value\":\"6\"},{\"Name\":\"beam\",\"Value\":\"1\"},{\"Name\":\"vain\",\"Value\":\"0\"},{\"Name\":\"reserved\",\"Value\":\"0\"},{\"Name\":\"operatorTxState\",\"Value\":\"0\"},{\"Name\":\"userTxState\",\"Value\":\"0\"},{\"Name\":\"broadcastIDCount\",\"Value\":\"0\"}],\"RegionName\":\"AMERRB11\",\"OTAMessageSize\":15,\"CustomerID\":0}}]}",
+          "hex": "7b224572726f724944223a302c224e6578745374617274555443223a22323031362d31302d31332031353a31393a3539222c224d65737361676573223a5b7b224944223a3132303231333036342c224d657373616765555443223a22323031362d31302d31322031323a34323a3031222c2252656365697665555443223a22323031362d31302d31322031323a34323a3031222c2253494e223a302c224d6f62696c654944223a223031313733303936534b5930453435222c225061796c6f6164223a7b224e616d65223a226d6f64656d526567697374726174696f6e222c2253494e223a302c224d494e223a302c224669656c6473223a5b7b224e616d65223a2268617264776172654d616a6f7256657273696f6e222c2256616c7565223a2234227d2c7b224e616d65223a2268617264776172654d696e6f7256657273696f6e222c2256616c7565223a2232227d2c7b224e616d65223a22736f6674776172654d616a6f7256657273696f6e222c2256616c7565223a223133227d2c7b224e616d65223a22736f6674776172654d696e6f7256657273696f6e222c2256616c7565223a2231227d2c7b224e616d65223a2270726f64756374222c2256616c7565223a2234227d2c7b224e616d65223a2277616b657570506572696f64222c2256616c7565223a224e6f6e65227d2c7b224e616d65223a226c6173745265736574526561736f6e222c2256616c7565223a22536f667477617265227d2c7b224e616d65223a227669727475616c43617272696572222c2256616c7565223a2236227d2c7b224e616d65223a226265616d222c2256616c7565223a2231227d2c7b224e616d65223a227661696e222c2256616c7565223a2230227d2c7b224e616d65223a227265736572766564222c2256616c7565223a2230227d2c7b224e616d65223a226f70657261746f7254785374617465222c2256616c7565223a2230227d2c7b224e616d65223a227573657254785374617465222c2256616c7565223a2230227d2c7b224e616d65223a2262726f6164636173744944436f756e74222c2256616c7565223a2230227d5d2c22526567696f6e4e616d65223a22414d455252423131222c224f54414d65737361676553697a65223a31352c22437573746f6d65724944223a307d7d5d7d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none",
+            "outdated": true,
+            "deviceTime": {
+              "time": "2016-10-12T12:42:01Z",
+              "timeMs": 1476276121000
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OrbcommProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

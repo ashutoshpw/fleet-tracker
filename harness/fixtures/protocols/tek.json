@@ -1,0 +1,196 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "tek",
+  "protocolClass": "TekProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TekFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/TekProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TekFrameDecoder": [
+      "tek"
+    ],
+    "TekProtocolDecoder": [
+      "tek"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TekFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TekFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TekFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "020315048715e70861074028023219026200400a0340002c007f0009000000000000000000402842064028420641284206402844064128440640284406402844064028440641284406402844060010010c04052b000253000000000001060a0000000000000228330000ff0000ff360014b394"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "020315048715e70861074028023219026200400a0340002c007f0009000000000000000000402842064028420641284206402844064128440640284406402844064028440641284406402844060010010c04052b000253000000000001060a0000000000000228330000ff0000ff360014b394"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TekFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TekFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TekFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TekFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0501c2828e14750861075021004551047b00019700000082010f0a5b28770a5b28770a5b28760a5b28770a5b28770a5b28770a5b28770a5b28760a5b28760a5b28760a5b28770a5b28760a5b28760a5b28760a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5f2877000000000000000000000000eeba"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "0501c2828e14750861075021004551047b00019700000082010f0a5b28770a5b28770a5b28760a5b28770a5b28770a5b28770a5b28770a5b28760a5b28760a5b28760a5b28770a5b28760a5b28760a5b28760a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5f2877000000000000000000000000eeba"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TekFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TekProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0501e304e00e76086107502100455111492c33332c3137303935342e302c353235352e393933344e2c30303833322e34333935572c322e312c3133342e382c322c302e30302c302e302c302e302c3234303931352c30362c3c45"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TekProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TekProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0501c2828e14750861075021004551047b00019700000082010f0a5b28770a5b28770a5b28760a5b28770a5b28770a5b28770a5b28770a5b28760a5b28760a5b28760a5b28770a5b28760a5b28760a5b28760a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5d28770a5f2877000000000000000000000000eeba"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TekProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TekProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0509220886157e0863835020373564087b00018c0000018003160a6e28790a6e28790a6e287a0a6e287a0a6e287a0a6e287a0a6e287a0a6e287a0a6e287a0a6e287a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bd35"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TekProtocolDecoderTest.java",
+        "line": 21
+      }
+    }
+  ]
+}

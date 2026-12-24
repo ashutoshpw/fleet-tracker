@@ -1,0 +1,20 @@
+{
+  "name": "fleet-recorder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Records real device traffic in front of a tracking server, and replays it against another one",
+  "bin": {
+    "fleet-recorder": "src/cli.ts"
+  },
+  "scripts": {
+    "record": "bun src/cli.ts record",
+    "replay": "bun src/cli.ts replay",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "5.9.3"
+  }
+}
