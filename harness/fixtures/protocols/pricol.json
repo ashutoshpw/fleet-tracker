@@ -1,0 +1,126 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pricol",
+  "protocolClass": "PricolProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PricolProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PricolProtocolDecoder": [
+      "pricol"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PricolProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PricolProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PricolProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3c5052493030303350020000011402110b222b0455152e4e001de819ca450000000000000003820249000000000000000000000000000000000000000040003e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PricolProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PricolProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PricolProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PricolProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3c544553303030324b02000000000000000000000000000000000000000000000000000000037c01f4000000000000000000000000000000000000000000003e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PricolProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PricolProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PricolProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PricolProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "3c4944303030303150ffffffff1c050c121d38045d09fa4e001de815f4452fffffffffff03ff03ff03ff03ff03ffffffffffffffffffffffffffffffff113e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PricolProtocolDecoderTest.java",
+        "line": 21
+      }
+    }
+  ]
+}

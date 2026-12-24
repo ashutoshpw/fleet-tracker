@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "cautela",
+  "protocolClass": "CautelaProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/CautelaProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "CautelaProtocolDecoder": [
+      "cautela"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CautelaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CautelaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CautelaProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "20,010907000000,14,02,18,16.816667,96.166667,1325,S,*2E"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CautelaProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

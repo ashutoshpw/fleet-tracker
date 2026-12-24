@@ -1,0 +1,225 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "futureway",
+  "protocolClass": "FutureWayProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/FutureWayFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "FutureWayFrameDecoder": [
+      "futureway"
+    ],
+    "FutureWayProtocolDecoder": [
+      "futureway"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "FutureWayFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "FutureWayFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "343130303030303039424130303030344750533a562c3230303930323039333333332c302e3030303030304e2c302e303030303030452c302e3030302c302e3030300d0a574946493a332c317c39302d36372d31432d46372d32312d36437c353226327c38302d38392d31372d43362d37392d41307c353426337c34302d46342d32302d45462d44442d32417c35380d0a4c42533a3436302c302c34363437353036362c36390d0a36413432"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "343130303030303039424130303030344750533a562c3230303930323039333333332c302e3030303030304e2c302e303030303030452c302e3030302c302e3030300d0a574946493a332c317c39302d36372d31432d46372d32312d36437c353226327c38302d38392d31372d43362d37392d41307c353426337c34302d46342d32302d45462d44442d32417c35380d0a4c42533a3436302c302c34363437353036362c36390d0a36413432"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "FutureWayFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "FutureWayFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "34313030303030303346323030303032302c494d45493a3335343832383130303132363436312c62617474657279206c6576656c3a362c6e6574776f726b20747970653a372c4353513a323336463432"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "34313030303030303346323030303032302c494d45493a3335343832383130303132363436312c62617474657279206c6576656c3a362c6e6574776f726b20747970653a372c4353513a323336463432"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "FutureWayProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FutureWayProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "410000003F2000020,IMEI:354828100126461,battery level:6,network type:7,CSQ:236F42"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "FutureWayProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FutureWayProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "41000000622000020,IMEI:354828100002140,battery level:32,network type:7,CSQ:18,Version:FWS03.APP.SVN144.202010231442"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FutureWayProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FutureWayProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "4100000092A00004\r\nIMEI:354828100002140\r\nGPS:A,201102090140,2233.246582N,11356.300781E,0.000,0.000\r\nWIFI:\r\nLBS:460,0,9763,219992654\r\nbattery level:32\r\nSteps:0\r\n4F42"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "FutureWayProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "FutureWayProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "FutureWayProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "410000009BA00004GPS:V,200902093333,0.000000N,0.000000E,0.000,0.000\r\nWIFI:3,1|90-67-1C-F7-21-6C|52&2|80-89-17-C6-79-A0|54&3|40-F4-20-EF-DD-2A|58\r\nLBS:460,0,46475066,69\r\n6A42"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java",
+        "line": 23
+      }
+    }
+  ]
+}

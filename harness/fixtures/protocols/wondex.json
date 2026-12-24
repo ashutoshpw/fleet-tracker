@@ -1,0 +1,791 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "wondex",
+  "protocolClass": "WondexProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/WondexFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/WondexProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "WondexFrameDecoder": [
+      "wondex"
+    ],
+    "WondexProtocolDecoder": [
+      "wondex"
+    ],
+    "WondexProtocolEncoder": [
+      "wondex"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "WondexFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "WondexFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "f0d70b0001ca9a3b"
+      },
+      "expect": {
+        "count": 0,
+        "frames": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "WondexFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "WondexFrameDecoderTest.testDecode#4",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "313034343938393630312c32303133303332333039353531352c31332e3537323737362c35322e3430303833382c302c3030302c37322c302c320d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "313034343938393630312c32303133303332333039353531352c31332e3537323737362c35322e3430303833382c302c3030302c37322c302c32"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexFrameDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "WondexFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "WondexFrameDecoderTest.testDecode#4",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "d0d70b0001ca9a3b"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "d0d70b0001ca9a3b"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexFrameDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2005010051,19990925063830,26.106181,44.440225,0,0,0,7,2,0.0,0,,,0",
+        "hex": "323030353031303035312c31393939303932353036333833302c32362e3130363138312c34342e3434303232352c302c302c302c372c322c302e302c302c2c2c30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2000000108,20151030145404,76.948633,43.354700,0,140,15,100,1,1325,125.4,10.5,0.0",
+        "hex": "323030303030303130382c32303135313033303134353430342c37362e3934383633332c34332e3335343730302c302c3134302c31352c3130302c312c313332352c3132352e342c31302e352c302e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-10-30T14:54:04.000Z",
+              "fixTimeMs": 1446216844000,
+              "valid": true,
+              "latitude": 43.3547,
+              "longitude": 76.94863
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2000000257,20151030145351,69.379976,53.283905,0,0,16,2,0,0,469.1,58.9,0.0",
+        "hex": "323030303030303235372c32303135313033303134353335312c36392e3337393937362c35332e3238333930352c302c302c31362c322c302c302c3436392e312c35382e392c302e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-10-30T14:53:51.000Z",
+              "fixTimeMs": 1446216831000,
+              "valid": true,
+              "latitude": 53.2839,
+              "longitude": 69.37998
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2000000232,20151030145206,51.166900,43.651353,0,132,11,2,0,0,0.0,0.0,0.0",
+        "hex": "323030303030303233322c32303135313033303134353230362c35312e3136363930302c34332e3635313335332c302c3133322c31312c322c302c302c302e302c302e302c302e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2000000259,20151030145653,69.380826,53.283890,9,10,15,2,1,695,1002.6,108.2,0.0",
+        "hex": "323030303030303235392c32303135313033303134353635332c36392e3338303832362c35332e3238333839302c392c31302c31352c322c312c3639352c313030322e362c3130382e322c302e30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "1044989601,20130323074605,0.000000,90.000000,0,000,0,0,2",
+        "hex": "313034343938393630312c32303133303332333037343630352c302e3030303030302c39302e3030303030302c302c3030302c302c302c32"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "123456789000001,20120101123200,130.000000,60.000000,0,000,0,0,0,0",
+        "hex": "3132333435363738393030303030312c32303132303130313132333230302c3133302e3030303030302c36302e3030303030302c302c3030302c302c302c302c30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "210000001,20070313170040,121.123456,12.654321,0,233,0,9,2,0.0,0,0.00,0.00,0",
+        "hex": "3231303030303030312c32303037303331333137303034302c3132312e3132333435362c31322e3635343332312c302c3233332c302c392c322c302e302c302c302e30302c302e30302c30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "1044989601,20130322172647,13.572583,52.401070,22,204,49,0,2",
+        "hex": "313034343938393630312c32303133303332323137323634372c31332e3537323538332c35322e3430313037302c32322c3230342c34392c302c32"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 45
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "1044989601,20130322172647,13.572583,52.401070,22,204,-49,0,2",
+        "hex": "313034343938393630312c32303133303332323137323634372c31332e3537323538332c35322e3430313037302c32322c3230342c2d34392c302c32"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "3997324533,20140326074908,28.797603,47.041635,0,48,0,6,2,3.90V,0",
+        "hex": "333939373332343533332c32303134303332363037343930382c32382e3739373630332c34372e3034313633352c302c34382c302c362c322c332e3930562c30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "2000000001,20140529213210,-63.179111,9.781493,0,0,54.0,8,2,0.0,0,0.01,0.01,0,0,0,0",
+        "hex": "323030303030303030312c32303134303532393231333231302c2d36332e3137393131312c392e3738313439332c302c302c35342e302c382c322c302e302c302c302e30312c302e30312c302c302c302c30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$OK:VER=M7 2.003 DVB rev02c,V2",
+        "hex": "244f4b3a5645523d4d3720322e30303320445642207265763032632c5632"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$OK:REBOOT",
+        "hex": "244f4b3a5245424f4f54"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 65
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$ERR:GETLOCATION=1",
+        "hex": "244552523a4745544c4f434154494f4e3d31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 69
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "WondexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "WondexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "d0d70b0001ca9a3b"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 19,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "WondexProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "WondexProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "WondexProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 2
+          },
+          "type": {
+            "type": "string",
+            "value": "positionSingle"
+          },
+          "attributes": [
+            {
+              "key": "devicePassword",
+              "keyRef": "Command.KEY_DEVICE_PASSWORD",
+              "value": {
+                "type": "string",
+                "value": "0000"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "$WP+GETLOCATION=0000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/WondexProtocolEncoderTest.java",
+        "line": 18
+      }
+    }
+  ]
+}

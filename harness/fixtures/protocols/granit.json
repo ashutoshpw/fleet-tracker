@@ -1,0 +1,723 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "granit",
+  "protocolClass": "GranitProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "GranitFrameDecoder": [
+      "granit"
+    ],
+    "GranitProtocolDecoder": [
+      "granit"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a0003008f201263b060273b7c8ce7a100440000671a0000000000002a44300d0a2b525243427e1a00030074201263b000273b848ce8a100000000671a0000000000002a46380d0a"
+      },
+      "expect": {
+        "count": 2,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b525243427e1a0003008f201263b060273b7c8ce7a100440000671a0000000000002a4430"
+          },
+          {
+            "type": "binary",
+            "hex": "2b525243427e1a00030074201263b000273b848ce8a100000000671a0000000000002a4638"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a003e2934757c57b8b03c38d279b4e61e9bd7006b000000001c00002a45330d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b525243427e1a003e2934757c57b8b03c38d279b4e61e9bd7006b000000001c00002a4533"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a000d0a34757c57b8b03c38d279b4e61e9bd7006b000000001c00002a45330d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b525243427e1a000d0a34757c57b8b03c38d279b4e61e9bd7006b000000001c00002a4533"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4f4b0d0a2b525243427e1a000d0a34757c57b8b03c38d279b4e61e9bd7006b000000001c00002a45330d0a"
+      },
+      "expect": {
+        "count": 2,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "4f4b"
+          },
+          {
+            "type": "binary",
+            "hex": "2b525243427e1a000d0a34757c57b8b03c38d279b4e61e9bd7006b000000001c00002a4533"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e84003e290401d01690737c57b8903c383c7fa0e5081b64006b000000001c0000b8803c388e7fe7e5102197006c000000001c0000b8813c38ad7f02e6042035006c000000001d0000b8813c38bf7f13e6001d1e006c000000001d0000b8813c38bf7f13e6001d00006c000000001d0000b8903c38977f34e6091065006c000000001e000014002a39320d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b444441547e84003e290401d01690737c57b8903c383c7fa0e5081b64006b000000001c0000b8803c388e7fe7e5102197006c000000001c0000b8813c38ad7f02e6042035006c000000001d0000b8813c38bf7f13e6001d1e006c000000001d0000b8813c38bf7f13e6001d00006c000000001d0000b8903c38977f34e6091065006c000000001e000014002a3932"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e84003e290401d41680747c57f8a03c38987f50e6005300006c000000001c0000f8b03c38987f50e6005300006c000000001c0000fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe14002a43460d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b444441547e84003e290401d41680747c57f8a03c38987f50e6005300006c000000001c0000f8b03c38987f50e6005300006c000000001c0000fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe14002a4346"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b49444e543a204e6176696761746f722e30347820204669726d776172652076657273696f6e202030373132474c4e202a32310d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b49444e543a204e6176696761746f722e30347820204669726d776172652076657273696f6e202030373132474c4e202a3231"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 7,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GranitFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GranitFrameDecoderTest.testDecode#2",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4552524f522057524f4e4720434845434b53554d5f310d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "4552524f522057524f4e4720434845434b53554d5f31"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e8400c500040130050c43495808002839aee3150200000000640000000000000008002839aee3150200000000640000000000000008002839aee3150200000000640000000000000008002839aee3150200000000640000000000000008002839aee3150200000000640000000000000008002839aee3150200000000640000000000000014002a37420d0a"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a00c5008443495808002839aee315020000000064000000000000002a37410d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2016-12-08T11:27:00.000Z",
+              "fixTimeMs": 1481196420000,
+              "valid": false,
+              "latitude": 57.00888,
+              "longitude": 40.97143
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a00c500ec904858b842283997e30002000000005e000000000d00002a32390d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2016-12-07T22:45:00.000Z",
+              "fixTimeMs": 1481150700000,
+              "valid": true,
+              "latitude": 57.00853,
+              "longitude": 40.97105
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a00c500009148580800283997e30002000000005f000000000000002a33410d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e84003b6d0401b10e9217445800b051398f35d34a313b000072000000010b000080b051398f35d34a313b000072000000010b0000f0b051390f33314c303b900371000000010b0000f0b05139cd31e54c2f3cd0016f000000010b0000f0b051396831204d303d950071000000010b0000f0b051397530aa4d323c610171000000010b00000a002a30420d0a"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b525243427e1a003e2934757c57b8b03c38d279b4e61e9bd7006b000000001c00002a4533"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e84003e290401d01690737c57b8903c383c7fa0e5081b64006b000000001c0000b8803c388e7fe7e5102197006c000000001c0000b8813c38ad7f02e6042035006c000000001d0000b8813c38bf7f13e6001d1e006c000000001d0000b8813c38bf7f13e6001d00006c000000001d0000b8903c38977f34e6091065006c000000001e000014002a3932"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b444441547e84003e290401d41680747c57f8a03c38987f50e6005300006c000000001c0000f8b03c38987f50e6005300006c000000001c0000fefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefe14002a4346"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b49444e543a204e6176696761746f722e30347820204669726d776172652076657273696f6e202030373132474c4e202a3231"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GranitProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GranitProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GranitProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4552524f522057524f4e4720434845434b53554d5f31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java",
+        "line": 52
+      }
+    }
+  ]
+}

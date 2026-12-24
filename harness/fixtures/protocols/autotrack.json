@@ -1,0 +1,48 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "autotrack",
+  "protocolClass": "AutoTrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/AutoTrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "AutoTrackProtocolDecoder": [
+      "autotrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AutoTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoTrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "f1f1f1f1330c00201007090006de7200000000daa3"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoTrackProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

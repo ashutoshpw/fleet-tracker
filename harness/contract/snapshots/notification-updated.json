@@ -1,0 +1,10 @@
+{
+  "always": "boolean",
+  "attributes": "object",
+  "calendarId": "integer|number",
+  "commandId": "integer|number",
+  "description": "null",
+  "id": "integer|number",
+  "notificators": "string",
+  "type": "string"
+}

@@ -1,0 +1,88 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "racedynamics",
+  "protocolClass": "RaceDynamicsProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RaceDynamicsProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RaceDynamicsProtocolDecoder": [
+      "racedynamics"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RaceDynamicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RaceDynamicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RaceDynamicsProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,12,260819,100708,862549040661129,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RaceDynamicsProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "RaceDynamicsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RaceDynamicsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RaceDynamicsProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$GPRMC,15,04,H,#,100632,A,1255.5106,N,07738.2954,E,001,260819,0887,06,1,00011,%,0000000000000000,000,000,0,0,1,0713,0,416,0,255,000,0,000,3258,000,000,00,0000,000,00000,0,F3VF01,%,#,#,100633,A,1255.5107,N,07738.2955,E,001,260819,0887,06,1,00012,%,0000000000000000,000,000,0,0,1,0713,0,416,0,255,000,0,000,3453,000,000,00,0000,000,00000,0,F3VF01,%,#,#,100634,A,1255.5106,N,07738.2964,E,001,260819,0887,06,1,00013,%,0000000000000000,000,000,0,0,1,0713,0,392,0,255,000,0,000,3651,000,000,00,0000,000"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RaceDynamicsProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

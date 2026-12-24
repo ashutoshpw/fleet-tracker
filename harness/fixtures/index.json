@@ -1,0 +1,3968 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "traccarVersion": "6.18.1",
+  "totals": {
+    "protocols": 266,
+    "testFiles": 387,
+    "cases": 3611,
+    "structured": 3611,
+    "withUnparsed": 0,
+    "decoder": 3244,
+    "frame": 230,
+    "encoder": 134,
+    "frameEncoder": 3,
+    "disabled": 3,
+    "structuredPercent": 100
+  },
+  "protocols": {
+    "accent": {
+      "file": "protocols/accent.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AccentProtocolDecoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "adm": {
+      "file": "protocols/adm.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AdmFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/AdmProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/AdmProtocolEncoderTest.java"
+      ],
+      "cases": 16,
+      "structured": 16,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 3,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ais": {
+      "file": "protocols/ais.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AisProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "alematics": {
+      "file": "protocols/alematics.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AlematicsProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "anytrek": {
+      "file": "protocols/anytrek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AnytrekProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Hyn600FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/RadshidFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Xexun3FrameDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 4,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "aplicom": {
+      "file": "protocols/aplicom.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AplicomFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/AplicomProtocolDecoderTest.java"
+      ],
+      "cases": 28,
+      "structured": 28,
+      "withUnparsed": 0,
+      "decoder": 26,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "appello": {
+      "file": "protocols/appello.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AppelloProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "aquila": {
+      "file": "protocols/aquila.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AquilaProtocolDecoderTest.java"
+      ],
+      "cases": 13,
+      "structured": 13,
+      "withUnparsed": 0,
+      "decoder": 13,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ardi01": {
+      "file": "protocols/ardi01.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Ardi01ProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "arknav": {
+      "file": "protocols/arknav.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ArknavProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "arknavx8": {
+      "file": "protocols/arknavx8.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java"
+      ],
+      "cases": 10,
+      "structured": 10,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "armoli": {
+      "file": "protocols/armoli.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ArmoliProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "arnavi": {
+      "file": "protocols/arnavi.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java"
+      ],
+      "cases": 34,
+      "structured": 34,
+      "withUnparsed": 0,
+      "decoder": 24,
+      "frame": 10,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "astra": {
+      "file": "protocols/astra.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AstraProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "at2000": {
+      "file": "protocols/at2000.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/At2000FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/At2000ProtocolDecoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "atrack": {
+      "file": "protocols/atrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java"
+      ],
+      "cases": 39,
+      "structured": 39,
+      "withUnparsed": 0,
+      "decoder": 32,
+      "frame": 7,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "auro": {
+      "file": "protocols/auro.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AuroProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "austinnb": {
+      "file": "protocols/austinnb.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AustinNbProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "autofon": {
+      "file": "protocols/autofon.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "autograde": {
+      "file": "protocols/autograde.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AutoGradeProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "autotrack": {
+      "file": "protocols/autotrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AutoTrackProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "avema": {
+      "file": "protocols/avema.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/AvemaProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "avl301": {
+      "file": "protocols/avl301.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Avl301ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "b2316": {
+      "file": "protocols/b2316.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/B2316ProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "bce": {
+      "file": "protocols/bce.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BceFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/BceProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/BceProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 14,
+      "frame": 3,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "blackkite": {
+      "file": "protocols/blackkite.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BlackKiteProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "blue": {
+      "file": "protocols/blue.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BlueProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "box": {
+      "file": "protocols/box.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BoxProtocolDecoderTest.java"
+      ],
+      "cases": 19,
+      "structured": 19,
+      "withUnparsed": 0,
+      "decoder": 19,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "bstpl": {
+      "file": "protocols/bstpl.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BstplProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "bws": {
+      "file": "protocols/bws.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/BwsProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/BwsProtocolEncoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "c2stek": {
+      "file": "protocols/c2stek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/C2stekProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "calamp": {
+      "file": "protocols/calamp.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CalAmpProtocolDecoderTest.java"
+      ],
+      "cases": 15,
+      "structured": 15,
+      "withUnparsed": 0,
+      "decoder": 15,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "carscop": {
+      "file": "protocols/carscop.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CarscopProtocolDecoderTest.java"
+      ],
+      "cases": 10,
+      "structured": 10,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "cartrack": {
+      "file": "protocols/cartrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CarTrackProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "castel": {
+      "file": "protocols/castel.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CastelProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/CastelProtocolEncoderTest.java"
+      ],
+      "cases": 53,
+      "structured": 53,
+      "withUnparsed": 0,
+      "decoder": 52,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "cautela": {
+      "file": "protocols/cautela.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CautelaProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "cellocator": {
+      "file": "protocols/cellocator.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CellocatorFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/CellocatorProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/CellocatorProtocolEncoderTest.java"
+      ],
+      "cases": 13,
+      "structured": 13,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 1,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 1
+    },
+    "cguard": {
+      "file": "protocols/cguard.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java"
+      ],
+      "cases": 21,
+      "structured": 21,
+      "withUnparsed": 0,
+      "decoder": 21,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "cityeasy": {
+      "file": "protocols/cityeasy.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CityeasyProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/CityeasyProtocolEncoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 8,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "continental": {
+      "file": "protocols/continental.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ContinentalProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "cradlepoint": {
+      "file": "protocols/cradlepoint.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/CradlepointProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dingtek": {
+      "file": "protocols/dingtek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DingtekFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/DingtekProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "disha": {
+      "file": "protocols/disha.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DishaProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dmt": {
+      "file": "protocols/dmt.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DmtProtocolDecoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dmthttp": {
+      "file": "protocols/dmthttp.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DmtHttpProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dolphin": {
+      "file": "protocols/dolphin.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DolphinProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dragino": {
+      "file": "protocols/dragino.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DraginoProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dsf22": {
+      "file": "protocols/dsf22.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Dsf22FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Dsf22ProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dualcam": {
+      "file": "protocols/dualcam.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DualcamFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/DualcamProtocolDecoderTest.java"
+      ],
+      "cases": 8,
+      "structured": 8,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "dway": {
+      "file": "protocols/dway.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/DwayProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "easytrack": {
+      "file": "protocols/easytrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EasyTrackProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/EasyTrackProtocolEncoderTest.java"
+      ],
+      "cases": 23,
+      "structured": 23,
+      "withUnparsed": 0,
+      "decoder": 21,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "eelink": {
+      "file": "protocols/eelink.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java"
+      ],
+      "cases": 48,
+      "structured": 48,
+      "withUnparsed": 0,
+      "decoder": 44,
+      "frame": 0,
+      "encoder": 4,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "egts": {
+      "file": "protocols/egts.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EgtsFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/EgtsProtocolDecoderTest.java"
+      ],
+      "cases": 19,
+      "structured": 19,
+      "withUnparsed": 0,
+      "decoder": 17,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "enfora": {
+      "file": "protocols/enfora.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ennfu": {
+      "file": "protocols/ennfu.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EnnfuProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "envotech": {
+      "file": "protocols/envotech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EnvotechProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "eseal": {
+      "file": "protocols/eseal.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EsealProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/EsealProtocolEncoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "esky": {
+      "file": "protocols/esky.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/EskyFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/EskyProtocolDecoderTest.java"
+      ],
+      "cases": 13,
+      "structured": 13,
+      "withUnparsed": 0,
+      "decoder": 8,
+      "frame": 5,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "extremtrac": {
+      "file": "protocols/extremtrac.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ExtremTracProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "fifotrack": {
+      "file": "protocols/fifotrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FifotrackFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/FifotrackProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/FifotrackProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 16,
+      "frame": 1,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "fleetguide": {
+      "file": "protocols/fleetguide.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FleetGuideProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "flespi": {
+      "file": "protocols/flespi.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FlespiProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "flexapi": {
+      "file": "protocols/flexapi.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FlexApiProtocolDecoderTest.java"
+      ],
+      "cases": 10,
+      "structured": 10,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "flexcomm": {
+      "file": "protocols/flexcomm.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FlexCommProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "flexiblereport": {
+      "file": "protocols/flexiblereport.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FlexibleReportProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "flextrack": {
+      "file": "protocols/flextrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FlextrackProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "fox": {
+      "file": "protocols/fox.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FoxProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "freedom": {
+      "file": "protocols/freedom.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FreedomProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "freematics": {
+      "file": "protocols/freematics.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FreematicsProtocolDecoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 12,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "futureway": {
+      "file": "protocols/futureway.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/FutureWayFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/FutureWayProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "g1rus": {
+      "file": "protocols/g1rus.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/G1rusProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "galileo": {
+      "file": "protocols/galileo.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GalileoFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GalileoProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GalileoProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 14,
+      "frame": 3,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gator": {
+      "file": "protocols/gator.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GatorProtocolEncoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "genx": {
+      "file": "protocols/genx.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GenxProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gl100": {
+      "file": "protocols/gl100.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gl100ProtocolDecoderTest.java"
+      ],
+      "cases": 14,
+      "structured": 14,
+      "withUnparsed": 0,
+      "decoder": 14,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gl200": {
+      "file": "protocols/gl200.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gl200BinaryProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gl200FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gl200TextProtocolDecoderTest.java"
+      ],
+      "cases": 233,
+      "structured": 233,
+      "withUnparsed": 0,
+      "decoder": 227,
+      "frame": 6,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gl601": {
+      "file": "protocols/gl601.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gl601ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "globalsat": {
+      "file": "protocols/globalsat.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GlobalSatProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GlobalSatProtocolEncoderTest.java"
+      ],
+      "cases": 14,
+      "structured": 14,
+      "withUnparsed": 0,
+      "decoder": 12,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "globalstar": {
+      "file": "protocols/globalstar.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gnx": {
+      "file": "protocols/gnx.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GnxProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gosafe": {
+      "file": "protocols/gosafe.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GoSafeFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java"
+      ],
+      "cases": 32,
+      "structured": 32,
+      "withUnparsed": 0,
+      "decoder": 30,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gotop": {
+      "file": "protocols/gotop.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GotopProtocolDecoderTest.java"
+      ],
+      "cases": 14,
+      "structured": 14,
+      "withUnparsed": 0,
+      "decoder": 14,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gps056": {
+      "file": "protocols/gps056.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gps056FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gps056ProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gps103": {
+      "file": "protocols/gps103.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gps103ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gps103ProtocolEncoderTest.java"
+      ],
+      "cases": 84,
+      "structured": 84,
+      "withUnparsed": 0,
+      "decoder": 82,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gpsgate": {
+      "file": "protocols/gpsgate.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GpsGateProtocolDecoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 12,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gpsmarker": {
+      "file": "protocols/gpsmarker.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gpsmta": {
+      "file": "protocols/gpsmta.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GpsmtaProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "granit": {
+      "file": "protocols/granit.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/GranitFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/GranitProtocolDecoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 8,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gs100": {
+      "file": "protocols/gs100.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gs100ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gt02": {
+      "file": "protocols/gt02.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gt02ProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gt06": {
+      "file": "protocols/gt06.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gt06FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gt06ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Gt06ProtocolEncoderTest.java"
+      ],
+      "cases": 209,
+      "structured": 209,
+      "withUnparsed": 0,
+      "decoder": 194,
+      "frame": 14,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "gt30": {
+      "file": "protocols/gt30.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "h02": {
+      "file": "protocols/h02.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java"
+      ],
+      "cases": 106,
+      "structured": 106,
+      "withUnparsed": 0,
+      "decoder": 91,
+      "frame": 10,
+      "encoder": 5,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "haicom": {
+      "file": "protocols/haicom.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/HaicomProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "homtecs": {
+      "file": "protocols/homtecs.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/HomtecsProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "hoopo": {
+      "file": "protocols/hoopo.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/HoopoProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/JsonFrameDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "huasheng": {
+      "file": "protocols/huasheng.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/HuaShengFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/HuaShengProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/HuaShengProtocolEncoderTest.java"
+      ],
+      "cases": 32,
+      "structured": 32,
+      "withUnparsed": 0,
+      "decoder": 25,
+      "frame": 5,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "hunterpro": {
+      "file": "protocols/hunterpro.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/HunterProProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "hyn600": {
+      "file": "protocols/hyn600.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Hyn600ProtocolDecoderTest.java"
+      ],
+      "cases": 8,
+      "structured": 8,
+      "withUnparsed": 0,
+      "decoder": 8,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "idpl": {
+      "file": "protocols/idpl.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/IdplProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "intellitrac": {
+      "file": "protocols/intellitrac.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/IntellitracProtocolDecoderTest.java"
+      ],
+      "cases": 17,
+      "structured": 17,
+      "withUnparsed": 0,
+      "decoder": 17,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "iotm": {
+      "file": "protocols/iotm.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/IotmProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "its": {
+      "file": "protocols/its.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/ItsProtocolEncoderTest.java"
+      ],
+      "cases": 45,
+      "structured": 45,
+      "withUnparsed": 0,
+      "decoder": 38,
+      "frame": 6,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ivt401": {
+      "file": "protocols/ivt401.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Ivt401ProtocolDecoderTest.java"
+      ],
+      "cases": 15,
+      "structured": 15,
+      "withUnparsed": 0,
+      "decoder": 15,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jido": {
+      "file": "protocols/jido.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/JidoProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jimiphoto": {
+      "file": "protocols/jimiphoto.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/JimiPhotoProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jmak": {
+      "file": "protocols/jmak.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java"
+      ],
+      "cases": 28,
+      "structured": 28,
+      "withUnparsed": 0,
+      "decoder": 17,
+      "frame": 6,
+      "encoder": 5,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jpkorjar": {
+      "file": "protocols/jpkorjar.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/JpKorjarProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jt1078": {
+      "file": "protocols/jt1078.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Jt1078FrameDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 0,
+      "frame": 3,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jt600": {
+      "file": "protocols/jt600.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java"
+      ],
+      "cases": 63,
+      "structured": 63,
+      "withUnparsed": 0,
+      "decoder": 48,
+      "frame": 11,
+      "encoder": 4,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "jt808": {
+      "file": "protocols/jt808.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Jt808FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Jt808FrameEncoderTest.java",
+        "src/test/java/org/traccar/protocol/Jt808ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Jt808ProtocolEncoderTest.java"
+      ],
+      "cases": 140,
+      "structured": 140,
+      "withUnparsed": 0,
+      "decoder": 122,
+      "frame": 3,
+      "encoder": 14,
+      "frameEncoder": 1,
+      "disabled": 0
+    },
+    "kenji": {
+      "file": "protocols/kenji.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/KenjiProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "khd": {
+      "file": "protocols/khd.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/KhdProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/KhdProtocolEncoderTest.java"
+      ],
+      "cases": 24,
+      "structured": 24,
+      "withUnparsed": 0,
+      "decoder": 19,
+      "frame": 0,
+      "encoder": 5,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "l100": {
+      "file": "protocols/l100.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/L100FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/L100ProtocolDecoderTest.java"
+      ],
+      "cases": 16,
+      "structured": 16,
+      "withUnparsed": 0,
+      "decoder": 12,
+      "frame": 4,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "laipac": {
+      "file": "protocols/laipac.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/LaipacProtocolDecoderTest.java"
+      ],
+      "cases": 37,
+      "structured": 37,
+      "withUnparsed": 0,
+      "decoder": 37,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "leafspy": {
+      "file": "protocols/leafspy.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/LeafSpyProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "m2c": {
+      "file": "protocols/m2c.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/M2cProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "m2m": {
+      "file": "protocols/m2m.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/M2mProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "maestro": {
+      "file": "protocols/maestro.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MaestroProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "manpower": {
+      "file": "protocols/manpower.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ManPowerProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "mavlink2": {
+      "file": "protocols/mavlink2.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Mavlink2ProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "maxpb": {
+      "file": "protocols/maxpb.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MaxPbFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MaxPbProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "megastek": {
+      "file": "protocols/megastek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MegastekFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MegastekProtocolDecoderTest.java"
+      ],
+      "cases": 44,
+      "structured": 44,
+      "withUnparsed": 0,
+      "decoder": 40,
+      "frame": 4,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "meiligao": {
+      "file": "protocols/meiligao.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MeiligaoFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java"
+      ],
+      "cases": 53,
+      "structured": 53,
+      "withUnparsed": 0,
+      "decoder": 44,
+      "frame": 3,
+      "encoder": 6,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "meitrack": {
+      "file": "protocols/meitrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MeitrackFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MeitrackProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MeitrackProtocolEncoderTest.java"
+      ],
+      "cases": 55,
+      "structured": 55,
+      "withUnparsed": 0,
+      "decoder": 51,
+      "frame": 1,
+      "encoder": 3,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "mictrack": {
+      "file": "protocols/mictrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java"
+      ],
+      "cases": 14,
+      "structured": 14,
+      "withUnparsed": 0,
+      "decoder": 14,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "milesmate": {
+      "file": "protocols/milesmate.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MilesmateProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "minifinder": {
+      "file": "protocols/minifinder.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MiniFinderProtocolEncoderTest.java"
+      ],
+      "cases": 23,
+      "structured": 23,
+      "withUnparsed": 0,
+      "decoder": 21,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "minifinder2": {
+      "file": "protocols/minifinder2.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Minifinder2FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Minifinder2ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Minifinder2ProtocolEncoderTest.java"
+      ],
+      "cases": 30,
+      "structured": 30,
+      "withUnparsed": 0,
+      "decoder": 26,
+      "frame": 3,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "mobilogix": {
+      "file": "protocols/mobilogix.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MobilogixProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/MobilogixProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 17,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "moovbox": {
+      "file": "protocols/moovbox.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MoovboxProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "motor": {
+      "file": "protocols/motor.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MotorProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "mtx": {
+      "file": "protocols/mtx.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MtxProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "mxt": {
+      "file": "protocols/mxt.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/MxtProtocolDecoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "navigil": {
+      "file": "protocols/navigil.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NavigilProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "navis": {
+      "file": "protocols/navis.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NavisFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/NavisProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/NavisProtocolEncoderTest.java"
+      ],
+      "cases": 30,
+      "structured": 30,
+      "withUnparsed": 0,
+      "decoder": 22,
+      "frame": 7,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 1
+    },
+    "naviset": {
+      "file": "protocols/naviset.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NavisetFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/NavisetProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ndtpv6": {
+      "file": "protocols/ndtpv6.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NdtpV6ProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "neos": {
+      "file": "protocols/neos.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NeosProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "net": {
+      "file": "protocols/net.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NetProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "niot": {
+      "file": "protocols/niot.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NiotProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "noran": {
+      "file": "protocols/noran.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NoranProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/NoranProtocolEncoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "nto": {
+      "file": "protocols/nto.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NtoProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "nvs": {
+      "file": "protocols/nvs.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NvsFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/NvsProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "nyitech": {
+      "file": "protocols/nyitech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/NyitechProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "obddongle": {
+      "file": "protocols/obddongle.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ObdDongleProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "oigo": {
+      "file": "protocols/oigo.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OigoProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "oko": {
+      "file": "protocols/oko.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OkoProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "omnicomm": {
+      "file": "protocols/omnicomm.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OmnicommFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/OmnicommProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 3,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "opengts": {
+      "file": "protocols/opengts.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OpenGtsProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "orbcomm": {
+      "file": "protocols/orbcomm.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OrbcommProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "orion": {
+      "file": "protocols/orion.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OrionProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "osmand": {
+      "file": "protocols/osmand.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java"
+      ],
+      "cases": 15,
+      "structured": 15,
+      "withUnparsed": 0,
+      "decoder": 15,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "outsafe": {
+      "file": "protocols/outsafe.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OutsafeProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "owntracks": {
+      "file": "protocols/owntracks.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pacifictrack": {
+      "file": "protocols/pacifictrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pathaway": {
+      "file": "protocols/pathaway.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PathAwayProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "piligrim": {
+      "file": "protocols/piligrim.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PiligrimProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "plugin": {
+      "file": "protocols/plugin.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "polte": {
+      "file": "protocols/polte.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PolteProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "portman": {
+      "file": "protocols/portman.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PortmanProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/PortmanProtocolEncoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "positrex": {
+      "file": "protocols/positrex.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PositrexProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pretrace": {
+      "file": "protocols/pretrace.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PretraceProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/PretraceProtocolEncoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pricol": {
+      "file": "protocols/pricol.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PricolProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "progress": {
+      "file": "protocols/progress.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ProgressProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pst": {
+      "file": "protocols/pst.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PstFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/PstFrameEncoderTest.java",
+        "src/test/java/org/traccar/protocol/PstProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/PstProtocolEncoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 1,
+      "encoder": 2,
+      "frameEncoder": 1,
+      "disabled": 0
+    },
+    "pt215": {
+      "file": "protocols/pt215.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Pt215ProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pt3000": {
+      "file": "protocols/pt3000.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Pt3000ProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pt502": {
+      "file": "protocols/pt502.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java"
+      ],
+      "cases": 35,
+      "structured": 35,
+      "withUnparsed": 0,
+      "decoder": 25,
+      "frame": 6,
+      "encoder": 4,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pt60": {
+      "file": "protocols/pt60.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Pt60ProtocolDecoderTest.java"
+      ],
+      "cases": 13,
+      "structured": 13,
+      "withUnparsed": 0,
+      "decoder": 13,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "pui": {
+      "file": "protocols/pui.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/PuiProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "r12w": {
+      "file": "protocols/r12w.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/R12wProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "r16h": {
+      "file": "protocols/r16h.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/R16hProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "racedynamics": {
+      "file": "protocols/racedynamics.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RaceDynamicsProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "radar": {
+      "file": "protocols/radar.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RadarProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "radshid": {
+      "file": "protocols/radshid.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ramac": {
+      "file": "protocols/ramac.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RamacProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "raveon": {
+      "file": "protocols/raveon.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RaveonProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "recoda": {
+      "file": "protocols/recoda.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RecodaProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "retranslator": {
+      "file": "protocols/retranslator.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RetranslatorFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/RetranslatorProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "rftrack": {
+      "file": "protocols/rftrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RfTrackProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "riti": {
+      "file": "protocols/riti.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RitiProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "robotrack": {
+      "file": "protocols/robotrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RoboTrackFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/RoboTrackProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "rst": {
+      "file": "protocols/rst.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RstProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ruptela": {
+      "file": "protocols/ruptela.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/RuptelaProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/RuptelaProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 16,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "s168": {
+      "file": "protocols/s168.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/S168ProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "sabertek": {
+      "file": "protocols/sabertek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SabertekFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/SabertekProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "sanav": {
+      "file": "protocols/sanav.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SanavProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "sanul": {
+      "file": "protocols/sanul.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SanulProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "satsol": {
+      "file": "protocols/satsol.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SatsolProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "sigfox": {
+      "file": "protocols/sigfox.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java"
+      ],
+      "cases": 11,
+      "structured": 11,
+      "withUnparsed": 0,
+      "decoder": 11,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "siwi": {
+      "file": "protocols/siwi.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SiwiProtocolDecoderTest.java"
+      ],
+      "cases": 10,
+      "structured": 10,
+      "withUnparsed": 0,
+      "decoder": 10,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "skypatrol": {
+      "file": "protocols/skypatrol.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SkypatrolProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 6,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "smartcar": {
+      "file": "protocols/smartcar.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SmartcarProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "smartsole": {
+      "file": "protocols/smartsole.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SmartSoleProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "smokey": {
+      "file": "protocols/smokey.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SmokeyProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "snapper": {
+      "file": "protocols/snapper.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SnapperFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/SnapperProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "solarpowered": {
+      "file": "protocols/solarpowered.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SolarPoweredProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "spot": {
+      "file": "protocols/spot.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SpotProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "starcom": {
+      "file": "protocols/starcom.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/StarcomProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "starlink": {
+      "file": "protocols/starlink.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java"
+      ],
+      "cases": 20,
+      "structured": 20,
+      "withUnparsed": 0,
+      "decoder": 20,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "startek": {
+      "file": "protocols/startek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/StartekFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/StartekProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/StartekProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 15,
+      "frame": 2,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "stb": {
+      "file": "protocols/stb.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/StbProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "stl060": {
+      "file": "protocols/stl060.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Stl060ProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "suntech": {
+      "file": "protocols/suntech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SuntechFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/SuntechProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/SuntechProtocolEncoderTest.java"
+      ],
+      "cases": 87,
+      "structured": 87,
+      "withUnparsed": 0,
+      "decoder": 81,
+      "frame": 5,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 1
+    },
+    "supermate": {
+      "file": "protocols/supermate.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SupermateProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "svias": {
+      "file": "protocols/svias.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SviasProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "swiftech": {
+      "file": "protocols/swiftech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/SwiftechProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "t55": {
+      "file": "protocols/t55.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/T55ProtocolDecoderTest.java"
+      ],
+      "cases": 45,
+      "structured": 45,
+      "withUnparsed": 0,
+      "decoder": 45,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "t57": {
+      "file": "protocols/t57.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/T57FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/T57ProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "t622iridium": {
+      "file": "protocols/t622iridium.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/T622IridiumProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "t800x": {
+      "file": "protocols/t800x.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/T800xProtocolEncoderTest.java"
+      ],
+      "cases": 36,
+      "structured": 36,
+      "withUnparsed": 0,
+      "decoder": 35,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "taip": {
+      "file": "protocols/taip.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TaipProtocolDecoderTest.java"
+      ],
+      "cases": 40,
+      "structured": 40,
+      "withUnparsed": 0,
+      "decoder": 40,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "techtlt": {
+      "file": "protocols/techtlt.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TechTltProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "techtocruz": {
+      "file": "protocols/techtocruz.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TechtoCruzFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TechtoCruzProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tek": {
+      "file": "protocols/tek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TekFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TekProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "telemax": {
+      "file": "protocols/telemax.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TelemaxProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "telic": {
+      "file": "protocols/telic.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java"
+      ],
+      "cases": 34,
+      "structured": 34,
+      "withUnparsed": 0,
+      "decoder": 27,
+      "frame": 7,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "teltonika": {
+      "file": "protocols/teltonika.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TeltonikaFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TeltonikaProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TeltonikaProtocolEncoderTest.java"
+      ],
+      "cases": 64,
+      "structured": 64,
+      "withUnparsed": 0,
+      "decoder": 60,
+      "frame": 2,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "teltonikairidium": {
+      "file": "protocols/teltonikairidium.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TeltonikaIridiumProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "teratrack": {
+      "file": "protocols/teratrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TeraTrackProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "thinkpower": {
+      "file": "protocols/thinkpower.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "thinkrace": {
+      "file": "protocols/thinkrace.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ThinkRaceProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "thuraya": {
+      "file": "protocols/thuraya.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ThurayaProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tk102": {
+      "file": "protocols/tk102.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 12,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tk103": {
+      "file": "protocols/tk103.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tk103FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Tk103ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Tk103ProtocolEncoderTest.java"
+      ],
+      "cases": 100,
+      "structured": 100,
+      "withUnparsed": 0,
+      "decoder": 73,
+      "frame": 7,
+      "encoder": 20,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tlt2h": {
+      "file": "protocols/tlt2h.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tlt2hProtocolDecoderTest.java"
+      ],
+      "cases": 23,
+      "structured": 23,
+      "withUnparsed": 0,
+      "decoder": 23,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tlv": {
+      "file": "protocols/tlv.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TlvProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tmg": {
+      "file": "protocols/tmg.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TmgFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TmgProtocolDecoderTest.java"
+      ],
+      "cases": 16,
+      "structured": 16,
+      "withUnparsed": 0,
+      "decoder": 13,
+      "frame": 3,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "topflytech": {
+      "file": "protocols/topflytech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TopflytechProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "topin": {
+      "file": "protocols/topin.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TopinProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TopinProtocolEncoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 17,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "totem": {
+      "file": "protocols/totem.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TotemFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TotemProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TotemProtocolEncoderTest.java"
+      ],
+      "cases": 42,
+      "structured": 42,
+      "withUnparsed": 0,
+      "decoder": 35,
+      "frame": 5,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tr20": {
+      "file": "protocols/tr20.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 9,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tr900": {
+      "file": "protocols/tr900.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tr900ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "trackbox": {
+      "file": "protocols/trackbox.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TrackboxProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "trakmate": {
+      "file": "protocols/trakmate.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TrakMateProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tramigo": {
+      "file": "protocols/tramigo.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TramigoFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TramigoProtocolDecoderTest.java"
+      ],
+      "cases": 21,
+      "structured": 21,
+      "withUnparsed": 0,
+      "decoder": 18,
+      "frame": 3,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "transync": {
+      "file": "protocols/transync.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TranSyncFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/TranSyncProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "trv": {
+      "file": "protocols/trv.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TrvProtocolDecoderTest.java"
+      ],
+      "cases": 30,
+      "structured": 30,
+      "withUnparsed": 0,
+      "decoder": 30,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tt8850": {
+      "file": "protocols/tt8850.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Tt8850ProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ttnhttp": {
+      "file": "protocols/ttnhttp.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TtnHttpProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tytan": {
+      "file": "protocols/tytan.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TytanProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "tzone": {
+      "file": "protocols/tzone.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java"
+      ],
+      "cases": 18,
+      "structured": 18,
+      "withUnparsed": 0,
+      "decoder": 18,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ulbotech": {
+      "file": "protocols/ulbotech.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/UlbotechFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/UlbotechProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/UlbotechProtocolEncoderTest.java"
+      ],
+      "cases": 31,
+      "structured": 31,
+      "withUnparsed": 0,
+      "decoder": 27,
+      "frame": 3,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "upro": {
+      "file": "protocols/upro.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/UproProtocolDecoderTest.java"
+      ],
+      "cases": 29,
+      "structured": 29,
+      "withUnparsed": 0,
+      "decoder": 29,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "uux": {
+      "file": "protocols/uux.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/UuxProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "v680": {
+      "file": "protocols/v680.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/V680ProtocolDecoderTest.java"
+      ],
+      "cases": 20,
+      "structured": 20,
+      "withUnparsed": 0,
+      "decoder": 20,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "valtrack": {
+      "file": "protocols/valtrack.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/ValtrackProtocolDecoderTest.java"
+      ],
+      "cases": 1,
+      "structured": 1,
+      "withUnparsed": 0,
+      "decoder": 1,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "visiontek": {
+      "file": "protocols/visiontek.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/VisiontekProtocolDecoderTest.java"
+      ],
+      "cases": 8,
+      "structured": 8,
+      "withUnparsed": 0,
+      "decoder": 8,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "vlt": {
+      "file": "protocols/vlt.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/VltProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "vnet": {
+      "file": "protocols/vnet.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/VnetProtocolDecoderTest.java"
+      ],
+      "cases": 2,
+      "structured": 2,
+      "withUnparsed": 0,
+      "decoder": 2,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "vt200": {
+      "file": "protocols/vt200.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Vt200FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Vt200ProtocolDecoderTest.java"
+      ],
+      "cases": 21,
+      "structured": 21,
+      "withUnparsed": 0,
+      "decoder": 19,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "vtfms": {
+      "file": "protocols/vtfms.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/VtfmsFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/VtfmsProtocolDecoderTest.java"
+      ],
+      "cases": 4,
+      "structured": 4,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 1,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "watch": {
+      "file": "protocols/watch.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/WatchFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/WatchProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/WatchProtocolEncoderTest.java"
+      ],
+      "cases": 70,
+      "structured": 70,
+      "withUnparsed": 0,
+      "decoder": 51,
+      "frame": 7,
+      "encoder": 12,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "wialon": {
+      "file": "protocols/wialon.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/WialonProtocolDecoderTest.java"
+      ],
+      "cases": 28,
+      "structured": 28,
+      "withUnparsed": 0,
+      "decoder": 28,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "wli": {
+      "file": "protocols/wli.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/WliFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/WliProtocolDecoderTest.java"
+      ],
+      "cases": 6,
+      "structured": 6,
+      "withUnparsed": 0,
+      "decoder": 4,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "wondex": {
+      "file": "protocols/wondex.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/WondexFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/WondexProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/WondexProtocolEncoderTest.java"
+      ],
+      "cases": 20,
+      "structured": 20,
+      "withUnparsed": 0,
+      "decoder": 16,
+      "frame": 3,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "wristband": {
+      "file": "protocols/wristband.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/WristbandProtocolDecoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xexun": {
+      "file": "protocols/xexun.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/XexunFrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/XexunProtocolDecoderTest.java"
+      ],
+      "cases": 35,
+      "structured": 35,
+      "withUnparsed": 0,
+      "decoder": 33,
+      "frame": 2,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xexun2": {
+      "file": "protocols/xexun2.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Xexun2FrameDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Xexun2FrameEncoderTest.java",
+        "src/test/java/org/traccar/protocol/Xexun2ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Xexun2ProtocolEncoderTest.java"
+      ],
+      "cases": 12,
+      "structured": 12,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 2,
+      "encoder": 2,
+      "frameEncoder": 1,
+      "disabled": 0
+    },
+    "xexun3": {
+      "file": "protocols/xexun3.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Xexun3ProtocolEncoderTest.java"
+      ],
+      "cases": 7,
+      "structured": 7,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xirgo": {
+      "file": "protocols/xirgo.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/XirgoProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/XirgoProtocolEncoderTest.java"
+      ],
+      "cases": 16,
+      "structured": 16,
+      "withUnparsed": 0,
+      "decoder": 15,
+      "frame": 0,
+      "encoder": 1,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xrb28": {
+      "file": "protocols/xrb28.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "src/test/java/org/traccar/protocol/Xrb28ProtocolEncoderTest.java"
+      ],
+      "cases": 9,
+      "structured": 9,
+      "withUnparsed": 0,
+      "decoder": 7,
+      "frame": 0,
+      "encoder": 2,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xt013": {
+      "file": "protocols/xt013.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Xt013ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "xt2400": {
+      "file": "protocols/xt2400.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/Xt2400ProtocolDecoderTest.java"
+      ],
+      "cases": 3,
+      "structured": 3,
+      "withUnparsed": 0,
+      "decoder": 3,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    },
+    "ywt": {
+      "file": "protocols/ywt.json",
+      "testFiles": [
+        "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java"
+      ],
+      "cases": 5,
+      "structured": 5,
+      "withUnparsed": 0,
+      "decoder": 5,
+      "frame": 0,
+      "encoder": 0,
+      "frameEncoder": 0,
+      "disabled": 0
+    }
+  },
+  "skippedMethods": [
+    {
+      "file": "src/test/java/org/traccar/protocol/ApelProtocolDecoderTest.java",
+      "method": "testDecode",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 11,
+          "raw": "inject(new ApelProtocolDecoder(null));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+      "method": "testDecodeId",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 14,
+          "raw": "assertEquals(\"3512345006\", GatorProtocolDecoder.decodeId(12, 162, 50, 134));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/IotmProtocolEncoderTest.java",
+      "method": "testEncode",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 25,
+          "raw": "assertEquals(\n                ByteBufUtil.hexDump(binary(\"0202080079df0d8648700000040a00ffffff7f00000301b0b19e\")),\n                ByteBufUtil.hexDump(encodedCommand.payload()));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/KhdProtocolDecoderTest.java",
+      "method": "testReadIdentifiers",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 108,
+          "raw": "assertArrayEquals(new String[] {\"c8dca318\", \"200923524\", \"14472923524\"},\n                decoder.readIdentifiers(binary(\"C8DCA318\")));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/KhdProtocolEncoderTest.java",
+      "method": "testEncodeIdentifier",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 48,
+          "raw": "assertEquals(\"c8dca318\", ByteBufUtil.hexDump(encoder.encodeIdentifier(\"14472923524\")));"
+        },
+        {
+          "line": 49,
+          "raw": "assertEquals(\"1dd08262\", ByteBufUtil.hexDump(encoder.encodeIdentifier(\"29800298\")));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java",
+      "method": "testReadBitExt",
+      "reason": "no verifyDecode/verifyEncode calls (unit test of a helper)",
+      "statements": [
+        {
+          "line": 14,
+          "raw": "assertEquals(0x35, PacificTrackProtocolDecoder.readBitExt(\n                Unpooled.wrappedBuffer(new byte[] {(byte) 0b10110101})));"
+        },
+        {
+          "line": 17,
+          "raw": "assertEquals(0x135, PacificTrackProtocolDecoder.readBitExt(\n                Unpooled.wrappedBuffer(new byte[] {(byte) 0b00000010, (byte) 0b10110101})));"
+        }
+      ]
+    }
+  ],
+  "otherStatements": [
+    {
+      "file": "src/test/java/org/traccar/protocol/At2000ProtocolDecoderTest.java",
+      "method": "testDecode",
+      "statements": [
+        {
+          "line": 13,
+          "what": "assumption",
+          "reason": null,
+          "raw": "assumeTrue(Boolean.parseBoolean(System.getenv(\"CI\")));"
+        }
+      ]
+    },
+    {
+      "file": "src/test/java/org/traccar/protocol/WatchProtocolDecoderTest.java",
+      "method": "testDecodeVoiceMessage",
+      "statements": [
+        {
+          "line": 231,
+          "what": "statement",
+          "reason": null,
+          "raw": "Mockito.verify(mediaManager).writeFile(any(), any(), any());"
+        }
+      ]
+    }
+  ],
+  "unmappedHandlers": [
+    "ItsProtocolEncoder (src/test/java/org/traccar/protocol/ItsProtocolEncoderTest.java) -> its"
+  ],
+  "parseErrors": []
+}

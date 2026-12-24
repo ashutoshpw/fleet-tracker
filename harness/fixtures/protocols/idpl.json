@@ -1,0 +1,96 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "idpl",
+  "protocolClass": "IdplProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/IdplProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "IdplProtocolDecoder": [
+      "idpl"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "IdplProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "IdplProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "IdplProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "*ID1,863071011086474,210314,153218,A,1831.4577,N,07351.1433,E,0.79,240.64,9,20,A,1,4.20,0,1,01,1,0,0,A01,R,935D#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-03-21T15:32:18.000Z",
+              "fixTimeMs": 1395415938000,
+              "valid": true,
+              "latitude": 18.524295,
+              "longitude": 73.852388333333
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/IdplProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "IdplProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "IdplProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "IdplProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "*ID1,863071011086474,210314,162752,A,1831.4412,N,07351.0983,E,0.04,213.84,9,25,A,1,4.20,0,1,01,1,0,0,A01,L,EA01#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/IdplProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

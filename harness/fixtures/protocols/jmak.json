@@ -1,0 +1,1261 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "jmak",
+  "protocolClass": "JmakProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "JmakFrameDecoder": [
+      "jmak"
+    ],
+    "JmakProtocolDecoder": [
+      "jmak"
+    ],
+    "JmakProtocolEncoder": [
+      "jmak"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*000000000003FFFF;868018070913275;202605-00000-0000701;99601;0;0;1786449067726;1786451352195;-19.92171;-19.88237;-44.02885;-43.97903;1111;4389.30;4400.96;581.05;581.68;1;101:0;$",
+        "hex": "2a303030303030303030303033464646463b3836383031383037303931333237353b3230323630352d30303030302d303030303730313b39393630313b303b303b313738363434393036373732363b313738363435313335323139353b2d31392e39323137313b2d31392e38383233373b2d34342e30323838353b2d34332e39373930333b313131313b343338392e33303b343430302e39363b3538312e30353b3538312e36383b313b3130313a303b24"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "buffer",
+            "text": "*000000000003FFFF;868018070913275;202605-00000-0000701;99601;0;0;1786449067726;1786451352195;-19.92171;-19.88237;-44.02885;-43.97903;1111;4389.30;4400.96;581.05;581.68;1;101:0;$",
+            "hex": "2a303030303030303030303033464646463b3836383031383037303931333237353b3230323630352d30303030302d303030303730313b39393630313b303b303b313738363434393036373732363b313738363435313335323139353b2d31392e39323137313b2d31392e38383233373b2d34342e30323838353b2d34332e39373930333b313131313b343338392e33303b343430302e39363b3538312e30353b3538312e36383b313b3130313a303b24"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$860693086800738;err;656;#",
+        "hex": "243836303639333038363830303733383b6572723b3635363b23"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "buffer",
+            "text": "$860693086800738;err;656;#",
+            "hex": "243836303639333038363830303733383b6572723b3635363b23"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e000000380fe3ffff0bde312d012fd12d76ad1300030ecbb9b30b620000007d00000000005465737431000001a17edbb16e001e569a00431b1d0148240b0000011f1b0030006b670101000000048b000000003b2e28000054494d4204000001a17ee321e80201040c0000006439390000004a2d5230370000006824"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5e000000380fe3ffff0bde312d012fd12d76ad1300030ecbb9b30b620000007d00000000005465737431000001a17edbb16e001e569a00431b1d0148240b0000011f1b0030006b670101000000048b000000003b2e28000054494d4204000001a17ee321e80201040c0000006439390000004a2d5230370000006824"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7e303030303030303431464533464646463b3233333333332d33333333332d333333333333333b3836383639353036303731353031363b383232343b4e554c4c3b313735303638393932383532303b2d31392e38383234353b2d34332e39373835333b3833372e31303b423b302e30363b31383b33313b302e38393b302e30303b313b303b35322e35303b342e37343b31313735303b333837353b54494d423b343b313735303638393932383533343b313b393b303b302e30307c303030303030303030303030343144463b3138302e30303b3231312e30303b3230382e30303b3139302e30303b373b35303b503b38303b363924"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7e303030303030303431464533464646463b3233333333332d33333333332d333333333333333b3836383639353036303731353031363b383232343b4e554c4c3b313735303638393932383532303b2d31392e38383234353b2d34332e39373835333b3833372e31303b423b302e30363b31383b33313b302e38393b302e30303b313b303b35322e35303b342e37343b31313735303b333837353b54494d423b343b313735303638393932383533343b313b393b303b302e30307c303030303030303030303030343144463b3138302e30303b3231312e30303b3230382e30303b3139302e30303b373b35303b503b38303b363924"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7b22636e74223a31303631302c22735f6e756d223a223233333333332d33333333332d33333333333333222c227473223a313735313032363133303534352c22677073223a5b2d31392e38383234392c2d34332e39373835355d2c22616c74223a3835302e34302c227370656564223a302e30302c226e736174223a31382c2268646f70223a302e38372c22617a69223a302e30302c22697665223a302c2272737369223a33312c22657674223a7b7d2c2262636b7570223a302c22686f75726d74223a36312e32352c226f646f6d74223a342e38382c22747570223a312c22666978223a312c226f7065223a2254494d42222c22746563223a342c22626174223a333838322c2276696e223a302c22696f73223a302c226e616d65223a22222c22696d6569223a3836383639353036303731353031362c22746167223a302c22616e696e223a302e30302c2274735f6e223a313735313032363133303535347d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "7b22636e74223a31303631302c22735f6e756d223a223233333333332d33333333332d33333333333333222c227473223a313735313032363133303534352c22677073223a5b2d31392e38383234392c2d34332e39373835355d2c22616c74223a3835302e34302c227370656564223a302e30302c226e736174223a31382c2268646f70223a302e38372c22617a69223a302e30302c22697665223a302c2272737369223a33312c22657674223a7b7d2c2262636b7570223a302c22686f75726d74223a36312e32352c226f646f6d74223a342e38382c22747570223a312c22666978223a312c226f7065223a2254494d42222c22746563223a342c22626174223a333838322c2276696e223a302c22696f73223a302c226e616d65223a22222c22696d6569223a3836383639353036303731353031362c22746167223a302c22616e696e223a302e30302c2274735f6e223a313735313032363133303535347d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "JmakFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "JmakFrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e000000041fe3ffff038f752d0082352d32dcd500031612d4831608000029740000000000000000000000000197b14b5c40001e569900431b21014a780b00003b131f0044000000010000000017ed00000001e82df90f3054494d420400000197b14b5c4d010100000000000000000000000000000000405c0000000000000000002824"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5e000000041fe3ffff038f752d0082352d32dcd500031612d4831608000029740000000000000000000000000197b14b5c40001e569900431b21014a780b00003b131f0044000000010000000017ed00000001e82df90f3054494d420400000197b14b5c4d010100000000000000000000000000000000405c0000000000000000002824"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakFrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*000000000003FFFF;868018070913275;202605-00000-0000701;99601;0;0;1786449067726;1786451352195;-19.92171;-19.88237;-44.02885;-43.97903;1111;4389.30;4400.96;581.05;581.68;1;101:0;$",
+        "hex": "2a303030303030303030303033464646463b3836383031383037303931333237353b3230323630352d30303030302d303030303730313b39393630313b303b303b313738363434393036373732363b313738363435313335323139353b2d31392e39323137313b2d31392e38383233373b2d34342e30323838353b2d34332e39373930333b313131313b343338392e33303b343430302e39363b3538312e30353b3538312e36383b313b3130313a303b24"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "tripId",
+                "value": 99601,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$860693086800738;err;656;#",
+        "hex": "243836303639333038363830303733383b6572723b3635363b23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "err;656",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "{\"cnt\":69,\"s_num\":\"777777-77777-7777555\",\"ts\":1793126468426,\"gps\":[-19.88246,-43.97855],\"alt\":839.95,\"speed\":0.00,\"nsat\":34,\"hdop\":0.45,\"azi\":274.95,\"ive\":0,\"rssi\":26,\"evt\":{\"id\":113,\"st\":0,\"name\":\"0\"},\"bckup\":0,\"hourmt\":10.85,\"odomt\":0.59,\"tup\":1,\"fix\":2,\"ope\":\"TIMB\",\"tec\":4,\"bat\":0,\"vin\":11834,\"ios\":0,\"name\":\"\",\"imei\":860693086800738,\"tag\":0,\"ver\":\"040C000000643939\",\"mod\":\"J-R07\",\"trp_id\":0,\"ts_n\":1793126468466}",
+        "hex": "7b22636e74223a36392c22735f6e756d223a223737373737372d37373737372d37373737353535222c227473223a313739333132363436383432362c22677073223a5b2d31392e38383234362c2d34332e39373835355d2c22616c74223a3833392e39352c227370656564223a302e30302c226e736174223a33342c2268646f70223a302e34352c22617a69223a3237342e39352c22697665223a302c2272737369223a32362c22657674223a7b226964223a3131332c227374223a302c226e616d65223a2230227d2c2262636b7570223a302c22686f75726d74223a31302e38352c226f646f6d74223a302e35392c22747570223a312c22666978223a322c226f7065223a2254494d42222c22746563223a342c22626174223a302c2276696e223a31313833342c22696f73223a302c226e616d65223a22222c22696d6569223a3836303639333038363830303733382c22746167223a302c22766572223a2230343043303030303030363433393339222c226d6f64223a224a2d523037222c227472705f6964223a302c2274735f6e223a313739333132363436383436367d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 11.834,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "{\"cnt\":36447,\"s_num\":\"202610-00085-0005010\",\"ts\":1793803124929,\"gps\":[-19.88243,-43.97855],\"alt\":-1.00,\"speed\":0.00,\"nsat\":-1,\"hdop\":-1.00,\"azi\":0.00,\"ive\":1,\"rssi\":28,\"evt\":{\"id\":130,\"st\":1},\"bckup\":0,\"hourmt\":18.47,\"odomt\":0.57,\"tup\":1,\"fix\":0,\"ope\":\"TIMB\",\"tec\":0,\"bat\":1185,\"vin\":0,\"ios\":19,\"name\":\"\",\"imei\":863238076449141,\"tag\":0,\"ver\":\"040D000000006431\",\"mod\":\"J-R22\",\"trp_id\":36443,\"can\":{\"3\":\"1000.00\",\"11\":\"100.00\",\"1\":\"50.00\",\"2\":\"700.00\",\"7\":9,\"6\":\"70.00\",\"4\":\"P50.00\",\"10\":\"L2.00\",\"14\":\"125479.00\",\"5\":\"50.00\",\"16\":\"0.02\",\"17\":\"105.00\",\"18\":\"115.00\",\"19\":\"10.00\",\"20\":\"4.00\",\"21\":\"556.00\",\"22\":\"944.00\",\"23\":\"5.00\",\"24\":\"-4.00\",\"25\":\"-1.00\",\"26\":\"-40.00\",\"27\":\"3328.00\",\"28\":\"150.00\",\"29\":\"30.00\",\"30\":\"-25.00\",\"31\":\"12.80\",\"32\":\"30.00\",\"33\":\"1504.00\",\"34\":\"6000.00\",\"35\":\"1.00\",\"36\":\"-15.00\",\"37\":\"23.00\",\"38\":\"2.00\",\"40\":\"29.00\"},\"ts_n\":1793803124975}",
+        "hex": "7b22636e74223a33363434372c22735f6e756d223a223230323631302d30303038352d30303035303130222c227473223a313739333830333132343932392c22677073223a5b2d31392e38383234332c2d34332e39373835355d2c22616c74223a2d312e30302c227370656564223a302e30302c226e736174223a2d312c2268646f70223a2d312e30302c22617a69223a302e30302c22697665223a312c2272737369223a32382c22657674223a7b226964223a3133302c227374223a317d2c2262636b7570223a302c22686f75726d74223a31382e34372c226f646f6d74223a302e35372c22747570223a312c22666978223a302c226f7065223a2254494d42222c22746563223a302c22626174223a313138352c2276696e223a302c22696f73223a31392c226e616d65223a22222c22696d6569223a3836333233383037363434393134312c22746167223a302c22766572223a2230343044303030303030303036343331222c226d6f64223a224a2d523232222c227472705f6964223a33363434332c2263616e223a7b2233223a22313030302e3030222c223131223a223130302e3030222c2231223a2235302e3030222c2232223a223730302e3030222c2237223a392c2236223a2237302e3030222c2234223a225035302e3030222c223130223a224c322e3030222c223134223a223132353437392e3030222c2235223a2235302e3030222c223136223a22302e3032222c223137223a223130352e3030222c223138223a223131352e3030222c223139223a2231302e3030222c223230223a22342e3030222c223231223a223535362e3030222c223232223a223934342e3030222c223233223a22352e3030222c223234223a222d342e3030222c223235223a222d312e3030222c223236223a222d34302e3030222c223237223a22333332382e3030222c223238223a223135302e3030222c223239223a2233302e3030222c223330223a222d32352e3030222c223331223a2231322e3830222c223332223a2233302e3030222c223333223a22313530342e3030222c223334223a22363030302e3030222c223335223a22312e3030222c223336223a222d31352e3030222c223337223a2232332e3030222c223338223a22322e3030222c223430223a2232392e3030227d2c2274735f6e223a313739333830333132343937357d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "fuelLevel",
+                "keyRef": "Position.KEY_FUEL_LEVEL",
+                "value": 50,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "{\"cnt\":18976,\"s_num\":\"123122-31231-4224124\",\"ts\":1793128788285,\"gps\":[-19.88247,-43.97855],\"alt\":839.95,\"speed\":0.00,\"nsat\":30,\"hdop\":0.49,\"azi\":0.00,\"ive\":0,\"rssi\":28,\"evt\":{\"id\":113,\"st\":0},\"bckup\":0,\"hourmt\":53.48,\"odomt\":0.69,\"tup\":1,\"fix\":2,\"ope\":\"TIMB\",\"tec\":4,\"bat\":3704,\"vin\":11750,\"ios\":0,\"name\":\"\",\"imei\":868018070913150,\"tag\":0,\"ver\":\"040C000000643939\",\"mod\":\"J-R22\",\"trp_id\":0,\"ts_n\":1793128788327}",
+        "hex": "7b22636e74223a31383937362c22735f6e756d223a223132333132322d33313233312d34323234313234222c227473223a313739333132383738383238352c22677073223a5b2d31392e38383234372c2d34332e39373835355d2c22616c74223a3833392e39352c227370656564223a302e30302c226e736174223a33302c2268646f70223a302e34392c22617a69223a302e30302c22697665223a302c2272737369223a32382c22657674223a7b226964223a3131332c227374223a307d2c2262636b7570223a302c22686f75726d74223a35332e34382c226f646f6d74223a302e36392c22747570223a312c22666978223a322c226f7065223a2254494d42222c22746563223a342c22626174223a333730342c2276696e223a31313735302c22696f73223a302c226e616d65223a22222c22696d6569223a3836383031383037303931333135302c22746167223a302c22766572223a2230343043303030303030363433393339222c226d6f64223a224a2d523232222c227472705f6964223a302c2274735f6e223a313739333132383738383332377d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-10-27T19:19:48.285Z",
+              "fixTimeMs": 1793128788285,
+              "valid": true,
+              "latitude": -19.88247,
+              "longitude": -43.97855
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e0000003c1fe3ffff0317722d0000552d0013920003111c46e7417500008e1800000000000000000000000001a1a689c770001e569300431b1f0148e41b0000001a1b00340000000100000000072400000000392f8104990000003004000001a1a689c799021300000000000000000000040d0000000064310000004a2d52323200008de20000007ffffff9df00000186a0000000271000138801117000094650324c00c80000bf773c5a0078697303e8018bec05797c00e9d04b460f0d46bcea6001010201cc020b5424"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "transmissionOilTemp",
+                "value": -40,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e000000381fe3ffff01e0f22d0079ff2d40747c0003157534c6807e00004a7900000000000000000000000001a17ef56c8b001e569500431b1f0145150b0000081f1c00310000000100000000152200000000452df00eec0000003004000001a17ef56cb902010000000000000000040c0000006439390000004a2d5232320000000024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-10-27T20:02:55.755Z",
+              "fixTimeMs": 1793131375755,
+              "valid": true,
+              "latitude": -19.88245,
+              "longitude": -43.97855
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e000000007fefffff0316a12d0000212d0028e200007048860ddf79000004d2000000000000000000000000018d22e1571f001e53590043175e01484d0b0017d30c1f00790069910000000012d6870000671011830133f410680054494d040000018d22e1571f0203000000000012d68707313233343536370000000000007ddf000012d68700006710110004d201e240000b38253200ddd54b04d2000001e2408324"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "rpm",
+                "keyRef": "Position.KEY_RPM",
+                "value": 1234.56,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5e000000000000817600007048860ddf79000004d20000018d22e1571f001e53590043175e0b0024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000041FE3FFFF;233333-33333-3333333;868695060715016;8224;NULL;1750689928520;-19.88245;-43.97853;837.10;B;0.06;18;31;0.89;0.00;1;0;52.50;4.74;11750;3875;TIMB;4;1750689928534;1;9;0;0.00|00000000000041DF;180.00;211.00;208.00;190.00;7;50;P;80;69$",
+        "hex": "7e303030303030303431464533464646463b3233333333332d33333333332d333333333333333b3836383639353036303731353031363b383232343b4e554c4c3b313735303638393932383532303b2d31392e38383234353b2d34332e39373835333b3833372e31303b423b302e30363b31383b33313b302e38393b302e30303b313b303b35322e35303b342e37343b31313735303b333837353b54494d423b343b313735303638393932383533343b313b393b303b302e30307c303030303030303030303030343144463b3138302e30303b3231312e30303b3230382e30303b3139302e30303b373b35303b503b38303b363924"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000041FE3FFFF;233333-33333-3333333;868695060715016;8208;NULL;1750689688530;-19.88247;-43.97855;830.20;B;0.61;16;31;0.79;0.00;1;0;52.43;4.74;11750;3863;TIMB;4;1750689688544;1;9;0;0.00|000000000000405C;0.00;0.00;0;0;0$",
+        "hex": "7e303030303030303431464533464646463b3233333333332d33333333332d333333333333333b3836383639353036303731353031363b383230383b4e554c4c3b313735303638393638383533303b2d31392e38383234373b2d34332e39373835353b3833302e32303b423b302e36313b31363b33313b302e37393b302e30303b313b303b35322e34333b342e37343b31313735303b333836333b54494d423b343b313735303638393638383534343b313b393b303b302e30307c303030303030303030303030343035433b302e30303b302e30303b303b303b3024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000041FE3FFFF;233333-33333-3333333;868695060715016;8210;NULL;1750689718530;-19.88246;-43.97855;825.60;B;0.53;16;31;0.87;0.00;1;0;52.45;4.74;11750;3863;TIMB;4;1750689718543;1;9;0;0.00$",
+        "hex": "7e303030303030303431464533464646463b3233333333332d33333333332d333333333333333b3836383639353036303731353031363b383231303b4e554c4c3b313735303638393731383533303b2d31392e38383234363b2d34332e39373835353b3832352e36303b423b302e35333b31363b33313b302e38373b302e30303b313b303b35322e34353b342e37343b31313735303b333836333b54494d423b343b313735303638393731383534333b313b393b303b302e303024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000380FE3FFFF;777777-77777-7777555;860693086800738;183;Test1;1793131375854;-19.88247;-43.97855;837.88;B;0.02;33;28;0.47;0.00;1;0;12.08;0.59;11834;0;0;4;1793131375941;2;1;040C000000643939;J-R07;180$",
+        "hex": "7e303030303030333830464533464646463b3737373737372d37373737372d373737373535353b3836303639333038363830303733383b3138333b54657374313b313739333133313337353835343b2d31392e38383234373b2d34332e39373835353b3833372e38383b423b302e30323b33333b32383b302e34373b302e30303b313b303b31322e30383b302e35393b31313833343b303b303b343b313739333133313337353934313b323b313b303430433030303030303634333933393b4a2d5230373b31383024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 11.834,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000381FFFFFFF;202606-00156-0050342;860879072759885;2564;R10Maquete;1783529657604;-19.88243;-43.97854;849.37;B;0.09;28;99;0.52;78.55;1;1;0.00;0.00;126;1;2789491369;12152;196;Arqi;0;1783960543474;2;1;2789491369;040B000100007030;J-R10;0$",
+        "hex": "7e303030303030333831464646464646463b3230323630362d30303135362d303035303334323b3836303837393037323735393838353b323536343b5231304d6171756574653b313738333532393635373630343b2d31392e38383234333b2d34332e39373835343b3834392e33373b423b302e30393b32383b39393b302e35323b37382e35353b313b313b302e30303b302e30303b3132363b313b323738393439313336393b31323135323b3139363b417271693b303b313738333936303534333437343b323b313b323738393439313336393b303430423030303130303030373033303b4a2d5231303b3024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "2789491369",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~000000041FECFFFF;202510-00107-0020127;868695060706247;7164;JR12WEG;1764792191981;-26.48141;-49.05476;19.50;B;0.00;13;31;2.43;168.47;0;0;125;1;0;3493;VIVO;4;1764792191998;1;0;0;0.00$",
+        "hex": "7e303030303030303431464543464646463b3230323531302d30303130372d303032303132373b3836383639353036303730363234373b373136343b4a5231325745473b313736343739323139313938313b2d32362e34383134313b2d34392e30353437363b31392e35303b423b302e30303b31333b33313b322e34333b3136382e34373b303b303b3132353b313b303b333439333b5649564f3b343b313736343739323139313939383b313b303b303b302e303024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "lowBattery",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~0000000000008176;123456789012345;1234;1705687209759;-19.87417;-43.96894;11;0$",
+        "hex": "7e303030303030303030303030383137363b3132333435363738393031323334353b313233343b313730353638373230393735393b2d31392e38373431373b2d34332e39363839343b31313b3024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JmakProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JmakProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "buffer",
+        "text": "~0000003C1FEFFFFF;202511-00112-0022779;868695060670146;374472;BT-2567;1786448351530;-19.92171;-44.02875;937.60;B;1.34;23;99;0.60;101.95;1;0;1654.88;12145.22;114;1;28887;3966;Arqi;4;1786448993540;1;1;0;0.00;040B010100007430;J-R12;0|00000058D98F585F;36127.09;3846.95;0.00;1408.50;41;0;L;13.10;85;42;65;1.52;368;0;0;112;35;7;22;24;27.25;0.00;$",
+        "hex": "7e303030303030334331464546464646463b3230323531312d30303131322d303032323737393b3836383639353036303637303134363b3337343437323b42542d323536373b313738363434383335313533303b2d31392e39323137313b2d34342e30323837353b3933372e36303b423b312e33343b32333b39393b302e36303b3130312e39353b313b303b313635342e38383b31323134352e32323b3131343b313b32383838373b333936363b417271693b343b313738363434383939333534303b313b313b303b302e30303b303430423031303130303030373433303b4a2d5231323b307c303030303030353844393846353835463b33363132372e30393b333834362e39353b302e30303b313430382e35303b34313b303b4c3b31332e31303b38353b34323b36353b312e35323b3336383b303b303b3131323b33353b373b32323b32343b32372e32353b302e30303b24"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "adBlueLevel",
+                "value": 7,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 23,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "JmakProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "JmakProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "$34;1;#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 24,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "JmakProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "JmakProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setConnection"
+          },
+          "attributes": [
+            {
+              "key": "server",
+              "keyRef": "Command.KEY_SERVER",
+              "value": {
+                "type": "string",
+                "value": "jmak.com.br"
+              }
+            },
+            {
+              "key": "port",
+              "keyRef": "Command.KEY_PORT",
+              "value": {
+                "type": "int",
+                "value": 5259
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "$43;jmak.com.br;|12;5259;#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 25,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "JmakProtocolEncoderTest",
+        "method": "testEncodeSms"
+      },
+      "handler": {
+        "class": "JmakProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolEncoderTest.testEncodeSms#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "rebootDevice"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "JMAK#REBOOT#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 26,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "JmakProtocolEncoderTest",
+        "method": "testEncodeSms"
+      },
+      "handler": {
+        "class": "JmakProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolEncoderTest.testEncodeSms#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setConnection"
+          },
+          "attributes": [
+            {
+              "key": "server",
+              "keyRef": "Command.KEY_SERVER",
+              "value": {
+                "type": "string",
+                "value": "191.233.246.121"
+              }
+            },
+            {
+              "key": "port",
+              "keyRef": "Command.KEY_PORT",
+              "value": {
+                "type": "int",
+                "value": 5259
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "JMAK#s;13;191.233.246.121#s;12;5259#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 27,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "JmakProtocolEncoderTest",
+        "method": "testEncodeSms"
+      },
+      "handler": {
+        "class": "JmakProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": true,
+        "session": "JmakProtocolEncoderTest.testEncodeSms#2",
+        "step": 3
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmBattery"
+          },
+          "attributes": [
+            {
+              "key": "enable",
+              "keyRef": "Command.KEY_ENABLE",
+              "value": {
+                "type": "boolean",
+                "value": false
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "JMAK#e;57;0#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JmakProtocolEncoderTest.java",
+        "line": 54
+      }
+    }
+  ]
+}

@@ -1,0 +1,4196 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "h02",
+  "protocolClass": "H02Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "H02FrameDecoder": [
+      "h02"
+    ],
+    "H02ProtocolDecoder": [
+      "h02"
+    ],
+    "H02ProtocolEncoder": [
+      "h02"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeShort"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeShort#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2a48512c3335353438383032303131333931312c56312c3031323934352c412c353233312e37393238332c4e2c30313332342e31303731382c452c302e30352c302c3137303231372c4646464646464646230d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2a48512c3335353438383032303131333931312c56312c3031323934352c412c353233312e37393238332c4e2c30313332342e31303731382c452c302e30352c302c3137303231372c464646464646464623"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeShort"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeShort#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441060116601245431311165035313006004318210e000000fffffbffff0024"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2441060116601245431311165035313006004318210e000000fffffbffff0024"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeShort"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeShort#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441060116601245431311165035313006004318210e000000fffffbffff00242a48512c343130363031313636302c56312c3132343535322c412c353033352e333132392c4e2c30303433312e383231312c452c3030302e32302c3030302c3133313131362c464646464642464623"
+      },
+      "expect": {
+        "count": 2,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2441060116601245431311165035313006004318210e000000fffffbffff0024"
+          },
+          {
+            "type": "binary",
+            "hex": "2a48512c343130363031313636302c56312c3132343535322c412c353033352e333132392c4e2c30303433312e383231312c452c3030302e32302c3030302c3133313131362c464646464642464623"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeShort"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeShort#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2a48512c3335333538383036303031353536382c56312c3139333530352c412c3830392e303031302c532c333435342e383939372c572c302e30302c302e30302c3239313031332c65666666666266662c3030303264342c3030303030622c3030353338352c3030353261612c323523"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2a48512c3335333538383036303031353536382c56312c3139333530352c412c3830392e303031302c532c333435342e383939372c572c302e30302c302e30302c3239313031332c65666666666266662c3030303264342c3030303030622c3030353338352c3030353261612c323523"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeShort"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeShort#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24430025645511183817091319355128000465632432000100ffe7fbffff0000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24430025645511183817091319355128000465632432000100ffe7fbffff0000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeLong"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeLong#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24410600082621532131081504419390060740418306000000fffffbfdff0015060000002c02dc0c000000001f"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24410600082621532131081504419390060740418306000000fffffbfdff0015060000002c02dc0c000000001f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeAlternative"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeAlternative#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2a48512c343230363131393133302c4e42522c3130323430332c3233382c312c302c372c313131312c323236342c36332c313131312c323236352c35382c313131312c323236362c35302c313131312c333133352c33372c313131312c3630352c33332c313131312c343932302c33302c313131312c3630372c32382c3131303131372c46464646444646462c3623"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2a48512c343230363131393133302c4e42522c3130323430332c3233382c312c302c372c313131312c323236342c36332c313131312c323236352c35382c313131312c323236362c35302c313131312c333133352c33372c313131312c3630352c33332c313131312c343932302c33302c313131312c3630372c32382c3131303131372c46464646444646462c3623"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 7,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeAlternative"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeAlternative#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2442061191301024031101175540227006012321670c000095fffffbffff001f00000001f800ee010000000032"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2442061191301024031101175540227006012321670c000095fffffbffff001f00000001f800ee010000000032"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 8,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeAlternative"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeAlternative#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5800009814991024031101175540227006012321670c000095fffffbffff0033"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5800009814991024031101175540227006012321670c000095fffffbffff0033"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 9,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "H02FrameDecoderTest",
+        "method": "testDecodeAlternative"
+      },
+      "handler": {
+        "class": "H02FrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": true,
+        "session": "H02FrameDecoderTest.testDecodeAlternative#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2a48512c343230363131393133302c4e42522c3130323431362c3233382c312c302c372c313131312c323236342c35332c313131312c323236352c36302c313131312c323236362c34342c313131312c333133352c34332c313131312c3630352c33392c313131312c343932302c32392c313131312c3630372c32342c3131303131372c46464646464246462c3623"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2a48512c343230363131393133302c4e42522c3130323431362c3233382c312c302c372c313131312c323236342c35332c313131312c323236352c36302c313131312c323236362c34342c313131312c333133352c34332c313131312c3630352c33392c313131312c343932302c32392c313131312c3630372c32342c3131303131372c46464646464246462c3623"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02FrameDecoderTest.java",
+        "line": 55
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,0000000000,V19,220606,V,4915.0978,N,01634.6187,E,000.00,000,220426,,,8942001180368594259F,BFFFFBFF#",
+        "hex": "2a48512c303030303030303030302c5631392c3232303630362c562c343931352e303937382c4e2c30313633342e363138372c452c3030302e30302c3030302c3232303432362c2c2c38393432303031313830333638353934323539462c424646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "iccid",
+                "keyRef": "Position.KEY_ICCID",
+                "value": "8942001180368594259",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1234567890,V8,112806,A,3832.7803,N,9.9068,W,64.14,67,310826,FFFFF9FF,214,3,18106,9261854,20,21,126,0#",
+        "hex": "2a48512c313233343536373839302c56382c3131323830362c412c333833322e373830332c4e2c392e393036382c572c36342e31342c36372c3331303832362c46464646463946462c3231342c332c31383130362c393236313835342c32302c32312c3132362c3023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-08-31T11:28:06.000Z",
+              "fixTimeMs": 1788175686000,
+              "valid": true,
+              "latitude": 38.54634,
+              "longitude": -0.16511
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,9001000002,V8,213945,A,3542.2043,N,38.6508,W,0.00,170,221025,FBFFF9FF,0,0,0,0,22,31,126,0#",
+        "hex": "2a48512c393030313030303030322c56382c3231333934352c412c333534322e323034332c4e2c33382e363530382c572c302e30302c3137302c3232313032352c46424646463946462c302c302c302c302c32322c33312c3132362c3023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2025-10-22T21:39:45.000Z",
+              "fixTimeMs": 1761169185000,
+              "valid": true,
+              "latitude": 35.7034,
+              "longitude": -0.64418
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,3177718238,V6,002926,V,3514.4088,N,9733.2842,W,0.00,0.00,151222,FFF7FBFF,310,260,32936,13641,8944501311217563382F,#",
+        "hex": "2a48512c333137373731383233382c56362c3030323932362c562c333531342e343038382c4e2c393733332e323834322c572c302e30302c302e30302c3135313232322c46464637464246462c3331302c3236302c33323933362c31333634312c38393434353031333131323137353633333832462c23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,5905101893,V1,105759,A,37573392,S,145037022,E,000.00,173,280122,FF7FFBFF,,,9059e2c,8232,4#",
+        "hex": "2a48512c353930353130313839332c56312c3130353735392c412c33373537333339322c532c3134353033373032322c452c3030302e30302c3137332c3238303132322c46463746464246462c2c2c393035396532632c383233322c3423"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4970105243,V1,104000,A,2235.1777,N,11357.8913,E,000.27,235,130721,FFFFFBFF,460,11,d18e105,7752,6#",
+        "hex": "2a48512c343937303130353234332c56312c3130343030302c412c323233352e313737372c4e2c31313335372e383931332c452c3030302e32372c3233352c3133303732312c46464646464246462c3436302c31312c643138653130352c373735322c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,135790246811220,HTBT,100#",
+        "hex": "2a48512c3133353739303234363831313232302c485442542c31303023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "batteryLevel",
+                "keyRef": "Position.KEY_BATTERY_LEVEL",
+                "value": 100,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,9180271064,V5,091233,V,2348.8912,N,09021.3302,E,000.00,000,051219,FFFFBBFF,470,01,21019,2033,2921283#",
+        "hex": "2a48512c393138303237313036342c56352c3039313233332c562c323334382e383931322c4e2c30393032312e333330322c452c3030302e30302c3030302c3035313231392c46464646424246462c3437302c30312c32313031392c323033332c3239323132383323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2491802711800850240512192350143206090249758e000001ffffbbff00bdf0900000000001d60161cc4b9a35"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,135790246811220,HTBT#",
+        "hex": "2a48512c3133353739303234363831313232302c4854425423"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,865205035331981,V1,132926,A,1935.3933,N,07920.4134,E,  3.34,342,280519,FFFFFFFF#",
+        "hex": "2a48512c3836353230353033353333313938312c56312c3133323932362c412c313933352e333933332c4e2c30373932302e343133342c452c2020332e33342c3334322c3238303531392c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24702802061601234020031910125482600612695044000000ffffbbff000000000000000001760d04e2c9934d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*hq,356327081001239,VP1,V,470,002,92,3565,0Y92,19433,30Y92,1340,29#",
+        "hex": "2a68712c3335363332373038313030313233392c5650312c562c3437302c3030322c39322c333536352c305939322c31393433332c33305939322c313334302c323923"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2435248308419329301047591808172627335900074412294e024138feffffffff01120064ba73005ecc"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 65
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4210209006,V1,054048,A,2828.2297,N,07733.4332,E,000.5,047,4,080918,EEE7FBDF,4261193,0#",
+        "hex": "2a48512c343231303230393030362c56312c3035343034382c412c323832382e323239372c4e2c30373733332e343333322c452c3030302e352c3034372c342c3038303931382c45454537464244462c343236313139332c3023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 69
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505221264507,V2,100220,0,5238.26259,N,00507.33983,E,0.25,0,280917,FFFFFFFF,cc,28,  db,d75b#",
+        "hex": "2a48512c3335333530353232313236343530372c56322c3130303232302c302c353233382e32363235392c4e2c30303530372e33333938332c452c302e32352c302c3238303931372c46464646464646462c63632c32382c202064622c6437356223"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,,V1,173212,A,2225.78879,S,02829.19021,E,0.00,0,290418,FFFFFBFF#",
+        "hex": "2a48512c2c56312c3137333231322c412c323232352e37383837392c532c30323832392e31393032312c452c302e30302c302c3239303431382c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 77
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505221264507,VI1,075146,0,5238.25900,N,00507.33429,E,0.54,0,250917,FFFFFFFF,cc,28,  db,d75b#",
+        "hex": "2a48512c3335333530353232313236343530372c5649312c3037353134362c302c353233382e32353930302c4e2c30303530372e33333432392c452c302e35342c302c3235303931372c46464646464646462c63632c32382c202064622c6437356223"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 81
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505510948929,V1,,V,,N,,E,0.00,0,,FFFFF7FF,f0,a,11a0,c0c6#",
+        "hex": "2a48512c3335333530353531303934383932392c56312c2c562c2c4e2c2c452c302e30302c302c2c46464646463746462c66302c612c313161302c6330633623"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 85
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*hq,356327080425330,VP1,A,2702.7245,S,15251.9311,E,0.48,0.0000,080917#",
+        "hex": "2a68712c3335363332373038303432353333302c5650312c412c323730322e373234352c532c31353235312e393331312c452c302e34382c302e303030302c30383039313723"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4209951296,V19,214452,A,5201.0178,N,01830.5029,E,000.00,000,200417,,195.63.13.195,89480610500392633029,BFFFFBFF#",
+        "hex": "2a48512c343230393935313239362c5631392c3231343435322c412c353230312e303137382c4e2c30313833302e353032392c452c3030302e30302c3030302c3230303431372c2c3139352e36332e31332e3139352c38393438303631303530303339323633333032392c424646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*hq,356327080425330,VP1,A,2702.7215,S,15251.9309,E,0.62,0.0000,050917#",
+        "hex": "2a68712c3335363332373038303432353333302c5650312c412c323730322e373231352c532c31353235312e393330392c452c302e36322c302e303030302c30353039313723"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,356327080425330,XT,1,100#",
+        "hex": "2a48512c3335363332373038303432353333302c58542c312c31303023"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 100
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353111080001055,V3,044855,28403,01,001450,011473,158,-62,0292,0,X,030817,FFFFFBFF#",
+        "hex": "2a48512c3335333131313038303030313035352c56332c3034343835352c32383430332c30312c3030313435302c3031313437332c3135382c2d36322c303239322c302c582c3033303831372c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 103
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2442091341332059572807175137358006000183640e000000fffffbfdff001f080000000000ea1e0000000021"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 107
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4109198974,#",
+        "hex": "2a48512c343130393139383937342c23"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 111
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1700086468,LINK,180902,15,0,84,0,0,240517,FFFFFBFF#",
+        "hex": "2a48512c313730303038363436382c4c494e4b2c3138303930322c31352c302c38342c302c302c3234303531372c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 114
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,355488020882405,V3,095426,74001,01,010278,045142,128,-92,02DE,0,X,090517,FFFFFBFF#",
+        "hex": "2a48512c3335353438383032303838323430352c56332c3039353432362c37343030312c30312c3031303237382c3034353134322c3132382c2d39322c303244452c302c582c3039303531372c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 118
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,355488020882405,V3,095426,74001,04,010278,045142,128,-92,010278,026311,125,,010278,026582,125,,010278,028322,119,,02DD,0,X,090517,FFFFFBFF#",
+        "hex": "2a48512c3335353438383032303838323430352c56332c3039353432362c37343030312c30342c3031303237382c3034353134322c3132382c2d39322c3031303237382c3032363331312c3132352c2c3031303237382c3032363538322c3132352c2c3031303237382c3032383332322c3131392c2c303244442c302c582c3039303531372c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 122
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4109179024,V19,181519,V,3853.2587,S,06205.9175,W,000.00,000,090217,,5492932630888,8954315265044716555?,FFFFFBFF#",
+        "hex": "2a48512c343130393137393032342c5631392c3138313531392c562c333835332e323538372c532c30363230352e393137352c572c3030302e30302c3030302c3039303231372c2c353439323933323633303838382c383935343331353236353034343731363535353f2c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 126
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,8161289587,V1,181933,A,5444.3994,N,02516.3844,E,000.05,000,090317,FFFFBBFF,246,03,00002,41565#",
+        "hex": "2a48512c383136313238393538372c56312c3138313933332c412c353434342e333939342c4e2c30323531362e333834342c452c3030302e30352c3030302c3039303331372c46464646424246462c3234362c30332c30303030322c343135363523"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 130
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2421305109380127171003170520046500100286297e003085ffffdfffff03440069129344006400001151415a20"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 134
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,2130510938,V1,012632,A,0520.0663,N,10028.6324,E,0.286,023,100317,FFFFDFFF,69129336,0,100.0,18,5141,5A20#",
+        "hex": "2a48512c323133303531303933382c56312c3031323633322c412c303532302e303636332c4e2c31303032382e363332342c452c302e3238362c3032332c3130303331372c46464646444646462c36393132393333362c302c3130302e302c31382c353134312c3541323023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 138
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4210209006,V1,201812,A,2608.9437,N,08016.2521,W,000.80,000,150317,EFE7F9FF,310,260,0,0,6#",
+        "hex": "2a48512c343231303230393030362c56312c3230313831322c412c323630382e393433372c4e2c30383031362e323532312c572c3030302e38302c3030302c3135303331372c45464537463946462c3331302c3236302c302c302c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 142
+      }
+    },
+    {
+      "index": 44,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4210209006,V1,201844,A,2608.9437,N,08016.2521,W,000.80,000,150317,FFFFF9FF,310,260,0,0,6#",
+        "hex": "2a48512c343231303230393030362c56312c3230313834342c412c323630382e393433372c4e2c30383031362e323532312c572c3030302e38302c3030302c3135303331372c46464646463946462c3331302c3236302c302c302c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 146
+      }
+    },
+    {
+      "index": 45,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4109179024,V19,103732,V,3853.2770,S,06205.8678,W,000.00,000,100217,,5492932630888,8954314165044716555?,FFFFFBFF#",
+        "hex": "2a48512c343130393137393032342c5631392c3130333733322c562c333835332e323737302c532c30363230352e383637382c572c3030302e30302c3030302c3130303231372c2c353439323933323633303838382c383935343331343136353034343731363535353f2c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 150
+      }
+    },
+    {
+      "index": 46,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4109179024,NBR,103732,722,310,0,6,8106,32010,23,8101,22007,25,8106,12010,23,8106,22105,22,8101,22012,16,8106,42010,5,100217,FFFFFBFF,5#",
+        "hex": "2a48512c343130393137393032342c4e42522c3130333733322c3732322c3331302c302c362c383130362c33323031302c32332c383130312c32323030372c32352c383130362c31323031302c32332c383130362c32323130352c32322c383130312c32323031322c31362c383130362c34323031302c352c3130303231372c46464646464246462c3523"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 154
+      }
+    },
+    {
+      "index": 47,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,355488020930796,V3,002339,62160,06,024852,035421,148,0,024852,035425,143,,022251,036482,137,,024852,000335,133,,024852,031751,133,,024852,035423,133,,02A1,0,X,010104,EFE7FBFF#",
+        "hex": "2a48512c3335353438383032303933303739362c56332c3030323333392c36323136302c30362c3032343835322c3033353432312c3134382c302c3032343835322c3033353432352c3134332c2c3032323235312c3033363438322c3133372c2c3032343835322c3030303333352c3133332c2c3032343835322c3033313735312c3133332c2c3032343835322c3033353432332c3133332c2c303241312c302c582c3031303130342c454645374642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 158
+      }
+    },
+    {
+      "index": 48,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4106012736,V1,224434,A,1827.3855,N,06705.7577,W,000.00,000,100117,FFFFFBFF,310,260,49101,1753,5#",
+        "hex": "2a48512c343130363031323733362c56312c3232343433342c412c313832372e333835352c4e2c30363730352e373537372c572c3030302e30302c3030302c3130303131372c46464646464246462c3331302c3236302c34393130312c313735332c3523"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 162
+      }
+    },
+    {
+      "index": 49,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4208150188,NBR,210249,260,6,0,7,1014,50675,37,1014,50633,27,1014,17933,18,1014,17231,15,1014,50632,12,1014,13211,11,1014,17031,10,281216,FFFFFBFF,2#",
+        "hex": "2a48512c343230383135303138382c4e42522c3231303234392c3236302c362c302c372c313031342c35303637352c33372c313031342c35303633332c32372c313031342c31373933332c31382c313031342c31373233312c31352c313031342c35303633322c31322c313031342c31333231312c31312c313031342c31373033312c31302c3238313231362c46464646464246462c3223"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 166
+      }
+    },
+    {
+      "index": 50,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,7401004662,NBR,160453,234,10,0,2,21580,27766,-67,21580,27766,-67,291019,FFFFFBFF,6#",
+        "hex": "2a48512c373430313030343636322c4e42522c3136303435332c3233342c31302c302c322c32313538302c32373736362c2d36372c32313538302c32373736362c2d36372c3239313031392c46464646464246462c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 170
+      }
+    },
+    {
+      "index": 51,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1600068812,NBR,141335,262,02,255,6,431,17003,26,431,11101,13,431,6353,13,431,22172,13,431,11093,13,431,60861,10,151216,FFFFFBFF#",
+        "hex": "2a48512c313630303036383831322c4e42522c3134313333352c3236322c30322c3235352c362c3433312c31373030332c32362c3433312c31313130312c31332c3433312c363335332c31332c3433312c32323137322c31332c3433312c31313039332c31332c3433312c36303836312c31302c3135313231362c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 174
+      }
+    },
+    {
+      "index": 52,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353588020068342,V1,084436,A,3257.01525,N,00655.03865,W,57.78,40,011216,FFFBFFFF,25c,a, 154,b04c#",
+        "hex": "2a48512c3335333538383032303036383334322c56312c3038343433362c412c333235372e30313532352c4e2c30303635352e30333836352c572c35372e37382c34302c3031313231362c46464642464646462c3235632c612c203135342c6230346323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 178
+      }
+    },
+    {
+      "index": 53,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,356803210091319,BS,,2d4,a,1b63,1969,26,1b63,10b2,31,0,0,25,,ffffffff,60#",
+        "hex": "2a48512c3335363830333231303039313331392c42532c2c3264342c612c316236332c313936392c32362c316236332c313062322c33312c302c302c32352c2c66666666666666662c363023"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 182
+      }
+    },
+    {
+      "index": 54,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 45
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1400046168,NBR,160169,460,0,1,4,9338,3692,150,9338,3691,145,9338,3690,140,9338,3692,139,180813,FFFFFBFF#",
+        "hex": "2a48512c313430303034363136382c4e42522c3136303136392c3436302c302c312c342c393333382c333639322c3135302c393333382c333639312c3134352c393333382c333639302c3134302c393333382c333639322c3133392c3138303831332c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 185
+      }
+    },
+    {
+      "index": 55,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 46
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1600068860,NBR,120156,262,03,255,6,802,54702,46,802,5032,37,802,54782,30,802,5052,28,802,54712,12,802,5042,12,081116,FFFFFBFF#",
+        "hex": "2a48512c313630303036383836302c4e42522c3132303135362c3236322c30332c3235352c362c3830322c35343730322c34362c3830322c353033322c33372c3830322c35343738322c33302c3830322c353035322c32382c3830322c35343731322c31322c3830322c353034322c31322c3038313131362c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 189
+      }
+    },
+    {
+      "index": 56,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 47
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1600068860,NBR,110326,262,03,255,6,802,23152,23,812,49449,14,802,35382,13,802,35402,11,812,56622,09,802,23132,04,081116,FFFFFBFF#",
+        "hex": "2a48512c313630303036383836302c4e42522c3131303332362c3236322c30332c3235352c362c3830322c32333135322c32332c3831322c34393434392c31342c3830322c33353338322c31332c3830322c33353430322c31312c3831322c35363632322c30392c3830322c32333133322c30342c3038313131362c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 193
+      }
+    },
+    {
+      "index": 57,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 48
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1600068860,LINK,112137,20,8,67,0,0,081116,FFFFFBFF#",
+        "hex": "2a48512c313630303036383836302c4c494e4b2c3131323133372c32302c382c36372c302c302c3038313131362c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 197
+      }
+    },
+    {
+      "index": 58,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 49
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,355488020533263,V3,121536,65501,04,000152,014001,156,-64,000161,010642,138,,000152,014003,129,,000152,013973,126,,02E4,0,X,071116,FFFFFBFF#",
+        "hex": "2a48512c3335353438383032303533333236332c56332c3132313533362c36353530312c30342c3030303135322c3031343030312c3135362c2d36342c3030303136312c3031303634322c3133382c2c3030303135322c3031343030332c3132392c2c3030303135322c3031333937332c3132362c2c303245342c302c582c3037313131362c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 201
+      }
+    },
+    {
+      "index": 59,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 50
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4209917484,V19,093043,V,5052.9749,N,00426.4322,E,000.00,000,130916,,0032475874141,8944538530000543700F,FFFFFBFF#",
+        "hex": "2a48512c343230393931373438342c5631392c3039333034332c562c353035322e393734392c4e2c30303432362e343332322c452c3030302e30302c3030302c3133303931362c2c303033323437353837343134312c38393434353338353330303030353433373030462c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 205
+      }
+    },
+    {
+      "index": 60,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 51
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505220873067,V1,,V,4605.75732,N,01430.73863,E,0.00,0,,FFFFFFEF,125,194,  64,d3#",
+        "hex": "2a48512c3335333530353232303837333036372c56312c2c562c343630352e37353733322c4e2c30313433302e37333836332c452c302e30302c302c2c46464646464645462c3132352c3139342c202036342c643323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 209
+      }
+    },
+    {
+      "index": 61,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 52
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4210051415,V1,164549,A,0956.3869,N,08406.7068,W,000.00,000,221215,FFFFFBFF,712,01,0,0,6#",
+        "hex": "2a48512c343231303035313431352c56312c3136343534392c412c303935362e333836392c4e2c30383430362e373036382c572c3030302e30302c3030302c3232313231352c46464646464246462c3731322c30312c302c302c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-12-22T16:45:49.000Z",
+              "fixTimeMs": 1450802749000,
+              "valid": true,
+              "latitude": 9.93978,
+              "longitude": -84.11178
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 213
+      }
+    },
+    {
+      "index": 62,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 53
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1451316451,NBR,112315,724,10,2,2,215,2135,123,215,2131,121,011215,FFFFFFFF#",
+        "hex": "2a48512c313435313331363435312c4e42522c3131323331352c3732342c31302c322c322c3231352c323133352c3132332c3231352c323133312c3132312c3031313231352c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 217
+      }
+    },
+    {
+      "index": 63,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 54
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1451316485,V1,121557,A,-23-3.3408,S,-48-2.8926,W,0.1,158,241115,FFFFFFFF#",
+        "hex": "2a48512c313435313331363438352c56312c3132313535372c412c2d32332d332e333430382c532c2d34382d322e383932362c572c302e312c3135382c3234313131352c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 221
+      }
+    },
+    {
+      "index": 64,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 55
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1451316485,V1,121557,A,-23-35.3408,S,-48-2.8926,W,0.1,158,241115,FFFFFFFF#",
+        "hex": "2a48512c313435313331363438352c56312c3132313535372c412c2d32332d33352e333430382c532c2d34382d322e383932362c572c302e312c3135382c3234313131352c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 225
+      }
+    },
+    {
+      "index": 65,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 56
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,355488020119695,V1,050418,,2827.61232,N,07703.84822,E,0.00,0,031015,FFFEFBFF#",
+        "hex": "2a48512c3335353438383032303131393639352c56312c3035303431382c2c323832372e36313233322c4e2c30373730332e38343832322c452c302e30302c302c3033313031352c464646454642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-10-03T05:04:18.000Z",
+              "fixTimeMs": 1443848658000,
+              "valid": false,
+              "latitude": 28.46021,
+              "longitude": 77.06414
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 229
+      }
+    },
+    {
+      "index": 66,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 57
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,1451316409,V1,030149,A,-23-29.0095,S,-46-51.5852,W,2.4,065,070315,FFFFFFFF#",
+        "hex": "2a48512c313435313331363430392c56312c3033303134392c412c2d32332d32392e303039352c532c2d34362d35312e353835322c572c322e342c3036352c3037303331352c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-03-07T03:01:49.000Z",
+              "fixTimeMs": 1425697309000,
+              "valid": true,
+              "latitude": -23.48349,
+              "longitude": -46.85975
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 233
+      }
+    },
+    {
+      "index": 67,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 58
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353588020068342,V1,000000,V,0.0000,0,0.0000,0,0.00,0.00,000000,ffffffff,000106,000002,000203,004c87,16#",
+        "hex": "2a48512c3335333538383032303036383334322c56312c3030303030302c562c302e303030302c302c302e303030302c302c302e30302c302e30302c3030303030302c66666666666666662c3030303130362c3030303030322c3030303230332c3030346338372c313623"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 237
+      }
+    },
+    {
+      "index": 68,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 59
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,3800008786,V1,062507,V,3048.2437,N,03058.5617,E,000.00,000,250413,FFFFFBFF#",
+        "hex": "2a48512c333830303030383738362c56312c3036323530372c562c333034382e323433372c4e2c30333035382e353631372c452c3030302e30302c3030302c3235303431332c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 240
+      }
+    },
+    {
+      "index": 69,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 60
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4300256455,V1,111817,A,1935.5128,N,04656.3243,E,0.00,100,170913,FFE7FBFF#",
+        "hex": "2a48512c343330303235363435352c56312c3131313831372c412c313933352e353132382c4e2c30343635362e333234332c452c302e30302c3130302c3137303931332c464645374642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 244
+      }
+    },
+    {
+      "index": 70,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 61
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,123456789012345,V1,155850,A,5214.5346,N,2117.4683,E,0.00,270.90,131012,ffffffff,000000,000000,000000,000000#",
+        "hex": "2a48512c3132333435363738393031323334352c56312c3135353835302c412c353231342e353334362c4e2c323131372e343638332c452c302e30302c3237302e39302c3133313031322c66666666666666662c3030303030302c3030303030302c3030303030302c30303030303023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 248
+      }
+    },
+    {
+      "index": 71,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 62
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353588010001689,V1,221116,A,1548.8220,S,4753.1679,W,0.00,0.00,300413,ffffffff,0002d4,000004,0001cd,000047#",
+        "hex": "2a48512c3335333538383031303030313638392c56312c3232313131362c412c313534382e383232302c532c343735332e313637392c572c302e30302c302e30302c3330303431332c66666666666666662c3030303264342c3030303030342c3030303163642c30303030343723"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 252
+      }
+    },
+    {
+      "index": 72,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 63
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,354188045498669,V1,195200,A,701.8915,S,3450.3399,W,0.00,205.70,050213,ffffffff,000243,000000,000000#",
+        "hex": "2a48512c3335343138383034353439383636392c56312c3139353230302c412c3730312e383931352c532c333435302e333339392c572c302e30302c3230352e37302c3035303231332c66666666666666662c3030303234332c3030303030302c30303030303023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 256
+      }
+    },
+    {
+      "index": 73,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 64
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,2705171109,V1,213324,A,5002.5849,N,01433.7822,E,0.00,000,140613,FFFFFFFF#",
+        "hex": "2a48512c323730353137313130392c56312c3231333332342c412c353030322e353834392c4e2c30313433332e373832322c452c302e30302c3030302c3134303631332c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 260
+      }
+    },
+    {
+      "index": 74,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 65
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V1,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#\r\n",
+        "hex": "2a54482c323032303931363031322c56312c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c4646464646424646230d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 264
+      }
+    },
+    {
+      "index": 75,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 66
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S17,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5331372c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 268
+      }
+    },
+    {
+      "index": 76,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 67
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S14,100,10,1,3,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5331342c3130302c31302c312c332c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 272
+      }
+    },
+    {
+      "index": 77,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 68
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S20,ERROR,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5332302c4552524f522c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 276
+      }
+    },
+    {
+      "index": 78,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 69
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S20,DONE,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,F7FFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5332302c444f4e452c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c463746464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 280
+      }
+    },
+    {
+      "index": 79,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 70
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,R8,ERROR,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c52382c4552524f522c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 284
+      }
+    },
+    {
+      "index": 80,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 71
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S23,165.165.33.250:8800,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5332332c3136352e3136352e33332e3235303a383830302c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 288
+      }
+    },
+    {
+      "index": 81,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 72
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S24,thit.gd,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFF#",
+        "hex": "2a54482c323032303931363031322c56342c5332342c746869742e67642c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 292
+      }
+    },
+    {
+      "index": 82,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 73
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*TH,2020916012,V4,S1,OK,pass_word,130305,050316,A,2212.8745,N,11346.6574,E,14.28,028,220902,FFFFFBFD#",
+        "hex": "2a54482c323032303931363031322c56342c53312c4f4b2c706173735f776f72642c3133303330352c3035303331362c412c323231322e383734352c4e2c31313334362e363537342c452c31342e32382c3032382c3232303930322c464646464642464423"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 296
+      }
+    },
+    {
+      "index": 83,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 74
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353588020068342,V1,062840,A,5241.1249,N,954.9490,E,0.00,0.00,231013,ffffffff,000106,000002,000203,004c87,24#",
+        "hex": "2a48512c3335333538383032303036383334322c56312c3036323834302c412c353234312e313234392c4e2c3935342e393439302c452c302e30302c302e30302c3233313031332c66666666666666662c3030303130362c3030303030322c3030303230332c3030346338372c323423"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 300
+      }
+    },
+    {
+      "index": 84,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 75
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505220903211,V1,075228,A,5227.5039,N,01032.8443,E,0.00,0,231013,FFFBFFFF,106,14, 201,2173#",
+        "hex": "2a48512c3335333530353232303930333231312c56312c3037353232382c412c353232372e353033392c4e2c30313033322e383434332c452c302e30302c302c3233313031332c46464642464646462c3130362c31342c203230312c3231373323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 304
+      }
+    },
+    {
+      "index": 85,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 76
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,353505220903211,V1,140817,A,5239.3538,N,01003.5292,E,21.03,312,221013,FFFBFFFF,106,14, 203,1cd#",
+        "hex": "2a48512c3335333530353232303930333231312c56312c3134303831372c412c353233392e333533382c4e2c30313030332e353239322c452c32312e30332c3331322c3232313031332c46464642464646462c3130362c31342c203230332c31636423"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 308
+      }
+    },
+    {
+      "index": 86,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 77
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,356823035368767,V1,083618,A,0955.6392,N,07809.0796,E,0.00,0,070414,FFFBFFFF,194,3b5,  71,c9a9#",
+        "hex": "2a48512c3335363832333033353336383736372c56312c3038333631382c412c303935352e363339322c4e2c30373830392e303739362c452c302e30302c302c3037303431342c46464642464646462c3139342c3362352c202037312c6339613923"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 312
+      }
+    },
+    {
+      "index": 87,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 78
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,8401016597,BASE,152609,0,0,0,0,211014,FFFFFFFF#",
+        "hex": "2a48512c383430313031363539372c424153452c3135323630392c302c302c302c302c3231313031342c464646464646464623"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 316
+      }
+    },
+    {
+      "index": 88,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 79
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441060116601245431311165035313006004318210e000000fffffbffff0024"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 319
+      }
+    },
+    {
+      "index": 89,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 80
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24410600082621532131081504419390060740418306000000fffffbfdff0015060000002c02dc0c000000001f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-08-31T21:53:21.000Z",
+              "fixTimeMs": 1441058001000,
+              "valid": true,
+              "latitude": 4.69898,
+              "longitude": -74.06971
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 323
+      }
+    },
+    {
+      "index": 90,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 81
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2427051711092133391406135002584900014337822e000000ffffffffff0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 327
+      }
+    },
+    {
+      "index": 91,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 82
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2427051711092134091406135002584900014337822e000000ffffffffff0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 331
+      }
+    },
+    {
+      "index": 92,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 83
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2410307310010503162209022212874500113466574c014028fffffbffff0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 335
+      }
+    },
+    {
+      "index": 93,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 84
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441090013450831250401145047888000008554650e000000fffff9ffff001006000000000106020299109c01"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 339
+      }
+    },
+    {
+      "index": 94,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 85
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24270517030820321418041423307879000463213792000056fffff9ffff0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 343
+      }
+    },
+    {
+      "index": 95,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 86
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441091144271222470112142233983006114026520e000000fffffbffff0014060000000001cc00262b0f170a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 347
+      }
+    },
+    {
+      "index": 96,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 87
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24971305007205201916101533335008000073206976000000effffbffff000252776566060000000000000000000049"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 351
+      }
+    },
+    {
+      "index": 97,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecode#1",
+        "step": 88
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,5226073533,SMS,ST906(70SACD)_TQ_V_2.0 2024/06/07\nID:5226073533\nIP:1.2.3.4 5013\nUT:30,30,300\nVOLT:12.9V\nAPN:internet.example.com\nGPS:A-24-23\nGSM:26#",
+        "hex": "2a48512c353232363037333533332c534d532c535439303628373053414344295f54515f565f322e3020323032342f30362f30370a49443a353232363037333533330a49503a312e322e332e3420353031330a55543a33302c33302c3330300a564f4c543a31322e39560a41504e3a696e7465726e65742e6578616d706c652e636f6d0a4750533a412d32342d32330a47534d3a323623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "ST906(70SACD)_TQ_V_2.0 2024/06/07\nID:5226073533\nIP:1.2.3.4 5013\nUT:30,30,300\nVOLT:12.9V\nAPN:internet.example.com\nGPS:A-24-23\nGSM:26",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 355
+      }
+    },
+    {
+      "index": 98,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecodeStatus"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecodeStatus#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,2705171109,V1,213324,A,5002.5849,N,01433.7822,E,0.00,000,140613,FFFFFFFF#",
+        "hex": "2a48512c323730353137313130392c56312c3231333332342c412c353030322e353834392c4e2c30313433332e373832322c452c302e30302c3030302c3134303631332c464646464646464623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "status",
+                "keyRef": "Position.KEY_STATUS",
+                "value": 4294967295,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 366
+      }
+    },
+    {
+      "index": 99,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecodeStatus"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecodeStatus#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441091144271222470112142233983006114026520e000000fffffbffff0014060000000001cc00262b0f170a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "status",
+                "keyRef": "Position.KEY_STATUS",
+                "value": 4294966271,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 370
+      }
+    },
+    {
+      "index": 100,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "H02ProtocolDecoderTest",
+        "method": "testDecodeStatus"
+      },
+      "handler": {
+        "class": "H02ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolDecoderTest.testDecodeStatus#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*HQ,4210051415,V1,164549,A,0956.3869,N,08406.7068,W,000.00,000,221215,FFFFFBFF,712,01,0,0,6#",
+        "hex": "2a48512c343231303035313431352c56312c3136343534392c412c303935362e333836392c4e2c30383430362e373036382c572c3030302e30302c3030302c3232313231352c46464646464246462c3731322c30312c302c302c3623"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "status",
+                "keyRef": "Position.KEY_STATUS",
+                "value": 4294966271,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolDecoderTest.java",
+        "line": 374
+      }
+    },
+    {
+      "index": 101,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "H02ProtocolEncoderTest",
+        "method": "testAlarmArmEncode"
+      },
+      "handler": {
+        "class": "H02ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "localDateTime": {
+              "date": "today",
+              "time": "01:02:03",
+              "zone": "systemDefault"
+            }
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolEncoderTest.testAlarmArmEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmArm"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "*HQ,123456789012345,SCF,010203,0,0#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 102,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "H02ProtocolEncoderTest",
+        "method": "testAlarmDisarmEncode"
+      },
+      "handler": {
+        "class": "H02ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "localDateTime": {
+              "date": "today",
+              "time": "01:02:03",
+              "zone": "systemDefault"
+            }
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolEncoderTest.testAlarmDisarmEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmDisarm"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "*HQ,123456789012345,SCF,010203,1,1#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 103,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "H02ProtocolEncoderTest",
+        "method": "testEngineStopEncode"
+      },
+      "handler": {
+        "class": "H02ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "localDateTime": {
+              "date": "today",
+              "time": "01:02:03",
+              "zone": "systemDefault"
+            }
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolEncoderTest.testEngineStopEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "*HQ,123456789012345,S20,010203,1,1#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 104,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "H02ProtocolEncoderTest",
+        "method": "testEngineResumeEncode"
+      },
+      "handler": {
+        "class": "H02ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "localDateTime": {
+              "date": "today",
+              "time": "01:02:03",
+              "zone": "systemDefault"
+            }
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolEncoderTest.testEngineResumeEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineResume"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "*HQ,123456789012345,S20,010203,1,0#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 105,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "H02ProtocolEncoderTest",
+        "method": "testPositionPeriodicEncode"
+      },
+      "handler": {
+        "class": "H02ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "localDateTime": {
+              "date": "today",
+              "time": "01:02:03",
+              "zone": "systemDefault"
+            }
+          }
+        ],
+        "injected": true,
+        "session": "H02ProtocolEncoderTest.testPositionPeriodicEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 10
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "*HQ,123456789012345,S71,010203,22,10#"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/H02ProtocolEncoderTest.java",
+        "line": 80
+      }
+    }
+  ]
+}

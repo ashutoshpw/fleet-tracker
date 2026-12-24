@@ -1,0 +1,85 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "vnet",
+  "protocolClass": "VnetProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/VnetProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "VnetProtocolDecoder": [
+      "vnet"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "VnetProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "VnetProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "VnetProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240000140029111909062986818303379282604c452e322e30302ea32b020f0000d3552323"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/VnetProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "VnetProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "VnetProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "VnetProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242433001200290615174213211489861061060690070b0001020304700005001e382323"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/VnetProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

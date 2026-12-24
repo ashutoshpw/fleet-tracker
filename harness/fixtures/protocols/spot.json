@@ -1,0 +1,59 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "spot",
+  "protocolClass": "SpotProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SpotProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SpotProtocolDecoder": [
+      "spot"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SpotProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SpotProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SpotProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<messageList xmlns=\"http://v2.shared.globalstar.com\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://v2.shared.globalstar.com http://share.findmespot.com/shared/schema/spotXml-v2.xsd\">\n<header>\n<totalCount>1</totalCount>\n<mode>LIVE</mode>\n</header>\n<message>\n<id>891801957</id>\n<esn>0-3112123</esn>\n<esnName>0-3112123a</esnName>\n<messageType>NEWMOVEMENT</messageType>\n<messageDetail>SPOT Trace has detected that the asset has moved.</messageDetail>\n<timestamp>2017-12-27T13:19:38.000Z</timestamp>\n<timeInGMTSecond>1514380778</timeInGMTSecond>\n<latitude>-1.28781</latitude>\n<longitude>-47.93042</longitude>\n<batteryState>GOOD</batteryState>\n</message>\n</messageList>",
+          "hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d3822207374616e64616c6f6e653d22796573223f3e0a3c6d6573736167654c69737420786d6c6e733d22687474703a2f2f76322e7368617265642e676c6f62616c737461722e636f6d2220786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e636522207873693a736368656d614c6f636174696f6e3d22687474703a2f2f76322e7368617265642e676c6f62616c737461722e636f6d20687474703a2f2f73686172652e66696e646d6573706f742e636f6d2f7368617265642f736368656d612f73706f74586d6c2d76322e787364223e0a3c6865616465723e0a3c746f74616c436f756e743e313c2f746f74616c436f756e743e0a3c6d6f64653e4c4956453c2f6d6f64653e0a3c2f6865616465723e0a3c6d6573736167653e0a3c69643e3839313830313935373c2f69643e0a3c65736e3e302d333131323132333c2f65736e3e0a3c65736e4e616d653e302d33313132313233613c2f65736e4e616d653e0a3c6d657373616765547970653e4e45574d4f56454d454e543c2f6d657373616765547970653e0a3c6d65737361676544657461696c3e53504f542054726163652068617320646574656374656420746861742074686520617373657420686173206d6f7665642e3c2f6d65737361676544657461696c3e0a3c74696d657374616d703e323031372d31322d32375431333a31393a33382e3030305a3c2f74696d657374616d703e0a3c74696d65496e474d545365636f6e643e313531343338303737383c2f74696d65496e474d545365636f6e643e0a3c6c617469747564653e2d312e32383738313c2f6c617469747564653e0a3c6c6f6e6769747564653e2d34372e39333034323c2f6c6f6e6769747564653e0a3c6261747465727953746174653e474f4f443c2f6261747465727953746174653e0a3c2f6d6573736167653e0a3c2f6d6573736167654c6973743e"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SpotProtocolDecoderTest.java",
+        "line": 14
+      }
+    }
+  ]
+}

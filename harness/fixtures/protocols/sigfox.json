@@ -1,0 +1,518 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "sigfox",
+  "protocolClass": "SigfoxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SigfoxProtocolDecoder": [
+      "sigfox"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"device\":\"BFE47E\", \"time\":1590497040, \"data\":\"10297eb01e621122070000be\", \"seqNumber\":8, \"deviceTypeId\":\"5ecb8bfac563d620cc9e6798\", \"ack\":false }",
+          "hex": "7b2022646576696365223a22424645343745222c202274696d65223a313539303439373034302c202264617461223a22313032393765623031653632313132323037303030306265222c20227365714e756d626572223a382c2022646576696365547970654964223a22356563623862666163353633643632306363396536373938222c202261636b223a66616c7365207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"messageType\":\"accelerometer\",\"deviceId\":\"testdev001\",\"snr\":\"1234\",\"rssi\":\"-120.00\",\"station\":\"5678\",\"seqNum\":\"9123\",\"newPosition\":false,\"latitude\":\"null\",\"longitude\":\"null\",\"positionTime\":\"null\",\"moving\":true,\"magChange\":\"true\",\"magStatus\":\"true\",\"temperature\":\"7.5\",\"battery\":\"null\",\"batteryPercentage\":\"null\",\"lastSeen\":\"1582560425\",\"fwVersion\":\"null\",\"dlConfig\":\"null\",\"recievedPayload\":\"cb020051\"}",
+          "hex": "7b226d65737361676554797065223a22616363656c65726f6d65746572222c226465766963654964223a2274657374646576303031222c22736e72223a2231323334222c2272737369223a222d3132302e3030222c2273746174696f6e223a2235363738222c227365714e756d223a2239313233222c226e6577506f736974696f6e223a66616c73652c226c61746974756465223a226e756c6c222c226c6f6e676974756465223a226e756c6c222c22706f736974696f6e54696d65223a226e756c6c222c226d6f76696e67223a747275652c226d61674368616e6765223a2274727565222c226d6167537461747573223a2274727565222c2274656d7065726174757265223a22372e35222c2262617474657279223a226e756c6c222c226261747465727950657263656e74616765223a226e756c6c222c226c6173745365656e223a2231353832353630343235222c22667756657273696f6e223a226e756c6c222c22646c436f6e666967223a226e756c6c222c2272656369657665645061796c6f6164223a226362303230303531227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"messageType\":\"downlinkAcknowledgement\",\"deviceId\":\"testdev002\",\"snr\":\"1234\",\"rssi\":\"-120.00\",\"station\":\"5678\",\"seqNum\":\"9123\",\"newPosition\":false,\"latitude\":\"null\",\"longitude\":\"null\",\"positionTime\":\"null\",\"moving\":false,\"magChange\":\"true\",\"magStatus\":\"true\",\"temperature\":\"8.5\",\"battery\":\"3.6\",\"batteryPercentage\":\"100\",\"lastSeen\":\"1582560425\",\"fwVersion\":\"1.15\",\"dlConfig\":\"808c180202140216\",\"recievedPayload\":\"cf808c180202140216b4010f\"}",
+          "hex": "7b226d65737361676554797065223a22646f776e6c696e6b41636b6e6f776c656467656d656e74222c226465766963654964223a2274657374646576303032222c22736e72223a2231323334222c2272737369223a222d3132302e3030222c2273746174696f6e223a2235363738222c227365714e756d223a2239313233222c226e6577506f736974696f6e223a66616c73652c226c61746974756465223a226e756c6c222c226c6f6e676974756465223a226e756c6c222c22706f736974696f6e54696d65223a226e756c6c222c226d6f76696e67223a66616c73652c226d61674368616e6765223a2274727565222c226d6167537461747573223a2274727565222c2274656d7065726174757265223a22382e35222c2262617474657279223a22332e36222c226261747465727950657263656e74616765223a22313030222c226c6173745365656e223a2231353832353630343235222c22667756657273696f6e223a22312e3135222c22646c436f6e666967223a2238303863313830323032313430323136222c2272656369657665645061796c6f6164223a22636638303863313830323032313430323136623430313066227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"deviceId\":\"3377BC\",\"snr\":\"16.46\",\"rssi\":\"-123.00\",\"station\":\"-123.00\",\"seqNum\":\"3042\",\"newPosition\":true,\"latitude\":51.9189749,\"longitude\":-8.3979322,\"positionTime\":\"1582801850\",\"moving\":false,\"magChange\":false,\"magStatus\":false,\"temperature\":-2,\"battery\":\"null\",\"batteryPercentage\":\"null\",\"lastSeen\":\"1582801850\",\"fwVersion\":\"null\",\"dlConfig\":\"null\",\"recievedPayload\":\"09495a9085f5c94c\"}",
+          "hex": "7b226465766963654964223a22333337374243222c22736e72223a2231362e3436222c2272737369223a222d3132332e3030222c2273746174696f6e223a222d3132332e3030222c227365714e756d223a2233303432222c226e6577506f736974696f6e223a747275652c226c61746974756465223a35312e393138393734392c226c6f6e676974756465223a2d382e333937393332322c22706f736974696f6e54696d65223a2231353832383031383530222c226d6f76696e67223a66616c73652c226d61674368616e6765223a66616c73652c226d6167537461747573223a66616c73652c2274656d7065726174757265223a2d322c2262617474657279223a226e756c6c222c226261747465727950657263656e74616765223a226e756c6c222c226c6173745365656e223a2231353832383031383530222c22667756657273696f6e223a226e756c6c222c22646c436f6e666967223a226e756c6c222c2272656369657665645061796c6f6164223a2230393439356139303835663563393463227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{  \"device\" : \"33827B\",  \"data\" : \"1f03198e63807f08836402ff\",  \"time\" : \"1574346702\",  \"snr\" : \"8.82\",  \"station\" : \"140A\",  \"avgSnr\" : \"11.28\",  \"lat\" : \"52.0\",  \"lng\" : \"-8.0\",  \"rssi\" : \"-141.00\",  \"seqNumber\" : \"3662\"}",
+          "hex": "7b20202264657669636522203a2022333338323742222c2020226461746122203a2022316630333139386536333830376630383833363430326666222c20202274696d6522203a202231353734333436373032222c202022736e7222203a2022382e3832222c20202273746174696f6e22203a202231343041222c202022617667536e7222203a202231312e3238222c2020226c617422203a202235322e30222c2020226c6e6722203a20222d382e30222c2020227273736922203a20222d3134312e3030222c2020227365714e756d62657222203a202233363632227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"device\": \"49F941\", \"location\": {\"lat\":19.48954345634299,\"lng\":-99.09340606338463,\"radius\":1983,\"source\":2,\"status\":1} }",
+          "hex": "7b2022646576696365223a2022343946393431222c20226c6f636174696f6e223a207b226c6174223a31392e34383935343334353633343239392c226c6e67223a2d39392e30393334303630363333383436332c22726164697573223a313938332c22736f75726365223a322c22737461747573223a317d207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"device\": \"40D310\", \"payload\": \"62\", \"time\": 1563043532, \"seqNumber\": 1076 }",
+          "hex": "7b2022646576696365223a2022343044333130222c20227061796c6f6164223a20223632222c202274696d65223a20313536333034333533322c20227365714e756d626572223a2031303736207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "sos",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"device\": \"40D310\", \"payload\": \"20061494480389f956042a\", \"time\": 1563043532, \"seqNumber\": 1076 }",
+          "hex": "7b2022646576696365223a2022343044333130222c20227061796c6f6164223a202232303036313439343438303338396639353630343261222c202274696d65223a20313536333034333533322c20227365714e756d626572223a2031303736207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"device\": \"1CEDCE\", \"payload\": \"2002419b4a91c2c6580e0564\", \"time\": 1559924939, \"seqNumber\": 87 }",
+          "hex": "7b2022646576696365223a2022314345444345222c20227061796c6f6164223a2022323030323431396234613931633263363538306530353634222c202274696d65223a20313535393932343933392c20227365714e756d626572223a203837207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "%7B++%22device%22%3A%222BF839%22%2C++%22time%22%3A1510605882%2C++%22duplicate%22%3Afalse%2C++%22snr%22%3A45.61%2C++%22station%22%3A%2235A9%22%2C++%22data%22%3A%2200bd6475e907398e562d01b9%22%2C++%22avgSnr%22%3A45.16%2C++%22lat%22%3A-38.0%2C++%22lng%22%3A145.0%2C++%22rssi%22%3A-98.00%2C++%22seqNumber%22%3A228+%7D=",
+          "hex": "2537422b2b2532326465766963652532322533412532323242463833392532322532432b2b25323274696d65253232253341313531303630353838322532432b2b2532326475706c696361746525323225334166616c73652532432b2b253232736e7225323225334134352e36312532432b2b25323273746174696f6e253232253341253232333541392532322532432b2b253232646174612532322533412532323030626436343735653930373339386535363264303162392532322532432b2b253232617667536e7225323225334134352e31362532432b2b2532326c61742532322533412d33382e302532432b2b2532326c6e672532322533413134352e302532432b2b253232727373692532322533412d39382e30302532432b2b2532327365714e756d6265722532322533413232382b2537443d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SigfoxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SigfoxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SigfoxProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "config": [
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "string",
+              "value": "Amber"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{ \"deviceId\":\"284019F\", \"timestamp\":\"1707375610\", \"seqNo\":\"42\", \"data\":\"0100b019ffe8645d0019e513\", \"linkQuality\":\"Excellent\", \"operator\":\"SIGFOX_South_Africa_Sqwidnet\", \"country\":\"710\" }",
+          "hex": "7b20226465766963654964223a2232383430313946222c202274696d657374616d70223a2231373037333735363130222c20227365714e6f223a223432222c202264617461223a22303130306230313966666538363435643030313965353133222c20226c696e6b5175616c697479223a22457863656c6c656e74222c20226f70657261746f72223a22534947464f585f536f7574685f4166726963615f53717769646e6574222c2022636f756e747279223a2237313022207d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SigfoxProtocolDecoderTest.java",
+        "line": 57
+      }
+    }
+  ]
+}
