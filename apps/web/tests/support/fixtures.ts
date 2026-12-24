@@ -1,0 +1,111 @@
+import type { Device, FleetEvent, Position, Server, User } from '@/lib/types';
+
+const restrictions = {
+  readonly: false,
+  deviceReadonly: false,
+  limitCommands: false,
+  disableReports: false,
+  fixedEmail: false,
+};
+const mapDefaults = {
+  map: null,
+  latitude: 0,
+  longitude: 0,
+  zoom: 0,
+  coordinateFormat: null,
+  poiLayer: null,
+};
+
+export const server = (changes: Partial<Server> = {}): Server => ({
+  id: 1,
+  attributes: {},
+  ...restrictions,
+  ...mapDefaults,
+  registration: true,
+  bingKey: null,
+  mapUrl: null,
+  overlayUrl: null,
+  forceSettings: false,
+  announcement: null,
+  emailEnabled: true,
+  geocoderEnabled: true,
+  textEnabled: false,
+  storageSpace: null,
+  newServer: false,
+  openIdEnabled: false,
+  openIdForce: false,
+  version: '6.18.1',
+  ...changes,
+});
+
+export const user = (changes: Partial<User> = {}): User => ({
+  id: 1,
+  attributes: { language: 'en' },
+  ...restrictions,
+  ...mapDefaults,
+  name: 'Ada',
+  login: null,
+  email: 'ada@fleet.test',
+  phone: null,
+  administrator: false,
+  disabled: false,
+  expirationTime: null,
+  deviceLimit: -1,
+  userLimit: 0,
+  totpKey: null,
+  temporary: false,
+  ...changes,
+});
+
+export const device = (id: number, changes: Partial<Device> = {}): Device => ({
+  id,
+  attributes: {},
+  groupId: 0,
+  calendarId: 0,
+  name: `Device ${id}`,
+  uniqueId: `unique-${id}`,
+  status: 'online',
+  lastUpdate: null,
+  positionId: 0,
+  phone: null,
+  model: null,
+  contact: null,
+  category: null,
+  disabled: false,
+  expirationTime: null,
+  ...changes,
+});
+
+export const position = (deviceId: number, changes: Partial<Position> = {}): Position => ({
+  id: deviceId * 100,
+  attributes: {},
+  deviceId,
+  protocol: 'osmand',
+  serverTime: '2026-01-02T03:04:05.000+00:00',
+  deviceTime: '2026-01-02T03:04:05.000+00:00',
+  fixTime: '2026-01-02T03:04:05.000+00:00',
+  outdated: false,
+  valid: true,
+  latitude: 28.6,
+  longitude: 77.2,
+  altitude: 200,
+  speed: 10,
+  course: 90,
+  address: null,
+  accuracy: 0,
+  network: null,
+  geofenceIds: null,
+  ...changes,
+});
+
+export const event = (id: number, changes: Partial<FleetEvent> = {}): FleetEvent => ({
+  id,
+  attributes: {},
+  deviceId: 1,
+  type: 'deviceOnline',
+  eventTime: '2026-01-02T03:04:05.000+00:00',
+  positionId: 0,
+  geofenceId: 0,
+  maintenanceId: 0,
+  ...changes,
+});
