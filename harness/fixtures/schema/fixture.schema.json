@@ -1,0 +1,1011 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fleet.w3dev.app/schemas/harness/fixture.schema.json",
+  "title": "Fleet decoder fixture file",
+  "description": "Test vectors extracted from Traccar's protocol tests for one protocol. See harness/fixtures/README.md for semantics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "protocol",
+    "protocolClass",
+    "testFiles",
+    "handlers",
+    "cases"
+  ],
+  "properties": {
+    "source": {
+      "const": "traccar v6.18.1, Apache-2.0"
+    },
+    "protocol": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+$",
+      "description": "Traccar protocol name (BaseProtocol.nameFromClass)."
+    },
+    "protocolClass": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Traccar *Protocol class, null when the handler isn't wired into any protocol pipeline."
+    },
+    "testFiles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "handlers": {
+      "type": "object",
+      "description": "Handler class under test -> every protocol whose pipeline uses it (best match first).",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "jtype": {
+      "enum": [
+        "string",
+        "char",
+        "byte",
+        "short",
+        "int",
+        "long",
+        "float",
+        "double",
+        "boolean",
+        "null"
+      ]
+    },
+    "jvalue": {
+      "description": "A Java value with its static type. Longs outside +-2^53 are decimal strings; non-finite doubles are strings.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/jtype"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        }
+      }
+    },
+    "arg": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/jvalue"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raw"
+          ],
+          "properties": {
+            "raw": {
+              "type": "string",
+              "description": "Java source of an argument that could not be evaluated."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mock"
+          ],
+          "properties": {
+            "mock": {
+              "type": "string",
+              "description": "A Mockito mock of this class."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "localDateTime"
+          ],
+          "properties": {
+            "localDateTime": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "date",
+                "time",
+                "zone"
+              ],
+              "properties": {
+                "date": {
+                  "type": "string",
+                  "pattern": "^(today|\\d{4}-\\d{2}-\\d{2})$"
+                },
+                "time": {
+                  "type": "string",
+                  "pattern": "^\\d{2}:\\d{2}:\\d{2}$"
+                },
+                "zone": {
+                  "const": "systemDefault"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "constant"
+          ],
+          "properties": {
+            "constant": {
+              "type": "string",
+              "pattern": "^[A-Za-z]+\\.[A-Z_0-9]+$",
+              "description": "A JDK or Netty enum/static constant, e.g. ByteOrder.LITTLE_ENDIAN."
+            }
+          }
+        }
+      ]
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^([0-9a-f]{2})*$"
+    },
+    "input": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "hex"
+          ],
+          "properties": {
+            "type": {
+              "const": "binary"
+            },
+            "hex": {
+              "$ref": "#/$defs/hex"
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/input"
+              },
+              "description": "Present for concatenateBuffers(...): the parts, in order."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text"
+          ],
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "description": "Passed to the decoder as a java.lang.String."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "text",
+            "hex"
+          ],
+          "properties": {
+            "type": {
+              "const": "buffer"
+            },
+            "text": {
+              "type": "string"
+            },
+            "hex": {
+              "$ref": "#/$defs/hex",
+              "description": "ISO-8859-1 bytes of text (unmappable code points become 3f)."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "method",
+            "url",
+            "headers",
+            "body"
+          ],
+          "properties": {
+            "type": {
+              "const": "http"
+            },
+            "method": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "items": false,
+                "minItems": 2
+              }
+            },
+            "body": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/input"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "status",
+            "body"
+          ],
+          "properties": {
+            "type": {
+              "const": "httpResponse"
+            },
+            "status": {
+              "type": "integer"
+            },
+            "body": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/input"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "message",
+            "fields"
+          ],
+          "properties": {
+            "type": {
+              "const": "mqtt"
+            },
+            "message": {
+              "enum": [
+                "connect",
+                "publish",
+                "subscribe",
+                "unsubscribe",
+                "disconnect"
+              ]
+            },
+            "fields": {
+              "type": "object",
+              "description": "MqttMessageBuilders setter name -> value (an input for payload, a jvalue otherwise; enum constants like qos are strings).",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/input"
+                  },
+                  {
+                    "$ref": "#/$defs/jvalue"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "command"
+          ],
+          "properties": {
+            "type": {
+              "const": "command"
+            },
+            "command": {
+              "$ref": "#/$defs/command"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "raw"
+          ],
+          "properties": {
+            "type": {
+              "const": "unparsed"
+            },
+            "raw": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attributes"
+      ],
+      "properties": {
+        "deviceId": {
+          "$ref": "#/$defs/jvalue"
+        },
+        "type": {
+          "$ref": "#/$defs/jvalue"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "value"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "keyRef": {
+                "type": "string"
+              },
+              "value": {
+                "$ref": "#/$defs/jvalue"
+              }
+            }
+          }
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "args"
+            ],
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/arg"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "handler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class",
+        "args",
+        "injected"
+      ],
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/arg"
+          }
+        },
+        "injected": {
+          "type": "boolean",
+          "description": "Wrapped in BaseTest.inject(...): config, cache manager, connection manager mocks wired up."
+        },
+        "mock": {
+          "const": true
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mcc": {
+          "type": "integer"
+        },
+        "mnc": {
+          "type": "integer"
+        },
+        "lac": {
+          "type": "integer"
+        },
+        "cid": {
+          "type": "integer"
+        },
+        "signal": {
+          "type": "integer"
+        }
+      }
+    },
+    "wifi": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mac": {
+          "type": "string"
+        },
+        "signal": {
+          "type": "integer"
+        }
+      }
+    },
+    "position": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checks"
+      ],
+      "properties": {
+        "checks": {
+          "enum": [
+            "all",
+            "attributes",
+            "none"
+          ],
+          "description": "ProtocolTest.Checks mode: built-in sanity checks applied before the explicit ones."
+        },
+        "location": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fixTime",
+            "fixTimeMs",
+            "valid",
+            "latitude",
+            "longitude"
+          ],
+          "properties": {
+            "fixTime": {
+              "type": "string"
+            },
+            "fixTimeMs": {
+              "type": "number"
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          }
+        },
+        "deviceTime": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "time",
+            "timeMs"
+          ],
+          "properties": {
+            "time": {
+              "type": "string"
+            },
+            "timeMs": {
+              "type": "number"
+            }
+          }
+        },
+        "outdated": {
+          "type": "boolean"
+        },
+        "speed": {
+          "type": "number",
+          "description": "knots, delta 0.00001"
+        },
+        "course": {
+          "type": "number"
+        },
+        "altitude": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "key",
+              "value",
+              "type"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "keyRef": {
+                "type": "string",
+                "description": "Java expression the key came from, e.g. Position.KEY_POWER."
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "type": {
+                "$ref": "#/$defs/jtype"
+              }
+            }
+          }
+        },
+        "network": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "cells",
+            "wifi"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "match",
+                "equals"
+              ]
+            },
+            "cells": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cell"
+              }
+            },
+            "wifi": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/wifi"
+              }
+            }
+          }
+        }
+      }
+    },
+    "unparsed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "what",
+        "raw",
+        "line"
+      ],
+      "properties": {
+        "what": {
+          "type": "string"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "index",
+        "kind",
+        "verify",
+        "test",
+        "handler",
+        "input",
+        "expect",
+        "source"
+      ],
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "decoder",
+            "frame",
+            "encoder",
+            "frameEncoder"
+          ]
+        },
+        "verify": {
+          "enum": [
+            "null",
+            "position",
+            "positions",
+            "frame",
+            "encode",
+            "frameEncode"
+          ]
+        },
+        "test": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "method"
+          ],
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "method": {
+              "type": "string"
+            },
+            "disabled": {
+              "const": true
+            },
+            "assumptions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "handler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "class",
+            "args",
+            "injected",
+            "session",
+            "step"
+          ],
+          "properties": {
+            "class": {
+              "type": "string"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arg"
+              }
+            },
+            "injected": {
+              "type": "boolean",
+              "description": "Wrapped in BaseTest.inject(...): config, cache manager, connection manager mocks wired up."
+            },
+            "mock": {
+              "const": true
+            },
+            "session": {
+              "type": "string",
+              "description": "Cases sharing a session must run in step order on one handler instance."
+            },
+            "step": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "pipeline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/handler"
+          }
+        },
+        "config": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "method",
+              "args"
+            ],
+            "properties": {
+              "method": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/arg"
+                }
+              },
+              "handler": {
+                "type": "string",
+                "description": "Class of the pipeline handler the setter was called on (pipelines only)."
+              }
+            }
+          }
+        },
+        "stubs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "method",
+              "args",
+              "returns"
+            ],
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/arg"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "matcher"
+                      ],
+                      "properties": {
+                        "matcher": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "returns": {
+                "$ref": "#/$defs/arg"
+              }
+            }
+          }
+        },
+        "input": {
+          "$ref": "#/$defs/input"
+        },
+        "expect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "positions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/position"
+              }
+            },
+            "frames": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/input"
+              }
+            },
+            "messages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/input"
+              }
+            }
+          }
+        },
+        "unparsed": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/unparsed"
+          },
+          "minItems": 1
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "file",
+            "line"
+          ],
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "line": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "decoder"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "verify": {
+                "enum": [
+                  "null",
+                  "position",
+                  "positions"
+                ]
+              },
+              "expect": {
+                "type": "object",
+                "required": [
+                  "positions"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "frame"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "verify": {
+                "const": "frame"
+              },
+              "expect": {
+                "type": "object",
+                "required": [
+                  "frames"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "encoder"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "verify": {
+                "const": "encode"
+              },
+              "input": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "const": "command"
+                  }
+                }
+              },
+              "expect": {
+                "type": "object",
+                "required": [
+                  "messages"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "frameEncoder"
+              }
+            }
+          },
+          "then": {
+            "type": "object",
+            "properties": {
+              "verify": {
+                "const": "frameEncode"
+              },
+              "expect": {
+                "type": "object",
+                "required": [
+                  "frames"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

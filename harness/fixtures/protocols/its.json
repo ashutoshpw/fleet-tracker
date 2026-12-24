@@ -1,0 +1,1673 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "its",
+  "protocolClass": "ItsProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/ItsProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "ItsFrameDecoder": [
+      "its"
+    ],
+    "ItsProtocolDecoder": [
+      "its"
+    ],
+    "ItsProtocolEncoder": []
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242c2c3836383732383033373731373434312c312e3444335f4149533134305f312e302c56455253494f4e312e302c32382e3633333731372c4e2c37372e3232323730322c45242c43502c41544c2c312e3444335f4149533134305f312e302c49462c30382c4c2c3836383732383033373731373434312c2c312c31373034323031392c3133313830392c32382e3633333731352c4e2c37372e3232323730322c452c302e302c342e30302c302c3231312e302c312e312c362e362c496465612c302c312c31322e362c332e392c302c4f2c31322c3430342c31312c3430612c3564332c326464642c3430612c30392c3438622c3430612c30362c3564342c3430612c30352c6165392c3430612c30352c303131312c30302c3236303831342c662a"
+      },
+      "expect": {
+        "count": 2,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242c2c3836383732383033373731373434312c312e3444335f4149533134305f312e302c56455253494f4e312e302c32382e3633333731372c4e2c37372e3232323730322c45"
+          },
+          {
+            "type": "binary",
+            "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c49462c30382c4c2c3836383732383033373731373434312c2c312c31373034323031392c3133313830392c32382e3633333731352c4e2c37372e3232323730322c452c302e302c342e30302c302c3231312e302c312e312c362e362c496465612c302c312c31322e362c332e392c302c4f2c31322c3430342c31312c3430612c3564332c326464642c3430612c30392c3438622c3430612c30362c3564342c3430612c30352c6165392c3430612c30352c303131312c30302c3236303831342c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "244865616465722c69547269616e676c65312c4b41303147313233342c3836343439353033343433343631302c315f333654303242303136344d4149535f362c4149533134302c302e3030303030302c4e2c302e3030303030302c452a35450d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "244865616465722c69547269616e676c65312c4b41303147313233342c3836343439353033343433343631302c315f333654303242303136344d4149535f362c4149533134302c302e3030303030302c4e2c302e3030303030302c452a3545"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c50432c31322c4c2c3836383732383033373731373434312c2c312c31363034323031392c3037333432372c32382e3633333533352c4e2c37372e3232323733332c452c302e302c3333392e30302c302c302e302c312e302c302e372c216465612c302c312c31332e372c332e392c302c4f2c32312c3430342c20342c38382c616433352c616437622c38382c32322c636661612c38382c31362c363666392c38382c31342c336632632c64372c31332c303131312c30302c3236303731312c3a2a2c4f2c532c2b393138373433393530333938"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c50432c31322c4c2c3836383732383033373731373434312c2c312c31363034323031392c3037333432372c32382e3633333533352c4e2c37372e3232323733332c452c302e302c3333392e30302c302c302e302c312e302c302e372c216465612c302c312c31332e372c332e392c302c4f2c32312c3430342c20342c38382c616433352c616437622c38382c32322c636661612c38382c31362c363666392c38382c31342c336632632c64372c31332c303131312c30302c3236303731312c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c45412c31302c482c3836383732383033373731373434312c2c312c32393033323031392c3232353931332c32382e3533343031362c4e2c37372e3236383933362c452c302e302c34382e30302c302c302e302c312e322c302e372c216465612c302c312c31322e362c332e392c312c4f2c32322c3430342c20342c3161612c346230622c643433642c3161612c31352c643433622c3161612c31352c346230632c3161612c31342c346136322c3161612c31322c303131312c30302c3232313333322cbc2a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c45412c31302c482c3836383732383033373731373434312c2c312c32393033323031392c3232353931332c32382e3533343031362c4e2c37372e3236383933362c452c302e302c34382e30302c302c302e302c312e322c302e372c216465612c302c312c31322e362c332e392c312c4f2c32322c3430342c20342c3161612c346230622c643433642c3161612c31352c643433622c3161612c31352c346230632c3161612c31342c346136322c3161612c31322c303131312c30302c3232313333322c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c45412c31302c482c3836383732383033373731373434312c2c312c32393033323031392c3232353931332c32382e3533343031362c4e2c37372e3236383933362c452c302e302c34382e30302c302c302e302c312e322c302e372c216465612c302c312c31322e362c332e392c312c4f2c32322c3430342c20342c3161612c346230622c643433642c3161612c31352c643433622c3161612c31352c346230632c3161612c31342c346136322c3161612c31322c303131312c30302c3232313333322c2a2a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "242c43502c41544c2c312e3444335f4149533134305f312e302c45412c31302c482c3836383732383033373731373434312c2c312c32393033323031392c3232353931332c32382e3533343031362c4e2c37372e3236383933362c452c302e302c34382e30302c302c302e302c312e322c302e372c216465612c302c312c31322e362c332e392c312c4f2c32322c3430342c20342c3161612c346230622c643433642c3161612c31352c643433622c3161612c31352c346230632c3161612c31342c346136322c3161612c31322c303131312c30302c3232313333322c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ItsFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ItsFrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "244e524d2c524f41445250412c312e394149532c4e522c30312c4c2c3836393836373033363031353636392c2c312c30383034323031392c3230303530362c32362e39303634353636372c4e2c37352e37383936323333332c452c302e302c3238302e37342c31342c3437312e322c302e38302c302e36302c566f6461666f6e65202d2052616a61737468616e2c302c312c31322e392c342e322c302c4f2c32302c3430342c36302c303746352c333939462c31302c303746352c324434372c31302c303746352c333941312c31302c303746352c324136452c30382c303746352c333536382c303030302c30302c3030333838342c39364434463730312a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "244e524d2c524f41445250412c312e394149532c4e522c30312c4c2c3836393836373033363031353636392c2c312c30383034323031392c3230303530362c32362e39303634353636372c4e2c37352e37383936323333332c452c302e302c3238302e37342c31342c3437312e322c302e38302c302e36302c566f6461666f6e65202d2052616a61737468616e2c302c312c31322e392c342e322c302c4f2c32302c3430342c36302c303746352c333939462c31302c303746352c324434372c31302c303746352c333941312c31302c303746352c324136452c30382c303746352c333536382c303030302c30302c3030333838342c3936443446373031"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsFrameDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$,LGN,MARK,000000000,358980100077446,V0.0.1,AIS140,19.804487,N,75.225876,E,*"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$LGN,,869867037009679,3.2AIH,9.99546000,N,76.35886167,E"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "$,NRM,MARK,V0.0.1,NR,01,L,358980100040246,000000000,1,10032021,073239,25.932051,N,71.509872,E,0.6,1.40,13,211.2,1.4,0.7,IDEA,0,1,0.1,3.7,0,N,20,404,60,A5F,FD3F,A5F,6F88,29,A5F,5855,18,A5F,6F87,18,A5F,FD41,14,0000,00,0.1,0,000027,0,0,0,4E9C,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "$,C,CTPL,4.0.0,NR,01,L,869247045166383,NA00000000,1,12032020,144453,30.452524,N,077.610351,E,1.4,34.8,14,384.19,1.8,0.8,IDEA P,1,1,14.2,4.17,0,C,22,404,82,0FB1,3B26,516B,0FB1,18,3B25,0FB1,15,5169,0FB1,14,3B27,0FB1,13,0000,00,8083,194.9,0B,*,IP=106.67.5.173"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "odometer",
+                "keyRef": "Position.KEY_ODOMETER",
+                "value": 194900,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "$,EPB,SEM,868997031721531,NM,14072020112020,A,28.359959,N,076.927566,E,260.93,0.1,0.0,G,NA00000000,N.A0000000,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "$,EPB,EMR,868997031721531,NM,14072020111520,A,28.359959,N,076.927553,E,261.41,0.1,0.0,G,NA00000000,N.A0000000,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "$RLP,N.A,2.1.3,NR,01,L,861359032310722,N.A,14072020,180150,1,29.949376,N,078.060980,E,0.0,119.3,11,310.6,1.84,0.92,VODAFONE I,0,1,23.9,4.01,0,C,24,404,56,1b1,B6F1,0001,00,31024,1.5,00.0,0.63,-0.28,0.76,15,38,5A,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "$RLP,N.A,2.1.3,NR,01,L,861359032295600,N.A,14072020,180212,1,29.949271,N,078.061241,E,15.0,25.30,9,288.2,1.44,1.10,VODAFONE I,0,1,24.0,3.99,0,C,15,404,56,1b1,B6F1,0001,00,18646,29.2,00.0,-0.46,0.33,-0.81,161,153,4B,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "$RLP,N.A,2.1.1,NR,01,L,869867030158879,N.A,14042020,204826,1,28.593055,N,076.970035,E,0.6,313.4,16,169.0,0.99,0.64,VODAFONE I,0,1,24.8,4.19,0,C,18,404,11,415,A20A,a20b,415,0,d1db,413,0,43f1,413,0,43ef,413,0,0001,00,150689,1076.9,20,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "$NRM,ROADRPA,3.5AIS,NR,01,L,869867036940288,,1,04012020,094901,23.18731933,N,77.45079633,E,0.0,0.00,13,545.6,1.10,0.60,Idea Cellular Ltd,0,1,13.2,4.1,0,C,31,404,78,62E1,5799,29,62E1,579B,23,62E1,52EB,22,62E1,52EA,21,62E1,2FF1,0100,00,0,0,001926,8252.226,-,-,-,-,5_5_5_5_0,171B56E1*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "text",
+        "text": "$NMP,TRAXSMART,1.7.7,NR,1,L,862818043908237,0000,0,04012020,104208,28.6183987,N,77.3888474,E,001.0,000.00,00,000.0,0.0,0.0,Idea P,0,1,13.3,4.0,0,C,22,404,30,0089,2793,x,x,x,x,x,x,x,x,x,x,x,x,0002,00,000591,00.4,00.4,0,(0,0,0)*FC"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "text",
+        "text": "$NRM,,3.2AIH,NR,01,L,869867037003854,,1,02122019,074801,9.99553167,N,76.35911000,E,0.0,125.73,18,103.7,0.10,0.10,CellOne Kerala,0,1,13.1,4.2,0,C,19,404,72,08FE,0940,13,08FE,093E,11,08FE,7DA7,07,08FE,093F,07,08FE,7DA6,0100,00,0,0,003372,6897.214,,,,,5_5_3_5_0,B74BBD72*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "text",
+        "text": "$,ID01,SAT,1.0.0,NR,1,L,868345034056903,DL3CAB1021,1,27052019,040234,28.359895,N,76.927879,E,0.0,285.6,12,254.9,1.4,0.7,IDEA,1,1,12.6,3.8,0,25,404,04,0138,0927,4ECD,0138,41,1C2B,0138,37,D77A,0138,34,D843,0138,33,0000,00,0.03,0.00,000091,A3,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "text",
+        "text": "$NMP,GPSBOX,1.6.8,NR,H,868997035844834,0000,1,220519,035419,28.6291409,N,77.3928299,E,015.2,157.40,07,197.86,2.1,1.0,airtel,1,1,13.3,4.1,0,O,31,404,10,0099,79b4,(-57,0099,334c,x,x,x,x,x,x,x,x,x),0012,00,000348,2,08.4,00.3,(0,0,0),CD*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "text",
+        "text": "$RLP,N.A,2.0.2,NR,01,L,869867030181814,N.A,28022019,180155,1,28.688226,N,076.993570,E,0.0,80.26,17,201.0,0.89,0.60,VODAFONE I,0,1,25.0,4.20,0,C,14,404,11,415,F34A,51f7,415,13,840b,415,8,a3f7,0c2,5,ef77,415,5,0001,00,17888,47,*"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 68
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "text",
+        "text": "$TEL123,Teltonika,03.18.16,NR,1,L,352093085223096,KA09X6945,1,24122018,055749,12.303873,N,76.690697,E,0.0,349.00,10,795.0,0.50,0.40,Airtel,0,1,14.6,4.1,0,,28,404,45,625A,116E,29,28DF,03A3,28,9A5C,0923,26,116F,625A,25,2A51,03A3,0010,00,000042,0.1,0.1,0,()*7B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "adc2",
+                "keyRef": "Position.PREFIX_ADC + 2",
+                "value": 0.1,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 72
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,iTriangle,1_37T02B0164MAIS,BR,6,L,861693034634154,KA01I2000,1,09112017,160702,12.976593,N,77.549782,E,25.1,344,15,911.0,1.04,0.68,Airtel,1,1,11.8,3.8,1,C,24,404,45,61b4,9ad9,31,9adb,61b4,35,ffff,0000,33,ffff,0000,31,ffff,0000,0001,00,000014,0.0,0.1,4,()*1E"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "text",
+        "text": "$EPB,EMR,869867036066035,NM,03042019,192008,V,000.00000000,N,000.00000000,E,0000000000.0,0000.0,00.000,G,,0,404,22,ECFB,36EF*226F7BD1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "sos",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "text",
+        "text": "$,CP,ATL,1.4D3_AIS140_1.0,EA,10,H,868728037717441,,1,31032019,140054,28.533699,N,77.269020,E,0.0,188.00,14,76.0,1.3,0.0,Idea,0,1,12.7,3.9,1,O,22,404,11,69,979c,fc1,69,18,fbf,69,15,e36e,69,14,ba2f,3ff,13,0111,00,249404,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "text",
+        "text": "$NRM,ROADRPA,1.8AIS,EA,01,L,869867036341099,,1,11032019,231048,19.25166667,N,73.04615167,E,0.0,230.21,17,12.8,0.80,0.80,airtel,0,1,13.5,4.2,0,O,22,404,90,0CC9,EBC8,19,0CC9,8992,16,0CC9,AB49,15,0CC9,AB44,14,0CC9,F03C,0000,00,002080,C9FBBF99"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "text",
+        "text": "$NRM,ROADRPA,1.7AIS,NR,01,L,869867036345389,,1,25022019,051716,25.12891000,N,75.85587833,E,7.6,350.00,14,284.8,1.00,1.00,AIRTEL,1,1,28.0,4.2,0,C,13,404,70,4E3B,3C84,11,4E3B,39B8,08,4E3B,3965,07,4E3B,48B5,07,4E3B,3C85,0000,00,000551,71978C6B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "text",
+        "text": "$,03,XYZ123,0.0.1,TA,16,L,869867035297185,MH12AB1234,1,20,02,2019,10,59,13,023.482630,N,086.399673,E,000.1,015.19,21,212.3,01.12,00.58,NOSERV,0,1,00.0,4.6,1,C,11,404,75,082a,db3a,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,01,000013,01dbd51f,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "text",
+        "text": "$NRM,ROADRPA,1.7AIS,NR,01,L,869867036345389,,1,25022019,051716,25.12891000,N,75.85587833,E,7.6,350.00,14,284.8,1.00,1.00,AIRTEL,1,1,28.0,4.2,0,C,13,404,70,4E3B,3C84,11,4E3B,39B8,08,4E3B,3965,07,4E3B,48B5,07,4E3B,3C85,0000,00,000551,71978C6B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 100
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "text",
+        "text": "$,1,CHVTS,CHVTS1.0,DT,16,L,861359039868243,861359039868243,1,05022019,071225,19.965062,N,73.736088,E,0,050,03,0632,6.67,6.75,Idea Cel,1,1,23.96,4.0,0,W,28,404,004,4e2b,49e,4e2bea86727ab3d6704e2bea7714e2be9d72,0000,00,001133,232"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 104
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "text",
+        "text": "$,04,XYZ123,0.0.1,TA,16,L,861359034100626,MH12AB1234,1,12,11,2018,08,53,08,018.489645,N,073.855972,E,000.0,220.04,12,593.0,01.13,00.75,AIRTEL,1,1,00.0,4.1,1,C,18,404,90,0c23,781a,5169,0c23,-093,0000,0000,0000,0000,0000,0000,0000,0000,0000,1000,01,000006,f906c65c,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 108
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "text",
+        "text": "$,A,MFR,7.0,NR,01,L,869026034780985,PJ09BU1234,1,12112018,121953,12.756974,N,077.800025,E,000.0,318.03,15,794.0,001.3,000.7,TAMIL NAD,0,1,13.08,04.13,0,O,22,404,80,0919,71C1,0919,7168,19,0919,71c3,17,0919,71c2,11,0919,7167,09,0011,00,000173,D8,000000.00,,,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 112
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "text",
+        "text": "$,04,XYZ123,0.0.1,TA,16,L,861359034100626,MH12AB1234,1,14,10,2018,04,50,52,018.489624,N,073.855980,E,000.0,039.86,13,584.1,01.11,00.75,AIRTEL,1,1,00.0,4.1,1,C,15,404,90,0c23,781a,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,0000,1000,01,000005,13b75499,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 116
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "text",
+        "text": "$,01,XYZ123,0.0.1,861359034137271,MH12AB1234,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 120
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "text",
+        "text": "$,02,XYZ123,0.0.1,861359034137271,100,30,00.0,00005,00600,1000,01,00.1,00.0,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 123
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "text",
+        "text": "$,EPB,EMR,861359034100626,SP,00,00,0000,00,00,00,V,000.000000,N,000.000000,E,000.0,000.0,000.00,N,MH12AB1234,0000000000000,d34679e1,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 126
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "text",
+        "text": "$,03,XYZ123,0.0.1,TA,16,L,861359034137271,MH12AB1234,0,00,00,0000,00,00,00,000.000000,N,000.000000,E,000.0,000.00,00,000.0,00.00,00.00,IDEAIN,1,1,00.0,4.0,1,O,16,404,22,2797,11b7,11b9,2797,-087,11b8,2797,-093,11b4,2797,-106,0000,0000,0000,1000,01,000032,8173e058,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 130
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "text",
+        "text": "$,04,XYZ123,0.0.1,BR,06,L,861359034137271,MH12AB1234,0,00,00,0000,00,00,00,000.000000,N,000.000000,E,000.0,000.00,00,000.0,00.00,00.00,IDEAIN,1,1,00.0,3.8,1,O,17,404,22,2797,11b7,11b9,2797,-093,11b8,2797,-098,0000,0000,0000,0000,0000,0000,1000,00,000006,abd26284,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 134
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,nliven,EMR,861693034634154,NM,09112017155133,A,12.976495,N,77.549713,E,906.0,0.0,23,G,KA01I2000,+919844098440*4B"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 138
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "text",
+        "text": "$EPB,iTriangle1,EMR,864495034445822,SP,03082018110730,A,22.829292,N,75.935806,E,543.0,0.0,0,G,KA01G1234,+9164061023*13"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 141
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,iTriangle,1_37T02B0164MAIS_2,NR,1,L,864495034490141,KA01I2000,1,19042018,102926,22.846401,N,75.948952,E,0.0,311,5,578.0,3.80,3.67,AirTel,0,1,12.5,4.3,1,C,14,404,93,0456,16db,29,ebd8,0458,28,3843,18ab,25,072e,18ab,22,35da,0458,0000,00,031181,0.0,0.0,0,()*34"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 144
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,nliven,1_37T02B0164MAIS,BR,6,L,861693034634154,KA01I2000,1,09112017,160702,12.976593,N,77.549782,E,25.1,344,15,911.0,1.04,0.68,Airtel,1,1,11.8,3.8,1,C,24,404,45,61b4,9ad9,31,9adb,61b4,35,ffff,0000,33,ffff,0000,31,ffff,0000,0001,00,000014,0.0,0.1,4,()*1E"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 148
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,iTriangle,1_37T02B0164MAIS_2,NR,1,L,864495034490141,KA01I2000,1,31032018,122247,22.845999,N,75.949005,E,0.0,44,16,545.0,1.19,0.65,AirTel,1,1,12.0,4.3,0,C,13,404,93,0456,16db,27,16dd,0456,22,3843,18ab,19,ebd8,0458,14,072c,18ab,0101,00,003735,0.0,0.0,0,()*48"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 152
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ItsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ItsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "text",
+        "text": "$Header,nliven,KA01I2000,861693034634154,1_37T02B0164MAIS,AIS140,12.976545,N,77.549759,E*50"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolDecoderTest.java",
+        "line": 156
+      }
+    },
+    {
+      "index": 44,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "ItsProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "ItsProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ItsProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "@SET#RLP,OP1,"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ItsProtocolEncoderTest.java",
+        "line": 18
+      }
+    }
+  ]
+}

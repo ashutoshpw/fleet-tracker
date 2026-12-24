@@ -1,0 +1,369 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "arknavx8",
+  "protocolClass": "ArknavX8Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ArknavX8ProtocolDecoder": [
+      "arknavx8"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "351856045213782,241111"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "1G,181213092101,A,0347.0756N,09842.7435E,0.0,183,1.1,11008000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "2G,181213092101,08,4084.0,00.04,04.01,000396255.0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "2R,090214235955,00,,00.04,03.76,001892024.9"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "351856040005407,240101"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "1R,110509053244,A,2457.9141N,12126.3321E,220.0,315,10.0,00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "2R,110509053244,837493,,998372,,,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "1G,110509053245,A,2457.9141N,12126.3192E,3.1,35,2.0,00000001"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "1G,110509053246,A,2457.9121N,12126.3415E,2.0,288,1.7,00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArknavX8ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArknavX8ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArknavX8ProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "1M,110509053247,A,2457.9118N,12126.3522E,1.0,55,2.2,00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArknavX8ProtocolDecoderTest.java",
+        "line": 45
+      }
+    }
+  ]
+}

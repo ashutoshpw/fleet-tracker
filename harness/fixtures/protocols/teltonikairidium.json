@@ -1,0 +1,158 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "teltonikairidium",
+  "protocolClass": "TeltonikaIridiumProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TeltonikaIridiumProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TeltonikaIridiumProtocolDecoder": [
+      "teltonikairidium"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TeltonikaIridiumProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TeltonikaIridiumProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TeltonikaIridiumProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01003e01001c2004206633303035333430363734363731383000000600006abbec9503000b011389a062e12b0000000402000e6ab47e4739a4609bddf40000ffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-09-24T01:35:03.000Z",
+              "fixTimeMs": 1790213703000,
+              "valid": false,
+              "latitude": 19.593994,
+              "longitude": -98.940806
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TeltonikaIridiumProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TeltonikaIridiumProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TeltonikaIridiumProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TeltonikaIridiumProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01003e01001c20102bba33303035333430363734363731383000002b00006abbf87703000b01138a1162d8570000000302000e6abbf7bf39a45a9bddf70000ffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-09-29T17:39:11.000Z",
+              "fixTimeMs": 1790703551000,
+              "valid": false,
+              "latitude": 19.594026,
+              "longitude": -98.940935
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TeltonikaIridiumProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "TeltonikaIridiumProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TeltonikaIridiumProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TeltonikaIridiumProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01004c01001cf99dd263333030323334303634303730383330000018000059282dbc03000b0036a2b8193d120000000302001c59282ba391f5abcdbfdd0180000059282ba891f5abcdbfdd01800000"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-05-26T13:20:35.000Z",
+              "fixTimeMs": 1495804835000,
+              "valid": true,
+              "latitude": 54.667602,
+              "longitude": 25.255757
+            }
+          },
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "in1",
+                "keyRef": "Position.PREFIX_IN + 1",
+                "value": true,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TeltonikaIridiumProtocolDecoderTest.java",
+        "line": 22
+      }
+    }
+  ]
+}

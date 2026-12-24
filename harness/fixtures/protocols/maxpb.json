@@ -1,0 +1,122 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "maxpb",
+  "protocolClass": "MaxPbProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MaxPbFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/MaxPbProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "MaxPbFrameDecoder": [
+      "maxpb"
+    ],
+    "MaxPbProtocolDecoder": [
+      "maxpb"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "MaxPbFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MaxPbFrameDecoder",
+        "args": [],
+        "injected": false,
+        "session": "MaxPbFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "55aa55aa1100b0f3020000000880d0a54c10f9b7cfaf02"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "55aa55aa1100b0f3020000000880d0a54c10f9b7cfaf02"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MaxPbFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MaxPbProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MaxPbProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MaxPbProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "55aa55aa1100b0f3020000000880d0a54c10f9b7cfaf02"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MaxPbProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MaxPbProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MaxPbProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MaxPbProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "55aa55aaa800eee7010000000880d0a54c10df9cbc9f0f22940108b6b706107f18dfd6b4c7052215080010011d388a16f4253827cee528cb09300838002a131003180a280b301a381c40861e48015002582a3210080112060801200138011a04080218023a2b0a1b080110ad731802200028af1e3000380148f7fa0150f41f5884d404120608011000200d1a0408001000421b0a0c0800100018002002288ad22e1205080010a8241a0408001000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MaxPbProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

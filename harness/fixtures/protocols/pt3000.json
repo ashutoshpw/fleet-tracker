@@ -1,0 +1,96 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pt3000",
+  "protocolClass": "Pt3000Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Pt3000ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Pt3000ProtocolDecoder": [
+      "pt3000"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt3000ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt3000ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt3000ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "%356939010012099,$GPRMC,124945.752,A,4436.6245,N,01054.4634,E,0.11,358.52,060408,,,A,+393334347445,N028d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2008-04-06T12:49:45.000Z",
+              "fixTimeMs": 1207486185000,
+              "valid": true,
+              "latitude": 44.61041,
+              "longitude": 10.90772
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt3000ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt3000ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt3000ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt3000ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "%356939010014433,$GPRMC,172821.000,A,4019.5147,N,00919.1160,E,0.00,,010613,,,A,+393998525043,N098d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt3000ProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "cguard",
+  "protocolClass": "CguardProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "CguardProtocolDecoder": [
+      "cguard"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "IDRO:354868050655283"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:190225 144543:55.776505:37.729000:0:10:0:0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:190225 144543:CSQ1:64:NSQ1:0:NSQ2:1:BAT1:100"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:190225 142653:CSQ1:80:NSQ1:0:NSQ2:1:BAT1:3.53"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:170409 031456:56.808553:60.595476:0:NAN:0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:170409 031456:CSQ1:64:NSQ1:17:PWR1:0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:161007 122043:55.812730:37.733689:3.62:NAN:244.05:143.4"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:161007 122044:55.812732:37.733670:3.97:NAN:260.95:143.9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:161007 122044:CSQ1:77:NSQ1:18:BAT1:100"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:160711 044023:54.342907:48.582590:0:NAN:0:110.1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:160711 044023:54.342907:-148.582590:0:NAN:0:110.1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160711 044023:CSQ1:48:NSQ1:7:NSQ2:1:BAT1:98:PWR1:11.7:CLG1:NAN"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160711 044524:CSQ1:61:NSQ1:18:BAT1:98:PWR1:11.7:CLG1:NAN"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "text",
+        "text": "VERSION:3.3"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:160420 101902:55.799425:37.674033:0.94:NAN:213.59:156.6"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 67
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160628 081024:CSQ1:32:NSQ1:10:BAT1:100"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 71
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160628 081033:NSQ2:0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 75
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "text",
+        "text": "NV:160630 151537:55.799913:37.674267:0.7:NAN:10.21:174.9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 79
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160630 153316:BAT1:76"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 83
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "text",
+        "text": "BC:160630 153543:NSQ2:0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 87
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "CguardProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "CguardProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "CguardProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "text",
+        "text": "PING"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/CguardProtocolDecoderTest.java",
+        "line": 91
+      }
+    }
+  ]
+}

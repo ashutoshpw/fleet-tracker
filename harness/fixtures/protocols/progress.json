@@ -1,0 +1,48 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "progress",
+  "protocolClass": "ProgressProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ProgressProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ProgressProtocolDecoder": [
+      "progress"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ProgressProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ProgressProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ProgressProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "020037000100000003003131310f003335343836383035313339303036320f00323530303136333832383531353535010000000100000000000000e6bb97b6"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ProgressProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

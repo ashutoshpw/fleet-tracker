@@ -1,0 +1,85 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "navigil",
+  "protocolClass": "NavigilProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NavigilProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "NavigilProtocolDecoder": [
+      "navigil"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "NavigilProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NavigilProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavigilProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01004300040020000000f60203080200e7cd0f510c0000003b00000000000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavigilProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NavigilProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NavigilProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NavigilProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0100b3000f0024000000f4a803080200ca0c1151ef8885f0b82e6d130400c00403000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NavigilProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

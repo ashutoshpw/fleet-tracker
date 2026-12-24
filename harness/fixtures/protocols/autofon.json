@@ -1,0 +1,269 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "autofon",
+  "protocolClass": "AutoFonProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "AutoFonProtocolDecoder": [
+      "autofon"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "10556103592310314825728f"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "02080000251848470afa010262daa690013aa4046da83745f8812560df010001126a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "111e00000000000000000100007101010b0c020302010b0c0005a053ffffffff02010b0c00276047ffffffff1f5600fa000176f218c7850c0b0b0c203a033dbd46035783ef009e00320014ffff45"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "41035151305289931441139602662095148807"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "41032125656985547543619173484002123481"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "023e00001e004d411efa01772f185285009c48041f1e366c2961380f26b10b00911c"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2010-01-27T04:00:08.000Z",
+              "fixTimeMs": 1264564808000,
+              "valid": true,
+              "latitude": 54.73838,
+              "longitude": 56.10343
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AutoFonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AutoFonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AutoFonProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "023e00001e004d411efa01772f185285009c48041f1e366c2961380f26b10b00911c"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AutoFonProtocolDecoderTest.java",
+        "line": 38
+      }
+    }
+  ]
+}

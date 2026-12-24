@@ -1,0 +1,159 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "robotrack",
+  "protocolClass": "RoboTrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RoboTrackFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/RoboTrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RoboTrackFrameDecoder": [
+      "robotrack"
+    ],
+    "RoboTrackProtocolDecoder": [
+      "robotrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "RoboTrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RoboTrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "RoboTrackFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00524f424f545241434b00000000000000383638323034303032323533343136313233343536373839303132312e313261000000312e353761000000312e3030000000003e"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "00524f424f545241434b00000000000000383638323034303032323533343136313233343536373839303132312e313261000000312e353761000000312e3030000000003e"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RoboTrackFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RoboTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RoboTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RoboTrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00524f424f545241434b00000000000000383638323034303032323533343136313233343536373839303132312e313261000000312e353761000000312e3030000000003e"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RoboTrackProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RoboTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RoboTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RoboTrackProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "03e020bb5a034409034862120210a9e105000000000000b9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RoboTrackProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RoboTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RoboTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RoboTrackProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "03f120bb5a30460903426312021798e105000000000000cd"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RoboTrackProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

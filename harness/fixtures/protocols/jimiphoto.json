@@ -1,0 +1,64 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "jimiphoto",
+  "protocolClass": "JimiPhotoProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/JimiPhotoProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "JimiPhotoProtocolDecoder": [
+      "jimiphoto"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "JimiPhotoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "JimiPhotoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "JimiPhotoProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/upload",
+        "headers": [
+          [
+            "Content-Type",
+            "multipart/form-data; boundary=boundary"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "--boundary\r\nContent-Disposition: form-data; name=\"file\"; filename=\"ALDW_20260610_203521_CH1_001_000000.jpg\"\r\nContent-Type: image/jpeg\r\n\r\nÿØÿàfakejpeg\r\n--boundary\r\nContent-Disposition: form-data; name=\"filename\"\r\n\r\nALDW_20260610_203521_CH1_001_000000.jpg\r\n--boundary\r\nContent-Disposition: form-data; name=\"timestamp\"\r\n\r\n1781089614000\r\n--boundary\r\nContent-Disposition: form-data; name=\"sign\"\r\n\r\nunverified\r\n--boundary\r\nContent-Disposition: form-data; name=\"callbackBody\"\r\n\r\n{\"businessType\":\"eventAttachment\",\"imei\":\"865478070305877\",\"camera\":1,\"alarmTime\":1781089614,\"lat\":\"-27.263320\",\"lng\":\"153.037503\",\"localFileName\":\"865478070305877_30333035383737260610203521030500_1_00.jpg\",\"mimeType\":\"image/jpeg\",\"eventType\":null,\"videoBeginTime\":null,\"videoEndTime\":null,\"timezone\":\"GMT+10:00\",\"instructionId\":\"30333035383737260610203521030500\"}\r\n--boundary--\r\n",
+          "hex": "2d2d626f756e646172790d0a436f6e74656e742d446973706f736974696f6e3a20666f726d2d646174613b206e616d653d2266696c65223b2066696c656e616d653d22414c44575f32303236303631305f3230333532315f4348315f3030315f3030303030302e6a7067220d0a436f6e74656e742d547970653a20696d6167652f6a7065670d0a0d0affd8ffe066616b656a7065670d0a2d2d626f756e646172790d0a436f6e74656e742d446973706f736974696f6e3a20666f726d2d646174613b206e616d653d2266696c656e616d65220d0a0d0a414c44575f32303236303631305f3230333532315f4348315f3030315f3030303030302e6a70670d0a2d2d626f756e646172790d0a436f6e74656e742d446973706f736974696f6e3a20666f726d2d646174613b206e616d653d2274696d657374616d70220d0a0d0a313738313038393631343030300d0a2d2d626f756e646172790d0a436f6e74656e742d446973706f736974696f6e3a20666f726d2d646174613b206e616d653d227369676e220d0a0d0a756e76657269666965640d0a2d2d626f756e646172790d0a436f6e74656e742d446973706f736974696f6e3a20666f726d2d646174613b206e616d653d2263616c6c6261636b426f6479220d0a0d0a7b22627573696e65737354797065223a226576656e744174746163686d656e74222c22696d6569223a22383635343738303730333035383737222c2263616d657261223a312c22616c61726d54696d65223a313738313038393631342c226c6174223a222d32372e323633333230222c226c6e67223a223135332e303337353033222c226c6f63616c46696c654e616d65223a223836353437383037303330353837375f33303333333033353338333733373236303631303230333532313033303530305f315f30302e6a7067222c226d696d6554797065223a22696d6167652f6a706567222c226576656e7454797065223a6e756c6c2c22766964656f426567696e54696d65223a6e756c6c2c22766964656f456e6454696d65223a6e756c6c2c2274696d657a6f6e65223a22474d542b31303a3030222c22696e737472756374696f6e4964223a223330333333303335333833373337323630363130323033353231303330353030227d0d0a2d2d626f756e646172792d2d0d0a"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/JimiPhotoProtocolDecoderTest.java",
+        "line": 40
+      }
+    }
+  ]
+}
