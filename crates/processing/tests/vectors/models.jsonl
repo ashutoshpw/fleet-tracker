@@ -1,0 +1,23 @@
+{"class":"Device","json":{"id":0,"attributes":{},"groupId":0,"calendarId":0,"name":null,"uniqueId":null,"status":"offline","lastUpdate":null,"positionId":0,"phone":null,"model":null,"contact":null,"category":null,"disabled":false,"expirationTime":null}}
+{"class":"DeviceAccumulators","json":{"deviceId":0,"totalDistance":null,"hours":null}}
+{"class":"Group","json":{"id":0,"attributes":{},"groupId":0,"name":null}}
+{"class":"Geofence","json":{"id":0,"attributes":{},"calendarId":0,"name":null,"description":null,"area":null}}
+{"class":"Attribute","json":{"id":0,"description":null,"attribute":null,"expression":null,"type":null,"priority":0}}
+{"class":"Maintenance","json":{"id":0,"attributes":{},"name":null,"type":null,"start":0.0,"period":0.0}}
+{"class":"Driver","json":{"id":0,"attributes":{},"name":null,"uniqueId":null}}
+{"class":"Calendar","json":{"id":0,"attributes":{},"name":null,"data":null}}
+{"class":"Server","json":{"id":0,"attributes":{},"registration":false,"readonly":false,"deviceReadonly":false,"map":null,"bingKey":null,"mapUrl":null,"overlayUrl":null,"latitude":0.0,"longitude":0.0,"zoom":0,"forceSettings":false,"coordinateFormat":null,"limitCommands":false,"disableReports":false,"fixedEmail":false,"poiLayer":null,"announcement":null,"emailEnabled":false,"geocoderEnabled":false,"textEnabled":false,"storageSpace":null,"newServer":false,"openIdEnabled":false,"openIdForce":false,"version":"6.18.1"}}
+{"class":"User","json":{"id":0,"attributes":{},"name":null,"login":null,"email":null,"phone":null,"readonly":false,"administrator":false,"map":null,"latitude":0.0,"longitude":0.0,"zoom":0,"coordinateFormat":null,"disabled":false,"expirationTime":null,"deviceLimit":0,"userLimit":0,"deviceReadonly":false,"limitCommands":false,"disableReports":false,"fixedEmail":false,"poiLayer":null,"totpKey":null,"temporary":false,"password":null}}
+{"class":"Notification","json":{"id":0,"attributes":{},"description":null,"calendarId":0,"always":false,"type":null,"commandId":0,"notificators":null}}
+{"class":"Order","json":{"id":0,"attributes":{},"uniqueId":null,"description":null,"fromAddress":null,"toAddress":null}}
+{"class":"Report","json":{"id":0,"attributes":{},"calendarId":0,"type":null,"description":null}}
+{"class":"QueuedCommand","json":{"id":0,"attributes":{},"deviceId":0,"type":null,"textChannel":false}}
+{"class":"Event","json":{"id":3,"attributes":{"alarm":"sos"},"deviceId":5,"type":"alarm","eventTime":"2024-01-01T12:00:00.000+00:00","positionId":0,"geofenceId":7,"maintenanceId":0}}
+{"class":"Device","json":{"id":1,"attributes":{"speedLimit":50.5},"groupId":2,"calendarId":4,"name":"Car","uniqueId":"123","status":"online","lastUpdate":"2024-01-01T12:00:00.000+00:00","positionId":9,"phone":"5","model":"M","contact":"C","category":"car","disabled":true,"expirationTime":"2024-01-01T12:00:00.000+00:00"}}
+{"class":"User","json":{"id":1,"attributes":{"timezone":"Asia/Tokyo"},"name":" Name ","login":"","email":"a@b.c","phone":null,"readonly":false,"administrator":true,"map":"osm","latitude":1.5,"longitude":0.0,"zoom":7,"coordinateFormat":null,"disabled":false,"expirationTime":"2024-01-01T12:00:00.000+00:00","deviceLimit":5,"userLimit":-1,"deviceReadonly":false,"limitCommands":false,"disableReports":false,"fixedEmail":false,"poiLayer":null,"totpKey":"KEY","temporary":true,"password":null}}
+{"class":"Geofence","json":{"id":2,"attributes":{"polylineDistance":30},"calendarId":3,"name":"Home","description":"d","area":"CIRCLE (55.75414 37.6204, 100)"}}
+{"class":"Calendar","json":{"id":4,"attributes":{},"name":"Work","data":"QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KRU5EOlZDQUxFTkRBUg=="}}
+{"class":"Notification","json":{"id":6,"attributes":{"alarms":"sos,general"},"description":"n","calendarId":4,"always":true,"type":"alarm","commandId":8,"notificators":"web,mail"}}
+{"class":"QueuedCommand","json":{"id":0,"attributes":{"data":"x"},"deviceId":5,"type":"custom","textChannel":true}}
+{"class":"Attribute","json":{"id":1,"description":"d","attribute":"speed","expression":"1","type":"number","priority":-3}}
+{"class":"Maintenance","json":{"id":1,"attributes":{},"name":"Oil","type":"totalDistance","start":1000.0,"period":500.5}}

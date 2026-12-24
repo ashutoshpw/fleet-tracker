@@ -8,4 +8,8 @@ repository.workspace = true
 
 [dependencies]
 fleet-core.workspace = true
-anyhow.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false }
+fancy-regex = "0.16"
+indexmap = "2"
+num-bigint = "0.4"

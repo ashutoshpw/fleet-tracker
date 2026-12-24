@@ -1,0 +1,4254 @@
+{
+  "geocoders" : [ {
+    "name" : "google",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 31.776797,
+    "longitude" : 35.211489,
+    "response" : {
+      "results" : [ {
+        "formatted_address" : "1 Ibn Shaprut St, Jerusalem, Israel",
+        "address_components" : [ {
+          "long_name" : "1",
+          "short_name" : "1",
+          "types" : [ "street_number" ]
+        }, {
+          "long_name" : "Ibn Shaprut Street",
+          "short_name" : "Ibn Shaprut St",
+          "types" : [ "route" ]
+        }, {
+          "long_name" : "Rehavia",
+          "short_name" : "Rehavia",
+          "types" : [ "neighborhood", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "locality", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "administrative_area_level_2", "political" ]
+        }, {
+          "long_name" : "Jerusalem District",
+          "short_name" : "Jerusalem District",
+          "types" : [ "political", "administrative_area_level_1" ]
+        }, {
+          "long_name" : "Israel",
+          "short_name" : "IL",
+          "types" : [ "country", "political" ]
+        }, {
+          "long_name" : "9242301",
+          "short_name" : "9242301",
+          "types" : [ "postal_code" ]
+        } ]
+      } ],
+      "status" : "OK"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.googleapis.com/maps/api/geocode/json?latlng=31.776797,35.211489",
+        "headers" : { }
+      },
+      "address" : "1 Ibn Shaprut St, Jerusalem, Jerusalem District, IL"
+    }
+  }, {
+    "name" : "google with key, language and format",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "he",
+      "geocoder.format" : "%f | %p | %d | %u",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 31.776797,
+    "longitude" : 35.211489,
+    "response" : {
+      "results" : [ {
+        "formatted_address" : "1 Ibn Shaprut St, Jerusalem, Israel",
+        "address_components" : [ {
+          "long_name" : "1",
+          "short_name" : "1",
+          "types" : [ "street_number" ]
+        }, {
+          "long_name" : "Ibn Shaprut Street",
+          "short_name" : "Ibn Shaprut St",
+          "types" : [ "route" ]
+        }, {
+          "long_name" : "Rehavia",
+          "short_name" : "Rehavia",
+          "types" : [ "neighborhood", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "locality", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "administrative_area_level_2", "political" ]
+        }, {
+          "long_name" : "Jerusalem District",
+          "short_name" : "Jerusalem District",
+          "types" : [ "political", "administrative_area_level_1" ]
+        }, {
+          "long_name" : "Israel",
+          "short_name" : "IL",
+          "types" : [ "country", "political" ]
+        }, {
+          "long_name" : "9242301",
+          "short_name" : "9242301",
+          "types" : [ "postal_code" ]
+        } ]
+      } ],
+      "status" : "OK"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.googleapis.com/maps/api/geocode/json?latlng=31.776797,35.211489&key=K1&language=he",
+        "headers" : { }
+      },
+      "address" : "1 Ibn Shaprut St, Jerusalem, Israel | 9242301 | Jerusalem |"
+    }
+  }, {
+    "name" : "google with its own address",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.url" : "https://maps.example.com/json?latlng=%f,%f&x=1",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 31.776797,
+    "longitude" : 35.211489,
+    "response" : {
+      "results" : [ {
+        "formatted_address" : "1 Ibn Shaprut St, Jerusalem, Israel",
+        "address_components" : [ {
+          "long_name" : "1",
+          "short_name" : "1",
+          "types" : [ "street_number" ]
+        }, {
+          "long_name" : "Ibn Shaprut Street",
+          "short_name" : "Ibn Shaprut St",
+          "types" : [ "route" ]
+        }, {
+          "long_name" : "Rehavia",
+          "short_name" : "Rehavia",
+          "types" : [ "neighborhood", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "locality", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "administrative_area_level_2", "political" ]
+        }, {
+          "long_name" : "Jerusalem District",
+          "short_name" : "Jerusalem District",
+          "types" : [ "political", "administrative_area_level_1" ]
+        }, {
+          "long_name" : "Israel",
+          "short_name" : "IL",
+          "types" : [ "country", "political" ]
+        }, {
+          "long_name" : "9242301",
+          "short_name" : "9242301",
+          "types" : [ "postal_code" ]
+        } ]
+      } ],
+      "status" : "OK"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.example.com/json?latlng=31.776797,35.211489&x=1&key=K1",
+        "headers" : { }
+      },
+      "address" : "1 Ibn Shaprut St, Jerusalem, Jerusalem District, IL"
+    }
+  }, {
+    "name" : "google with swapped arguments",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.url" : "https://maps.example.com/json?at=%2$f,%1$f&pct=%%20",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 31.776797,
+    "longitude" : 35.211489,
+    "response" : {
+      "results" : [ {
+        "formatted_address" : "1 Ibn Shaprut St, Jerusalem, Israel",
+        "address_components" : [ {
+          "long_name" : "1",
+          "short_name" : "1",
+          "types" : [ "street_number" ]
+        }, {
+          "long_name" : "Ibn Shaprut Street",
+          "short_name" : "Ibn Shaprut St",
+          "types" : [ "route" ]
+        }, {
+          "long_name" : "Rehavia",
+          "short_name" : "Rehavia",
+          "types" : [ "neighborhood", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "locality", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "administrative_area_level_2", "political" ]
+        }, {
+          "long_name" : "Jerusalem District",
+          "short_name" : "Jerusalem District",
+          "types" : [ "political", "administrative_area_level_1" ]
+        }, {
+          "long_name" : "Israel",
+          "short_name" : "IL",
+          "types" : [ "country", "political" ]
+        }, {
+          "long_name" : "9242301",
+          "short_name" : "9242301",
+          "types" : [ "postal_code" ]
+        } ]
+      } ],
+      "status" : "OK"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.example.com/json?at=35.211489,31.776797&pct=%20",
+        "headers" : { }
+      },
+      "address" : "1 Ibn Shaprut St, Jerusalem, Jerusalem District, IL"
+    }
+  }, {
+    "name" : "google refuses",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "error_message" : "You must use an API key.",
+      "results" : [ ],
+      "status" : "REQUEST_DENIED"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.googleapis.com/maps/api/geocode/json?latlng=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "unknown type falls back to google",
+    "config" : {
+      "geocoder.type" : "nonsense",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 31.776797,
+    "longitude" : 35.211489,
+    "response" : {
+      "results" : [ {
+        "formatted_address" : "1 Ibn Shaprut St, Jerusalem, Israel",
+        "address_components" : [ {
+          "long_name" : "1",
+          "short_name" : "1",
+          "types" : [ "street_number" ]
+        }, {
+          "long_name" : "Ibn Shaprut Street",
+          "short_name" : "Ibn Shaprut St",
+          "types" : [ "route" ]
+        }, {
+          "long_name" : "Rehavia",
+          "short_name" : "Rehavia",
+          "types" : [ "neighborhood", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "locality", "political" ]
+        }, {
+          "long_name" : "Jerusalem",
+          "short_name" : "Jerusalem",
+          "types" : [ "administrative_area_level_2", "political" ]
+        }, {
+          "long_name" : "Jerusalem District",
+          "short_name" : "Jerusalem District",
+          "types" : [ "political", "administrative_area_level_1" ]
+        }, {
+          "long_name" : "Israel",
+          "short_name" : "IL",
+          "types" : [ "country", "political" ]
+        }, {
+          "long_name" : "9242301",
+          "short_name" : "9242301",
+          "types" : [ "postal_code" ]
+        } ]
+      } ],
+      "status" : "OK"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.googleapis.com/maps/api/geocode/json?latlng=31.776797,35.211489&key=K1",
+        "headers" : { }
+      },
+      "address" : "1 Ibn Shaprut St, Jerusalem, Jerusalem District, IL"
+    }
+  }, {
+    "name" : "server error",
+    "config" : {
+      "geocoder.type" : "google",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "error_message" : "oops"
+    },
+    "status" : 500,
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://maps.googleapis.com/maps/api/geocode/json?latlng=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "nominatim",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "nominatim with every option",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.url" : "https://nominatim.example.com/reverse",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "de",
+      "geocoder.format" : "%f / %h / %r / %u / %t / %d / %s / %c / %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.example.com/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1&key=K1&accept-language=de",
+        "headers" : { }
+      },
+      "address" : "35, West 9th Street, Greenwich Village, New York, 10011, United States / 35 / West 9th Street / Manhattan / NYC / New York County / New York / US / 10011"
+    }
+  }, {
+    "name" : "nominatim village and region",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.format" : "%t, %d, %c",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 36.4618,
+    "longitude" : 25.3753,
+    "response" : {
+      "address" : {
+        "village" : "Oia",
+        "town" : "Thira",
+        "region" : "South Aegean",
+        "country_code" : "gr"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=36.461800&lon=25.375300&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "Oia, South Aegean, GR"
+    }
+  }, {
+    "name" : "nominatim finds nothing",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 0.0,
+    "longitude" : 0.0,
+    "response" : {
+      "error" : "Unable to geocode"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=0.000000&lon=0.000000&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "locationiq",
+    "config" : {
+      "geocoder.type" : "locationiq",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://us1.locationiq.com/v1/reverse.php?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1&key=K1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "locationiq is the default",
+    "config" : {
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://us1.locationiq.com/v1/reverse.php?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1&key=K1&accept-language=en",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "locationiq in europe",
+    "config" : {
+      "geocoder.type" : "locationiq",
+      "geocoder.url" : "https://eu1.locationiq.com/v1/reverse.php",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://eu1.locationiq.com/v1/reverse.php?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1&key=K1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "gisgraphy",
+    "config" : {
+      "geocoder.type" : "gisgraphy",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.853,
+    "longitude" : 2.34,
+    "response" : {
+      "numFound" : 1,
+      "QTime" : 4,
+      "result" : [ {
+        "streetName" : "Rue du Jardinet",
+        "city" : "Paris",
+        "state" : "Île-de-France",
+        "countryCode" : "FR",
+        "formatedFull" : "Rue du Jardinet, Paris (75006)",
+        "lat" : 48.85,
+        "lng" : 2.34
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://services.gisgraphy.com/reversegeocoding/search?format=json&lat=48.853000&lng=2.340000&from=1&to=1",
+        "headers" : { }
+      },
+      "address" : "Rue du Jardinet, Paris, Île-de-France, FR"
+    }
+  }, {
+    "name" : "gisgraphy elsewhere",
+    "config" : {
+      "geocoder.type" : "gisgraphy",
+      "geocoder.url" : "https://gis.example.com/search",
+      "geocoder.format" : "%f",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.853,
+    "longitude" : 2.34,
+    "response" : {
+      "numFound" : 1,
+      "QTime" : 4,
+      "result" : [ {
+        "streetName" : "Rue du Jardinet",
+        "city" : "Paris",
+        "state" : "Île-de-France",
+        "countryCode" : "FR",
+        "formatedFull" : "Rue du Jardinet, Paris (75006)",
+        "lat" : 48.85,
+        "lng" : 2.34
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://gis.example.com/search?format=json&lat=48.853000&lng=2.340000&from=1&to=1",
+        "headers" : { }
+      },
+      "address" : "Rue du Jardinet, Paris (75006)"
+    }
+  }, {
+    "name" : "mapquest",
+    "config" : {
+      "geocoder.type" : "mapquest",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%r, %t, %d, %s, %c %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "info" : {
+        "statuscode" : 0
+      },
+      "results" : [ {
+        "locations" : [ {
+          "street" : "35 W 9th St",
+          "adminArea6" : "Greenwich Village",
+          "adminArea5" : "New York",
+          "adminArea4" : "New York County",
+          "adminArea3" : "NY",
+          "adminArea1" : "us",
+          "postalCode" : "10011-8901"
+        } ]
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://www.mapquestapi.com/geocoding/v1/reverse?key=K1&location=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : "35 W 9th St, New York, New York County, NY, US 10011-8901"
+    }
+  }, {
+    "name" : "mapquest elsewhere",
+    "config" : {
+      "geocoder.type" : "mapquest",
+      "geocoder.key" : "K1",
+      "geocoder.url" : "https://open.mapquestapi.com/geocoding/v1/reverse",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "info" : {
+        "statuscode" : 0
+      },
+      "results" : [ {
+        "locations" : [ {
+          "street" : "35 W 9th St",
+          "adminArea6" : "Greenwich Village",
+          "adminArea5" : "New York",
+          "adminArea4" : "New York County",
+          "adminArea3" : "NY",
+          "adminArea1" : "us",
+          "postalCode" : "10011-8901"
+        } ]
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://open.mapquestapi.com/geocoding/v1/reverse?key=K1&location=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : "35 W 9th St, New York, NY, US"
+    }
+  }, {
+    "name" : "opencage",
+    "config" : {
+      "geocoder.type" : "opencage",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "results" : [ {
+        "formatted" : "Charleston Road, Arcadia, CA 91007, United States of America",
+        "components" : {
+          "building" : "Town Hall",
+          "house_number" : 604,
+          "road" : "Charleston Road",
+          "suburb" : "South Arcadia",
+          "city" : "Los Angeles",
+          "city_district" : "Arcadia",
+          "county" : "Los Angeles County",
+          "state" : "California",
+          "country_code" : "us",
+          "postcode" : "91007"
+        }
+      } ],
+      "status" : {
+        "code" : 200,
+        "message" : "OK"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.opencagedata.com/geocode/v1/json?q=34.116302,-118.051519&no_annotations=1&key=K1",
+        "headers" : { }
+      },
+      "address" : "604 Charleston Road, Arcadia, California, US"
+    }
+  }, {
+    "name" : "opencage with every option",
+    "config" : {
+      "geocoder.type" : "opencage",
+      "geocoder.url" : "http://api.opencagedata.com/geocode/v1",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%f; %h; %u; %d; %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "results" : [ {
+        "formatted" : "Charleston Road, Arcadia, CA 91007, United States of America",
+        "components" : {
+          "building" : "Town Hall",
+          "house_number" : 604,
+          "road" : "Charleston Road",
+          "suburb" : "South Arcadia",
+          "city" : "Los Angeles",
+          "city_district" : "Arcadia",
+          "county" : "Los Angeles County",
+          "state" : "California",
+          "country_code" : "us",
+          "postcode" : "91007"
+        }
+      } ],
+      "status" : {
+        "code" : 200,
+        "message" : "OK"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://api.opencagedata.com/geocode/v1/json?q=34.116302,-118.051519&no_annotations=1&key=K1&language=en",
+        "headers" : { }
+      },
+      "address" : "Charleston Road, Arcadia, CA 91007, United States of America; 604; South Arcadia; Los Angeles County; 91007"
+    }
+  }, {
+    "name" : "opencage building only",
+    "config" : {
+      "geocoder.type" : "opencage",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "results" : [ {
+        "components" : {
+          "building" : "Town Hall",
+          "state" : "California",
+          "country_code" : "us"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.opencagedata.com/geocode/v1/json?q=34.116302,-118.051519&no_annotations=1&key=K1",
+        "headers" : { }
+      },
+      "address" : "Town Hall, California, US"
+    }
+  }, {
+    "name" : "bingmaps",
+    "config" : {
+      "geocoder.type" : "bingmaps",
+      "geocoder.url" : "https://dev.virtualearth.net/REST/v1",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f; %r, %t, %d, %s, %c, %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "resourceSets" : [ {
+        "estimatedTotal" : 1,
+        "resources" : [ {
+          "address" : {
+            "addressLine" : "35 W 9th St",
+            "adminDistrict" : "NY",
+            "adminDistrict2" : "New York Co.",
+            "countryRegion" : "United States",
+            "countryRegionIso2" : "us",
+            "formattedAddress" : "35 W 9th St, New York, NY 10011",
+            "locality" : "New York",
+            "postalCode" : "10011"
+          }
+        } ]
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://dev.virtualearth.net/REST/v1/Locations/40.733781,-73.997440?key=K1&include=ciso2",
+        "headers" : { }
+      },
+      "address" : "35 W 9th St, New York, NY 10011; 35 W 9th St, New York, New York Co., NY, US, 10011"
+    }
+  }, {
+    "name" : "factual",
+    "config" : {
+      "geocoder.type" : "factual",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h %r, %t, %d, %s, %c, %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "response" : {
+        "data" : {
+          "street_number" : {
+            "name" : "35"
+          },
+          "street_name" : {
+            "name" : "W 9th St"
+          },
+          "locality" : {
+            "name" : "New York"
+          },
+          "county" : {
+            "name" : "New York"
+          },
+          "region" : {
+            "name" : "NY"
+          },
+          "country" : {
+            "name" : "us"
+          },
+          "postcode" : {
+            "name" : "10011"
+          }
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.factual.com/geotag?latitude=40.733781&longitude=-73.997440&KEY=K1",
+        "headers" : { }
+      },
+      "address" : "35 W 9th St, New York, New York, NY, us, 10011"
+    }
+  }, {
+    "name" : "factual elsewhere",
+    "config" : {
+      "geocoder.type" : "factual",
+      "geocoder.url" : "https://factual.example.com/geotag",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "response" : {
+        "data" : {
+          "locality" : {
+            "name" : "New York"
+          },
+          "country" : {
+            "name" : "us"
+          }
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://factual.example.com/geotag?latitude=40.733781&longitude=-73.997440&KEY=K1",
+        "headers" : { }
+      },
+      "address" : "New York, us"
+    }
+  }, {
+    "name" : "geocodefarm",
+    "config" : {
+      "geocoder.type" : "geocodefarm",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "RESULTS" : {
+        "result" : {
+          "0" : {
+            "house_number" : "604",
+            "street_name" : "Estrella Ave",
+            "locality" : "Arcadia",
+            "admin_2" : "Los Angeles",
+            "admin_1" : "CA",
+            "country" : "United States",
+            "postal_code" : "91007",
+            "formatted_address" : "604 Estrella Ave, Arcadia, CA 91007, United States"
+          }
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.geocode.farm/reverse/?lat=34.116302&lon=-118.051519",
+        "headers" : { }
+      },
+      "address" : "604 Estrella Ave, Arcadia, CA, United States"
+    }
+  }, {
+    "name" : "geocodefarm with key and language",
+    "config" : {
+      "geocoder.type" : "geocodefarm",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%f %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "RESULTS" : {
+        "result" : {
+          "0" : {
+            "house_number" : "604",
+            "street_name" : "Estrella Ave",
+            "locality" : "Arcadia",
+            "admin_2" : "Los Angeles",
+            "admin_1" : "CA",
+            "country" : "United States",
+            "postal_code" : "91007",
+            "formatted_address" : "604 Estrella Ave, Arcadia, CA 91007, United States"
+          }
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.geocode.farm/reverse/?lat=34.116302&lon=-118.051519&key=K1&lang=en",
+        "headers" : { }
+      },
+      "address" : "604 Estrella Ave, Arcadia, CA 91007, United States 91007"
+    }
+  }, {
+    "name" : "geocodexyz",
+    "config" : {
+      "geocoder.type" : "geocodexyz",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "stnumber" : "605",
+      "staddress" : "ESTRELLA AVE",
+      "city" : "ARCADIA",
+      "region" : "California United States of America",
+      "prov" : "US",
+      "postal" : "91007",
+      "latt" : "34.11",
+      "longt" : "-118.05",
+      "confidence" : "0.9"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://geocode.xyz/34.116302,-118.051519?geoit=JSON",
+        "headers" : { }
+      },
+      "address" : "605 ESTRELLA AVE, ARCADIA, California United States of America, US"
+    }
+  }, {
+    "name" : "geocodexyz with key",
+    "config" : {
+      "geocoder.type" : "geocodexyz",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 34.116302,
+    "longitude" : -118.051519,
+    "response" : {
+      "stnumber" : "605",
+      "staddress" : "ESTRELLA AVE",
+      "city" : "ARCADIA",
+      "region" : "California United States of America",
+      "prov" : "US",
+      "postal" : "91007",
+      "latt" : "34.11",
+      "longt" : "-118.05",
+      "confidence" : "0.9"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://geocode.xyz/34.116302,-118.051519?geoit=JSON&key=K1",
+        "headers" : { }
+      },
+      "address" : "91007"
+    }
+  }, {
+    "name" : "geocodexyz throttled",
+    "config" : {
+      "geocoder.type" : "geocodexyz",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "success" : false,
+      "error" : {
+        "code" : "006",
+        "message" : "Request Throttled."
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://geocode.xyz/40.733781,-73.997440?geoit=JSON",
+        "headers" : { }
+      },
+      "address" : ""
+    }
+  }, {
+    "name" : "ban",
+    "config" : {
+      "geocoder.type" : "ban",
+      "geocoder.url" : "https://ignored.example.com",
+      "geocoder.key" : "ignored",
+      "geocoder.language" : "fr",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.8575,
+    "longitude" : 2.2944,
+    "response" : {
+      "type" : "FeatureCollection",
+      "features" : [ {
+        "type" : "Feature",
+        "geometry" : {
+          "type" : "Point",
+          "coordinates" : [ 2.2946, 48.8581 ]
+        },
+        "properties" : {
+          "label" : "8 Avenue Gustave Eiffel 75007 Paris",
+          "housenumber" : "8",
+          "street" : "Avenue Gustave Eiffel",
+          "city" : "Paris",
+          "district" : "Paris 7e Arrondissement",
+          "postcode" : "75007"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://data.geopf.fr/geocodage/reverse?lat=48.857500&lon=2.294400",
+        "headers" : { }
+      },
+      "address" : "8 Avenue Gustave Eiffel, Paris, FR"
+    }
+  }, {
+    "name" : "ban finds nothing",
+    "config" : {
+      "geocoder.type" : "ban",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.8575,
+    "longitude" : 2.2944,
+    "response" : {
+      "type" : "FeatureCollection",
+      "features" : [ ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://data.geopf.fr/geocodage/reverse?lat=48.857500&lon=2.294400",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "geocodejson",
+    "config" : {
+      "geocoder.type" : "geocodejson",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "features" : [ {
+        "properties" : {
+          "housenumber" : "35",
+          "street" : "West 9th Street",
+          "city" : "New York",
+          "district" : "Manhattan",
+          "state" : "New York",
+          "countrycode" : "us",
+          "postcode" : "10011",
+          "osm_id" : 1,
+          "extent" : [ 1, 2 ]
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://photon.komoot.io/reverse?lat=40.733781&lon=-73.997440",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, New York, New York, US"
+    }
+  }, {
+    "name" : "geocodejson with every option",
+    "config" : {
+      "geocoder.type" : "geocodejson",
+      "geocoder.url" : "https://photon.example.com/reverse",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%h %r, %d, %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "features" : [ {
+        "properties" : {
+          "housenumber" : "35",
+          "street" : "West 9th Street",
+          "city" : "New York",
+          "district" : "Manhattan",
+          "state" : "New York",
+          "countrycode" : "us",
+          "postcode" : "10011",
+          "osm_id" : 1,
+          "extent" : [ 1, 2 ]
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://photon.example.com/reverse?lat=40.733781&lon=-73.997440&key=K1&lang=en",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, Manhattan, 10011"
+    }
+  }, {
+    "name" : "here",
+    "config" : {
+      "geocoder.type" : "here",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.8575,
+    "longitude" : 2.2944,
+    "response" : {
+      "items" : [ {
+        "title" : "1 Tour Eiffel",
+        "address" : {
+          "label" : "1 Tour Eiffel, 75007 Paris, France",
+          "countryCode" : "FRA",
+          "countryName" : "France",
+          "state" : "Île-de-France",
+          "city" : "Paris",
+          "district" : "7e Arrondissement",
+          "street" : "Tour Eiffel",
+          "postalCode" : "75007",
+          "houseNumber" : "1"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://revgeocode.search.hereapi.com/v1/revgeocode?types=address&limit=1&at=48.857500,2.294400&apiKey=K1",
+        "headers" : { }
+      },
+      "address" : "1 Tour Eiffel, Paris, Île-de-France, FRA"
+    }
+  }, {
+    "name" : "here with every option",
+    "config" : {
+      "geocoder.type" : "here",
+      "geocoder.url" : "https://here.example.com/v1/revgeocode",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "fr",
+      "geocoder.format" : "%f %d %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.8575,
+    "longitude" : 2.2944,
+    "response" : {
+      "items" : [ {
+        "title" : "1 Tour Eiffel",
+        "address" : {
+          "label" : "1 Tour Eiffel, 75007 Paris, France",
+          "countryCode" : "FRA",
+          "countryName" : "France",
+          "state" : "Île-de-France",
+          "city" : "Paris",
+          "district" : "7e Arrondissement",
+          "street" : "Tour Eiffel",
+          "postalCode" : "75007",
+          "houseNumber" : "1"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://here.example.com/v1/revgeocode?types=address&limit=1&at=48.857500,2.294400&apiKey=K1&lang=fr",
+        "headers" : { }
+      },
+      "address" : "1 Tour Eiffel, 75007 Paris, France 7e Arrondissement 75007"
+    }
+  }, {
+    "name" : "here finds nothing",
+    "config" : {
+      "geocoder.type" : "here",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 48.8575,
+    "longitude" : 2.2944,
+    "response" : {
+      "items" : [ ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://revgeocode.search.hereapi.com/v1/revgeocode?types=address&limit=1&at=48.857500,2.294400&apiKey=K1",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "mapmyindia",
+    "config" : {
+      "geocoder.type" : "mapmyindia",
+      "geocoder.url" : "https://apis.mapmyindia.com/advancedmaps/v1",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 28.6129602407977,
+    "longitude" : 77.2294557094574,
+    "response" : {
+      "responseCode" : 200,
+      "results" : [ {
+        "houseNumber" : "",
+        "house_number" : "",
+        "house_name" : "India Gate",
+        "poi" : "India Gate",
+        "street" : "Rajpath",
+        "subSubLocality" : "",
+        "subLocality" : "",
+        "locality" : "",
+        "sublocality" : "",
+        "subsublocality" : "India Gate Lawns",
+        "village" : "New Delhi Village",
+        "district" : "New Delhi District",
+        "subDistrict" : "Chanakya Puri",
+        "city" : "",
+        "state" : "Delhi",
+        "pincode" : "110001",
+        "formatted_address" : "New Delhi, Delhi. 1 m from India Gate pin-110001 (India)"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.mapmyindia.com/advancedmaps/v1/K1/rev_geocode?lat=28.612960&lng=77.229456",
+        "headers" : { }
+      },
+      "address" : "New Delhi, Delhi. 1 m from India Gate pin-110001 (India)"
+    }
+  }, {
+    "name" : "mapmyindia fallbacks",
+    "config" : {
+      "geocoder.type" : "mapmyindia",
+      "geocoder.url" : "https://apis.mapmyindia.com/advancedmaps/v1",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h, %r, %u, %t, %d, %s, %p, %c",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 28.6129602407977,
+    "longitude" : 77.2294557094574,
+    "response" : {
+      "responseCode" : 200,
+      "results" : [ {
+        "houseNumber" : "",
+        "house_number" : "",
+        "house_name" : "India Gate",
+        "poi" : "India Gate",
+        "street" : "Rajpath",
+        "subSubLocality" : "",
+        "subLocality" : "",
+        "locality" : "",
+        "sublocality" : "",
+        "subsublocality" : "India Gate Lawns",
+        "village" : "New Delhi Village",
+        "district" : "New Delhi District",
+        "subDistrict" : "Chanakya Puri",
+        "city" : "",
+        "state" : "Delhi",
+        "pincode" : "110001",
+        "formatted_address" : "New Delhi, Delhi. 1 m from India Gate pin-110001 (India)"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.mapmyindia.com/advancedmaps/v1/K1/rev_geocode?lat=28.612960&lng=77.229456",
+        "headers" : { }
+      },
+      "address" : "India Gate, Rajpath, India Gate Lawns, New Delhi Village, New Delhi District, Delhi, 110001"
+    }
+  }, {
+    "name" : "mapmyindia first choices",
+    "config" : {
+      "geocoder.type" : "mapmyindia",
+      "geocoder.url" : "https://apis.mapmyindia.com/advancedmaps/v1",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h, %r, %u, %t, %d",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 28.6129602407977,
+    "longitude" : 77.2294557094574,
+    "response" : {
+      "results" : [ {
+        "house_number" : "12",
+        "house_name" : "x",
+        "locality" : "Rohini",
+        "sublocality" : "y",
+        "city" : "Delhi",
+        "village" : "z",
+        "subDistrict" : "Narela"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.mapmyindia.com/advancedmaps/v1/K1/rev_geocode?lat=28.612960&lng=77.229456",
+        "headers" : { }
+      },
+      "address" : "12, Rohini, Delhi, Narela"
+    }
+  }, {
+    "name" : "tomtom",
+    "config" : {
+      "geocoder.type" : "tomtom",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "summary" : {
+        "numResults" : 1
+      },
+      "addresses" : [ {
+        "address" : {
+          "streetNumber" : "35",
+          "street" : "West 9th Street",
+          "municipality" : "New York",
+          "municipalitySubdivision" : "Manhattan",
+          "countrySubdivision" : "NY",
+          "country" : "United States",
+          "countryCode" : "US",
+          "postalCode" : "10011"
+        },
+        "position" : "40.73,-73.99"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.tomtom.com/search/2/reverseGeocode/40.733781,-73.997440.json?key=K1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, New York, NY, UNITED STATES"
+    }
+  }, {
+    "name" : "tomtom elsewhere",
+    "config" : {
+      "geocoder.type" : "tomtom",
+      "geocoder.url" : "https://tomtom.example.com/reverseGeocode/",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h %r %d %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "summary" : {
+        "numResults" : 1
+      },
+      "addresses" : [ {
+        "address" : {
+          "streetNumber" : "35",
+          "street" : "West 9th Street",
+          "municipality" : "New York",
+          "municipalitySubdivision" : "Manhattan",
+          "countrySubdivision" : "NY",
+          "country" : "United States",
+          "countryCode" : "US",
+          "postalCode" : "10011"
+        },
+        "position" : "40.73,-73.99"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://tomtom.example.com/reverseGeocode/40.733781,-73.997440.json?key=K1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street Manhattan 10011"
+    }
+  }, {
+    "name" : "positionstack",
+    "config" : {
+      "geocoder.type" : "positionstack",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 28.6129602407977,
+    "longitude" : 77.2294557094574,
+    "response" : {
+      "data" : [ {
+        "name" : "India Gate",
+        "type" : "venue",
+        "number" : null,
+        "postal_code" : null,
+        "street" : null,
+        "region" : "Delhi",
+        "neighbourhood" : null,
+        "locality" : "New Delhi",
+        "country_code" : "IND",
+        "label" : "India Gate, New Delhi, India"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://api.positionstack.com/v1/reverse?access_key=K1&query=28.612960,77.229456",
+        "headers" : { }
+      },
+      "address" : "India Gate, New Delhi, India"
+    }
+  }, {
+    "name" : "positionstack parts",
+    "config" : {
+      "geocoder.type" : "positionstack",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h %r, %u, %t, %s, %c %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "data" : [ {
+        "number" : "35",
+        "postal_code" : "10011",
+        "street" : "West 9th Street",
+        "region" : "New York",
+        "neighbourhood" : "Greenwich Village",
+        "locality" : "New York",
+        "country_code" : "USA"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://api.positionstack.com/v1/reverse?access_key=K1&query=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, Greenwich Village, New York, New York, USA 10011"
+    }
+  }, {
+    "name" : "positionstack finds nothing",
+    "config" : {
+      "geocoder.type" : "positionstack",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "data" : [ ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://api.positionstack.com/v1/reverse?access_key=K1&query=40.733781,-73.997440",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "mapbox",
+    "config" : {
+      "geocoder.type" : "mapbox",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "type" : "FeatureCollection",
+      "features" : [ {
+        "place_type" : [ "address" ],
+        "text" : "East 13th Street",
+        "address" : "120",
+        "place_name" : "120 East 13th Street, New York, New York 10003, United States"
+      }, {
+        "place_type" : [ "neighborhood" ],
+        "text" : "East Village",
+        "place_name" : "East Village, New York"
+      }, {
+        "place_type" : [ "postcode" ],
+        "text" : "10003",
+        "place_name" : "10003"
+      }, {
+        "place_type" : [ "locality" ],
+        "text" : "Manhattan",
+        "place_name" : "Manhattan"
+      }, {
+        "place_type" : [ "poi", "place" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "region" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "country" ],
+        "text" : "United States",
+        "place_name" : "United States"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.mapbox.com/geocoding/v5/mapbox.places/-73.989000,40.733000.json?access_token=K1",
+        "headers" : { }
+      },
+      "address" : "120 East 13th Street, New York, New York 10003, United States"
+    }
+  }, {
+    "name" : "mapbox parts",
+    "config" : {
+      "geocoder.type" : "mapbox",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%h; %r; %u; %t; %d; %s; %c; %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "type" : "FeatureCollection",
+      "features" : [ {
+        "place_type" : [ "address" ],
+        "text" : "East 13th Street",
+        "address" : "120",
+        "place_name" : "120 East 13th Street, New York, New York 10003, United States"
+      }, {
+        "place_type" : [ "neighborhood" ],
+        "text" : "East Village",
+        "place_name" : "East Village, New York"
+      }, {
+        "place_type" : [ "postcode" ],
+        "text" : "10003",
+        "place_name" : "10003"
+      }, {
+        "place_type" : [ "locality" ],
+        "text" : "Manhattan",
+        "place_name" : "Manhattan"
+      }, {
+        "place_type" : [ "poi", "place" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "region" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "country" ],
+        "text" : "United States",
+        "place_name" : "United States"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.mapbox.com/geocoding/v5/mapbox.places/-73.989000,40.733000.json?access_token=K1",
+        "headers" : { }
+      },
+      "address" : "120; East 13th Street; East Village; Manhattan; New York; New York; United States; 10003"
+    }
+  }, {
+    "name" : "maptiler",
+    "config" : {
+      "geocoder.type" : "maptiler",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "features" : [ {
+        "place_type" : [ "street" ],
+        "text" : "East 13th Street",
+        "place_name" : "East 13th Street, New York City, United States"
+      }, {
+        "place_type" : [ "city" ],
+        "text" : "New York City",
+        "place_name" : "New York City"
+      }, {
+        "place_type" : [ "county" ],
+        "text" : "New York County",
+        "place_name" : "New York County"
+      }, {
+        "place_type" : [ "state" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "postal_code" ],
+        "text" : "10003",
+        "place_name" : "10003"
+      }, {
+        "place_type" : [ "country" ],
+        "text" : "United States",
+        "place_name" : "United States"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.maptiler.com/geocoding/-73.989000,40.733000.json?key=K1",
+        "headers" : { }
+      },
+      "address" : "East 13th Street, New York City, New York, United States"
+    }
+  }, {
+    "name" : "maptiler whole address",
+    "config" : {
+      "geocoder.type" : "maptiler",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f (%d)",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "features" : [ {
+        "place_type" : [ "street" ],
+        "text" : "East 13th Street",
+        "place_name" : "East 13th Street, New York City, United States"
+      }, {
+        "place_type" : [ "city" ],
+        "text" : "New York City",
+        "place_name" : "New York City"
+      }, {
+        "place_type" : [ "county" ],
+        "text" : "New York County",
+        "place_name" : "New York County"
+      }, {
+        "place_type" : [ "state" ],
+        "text" : "New York",
+        "place_name" : "New York"
+      }, {
+        "place_type" : [ "postal_code" ],
+        "text" : "10003",
+        "place_name" : "10003"
+      }, {
+        "place_type" : [ "country" ],
+        "text" : "United States",
+        "place_name" : "United States"
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.maptiler.com/geocoding/-73.989000,40.733000.json?key=K1",
+        "headers" : { }
+      },
+      "address" : "East 13th Street, New York City, United States (New York County)"
+    }
+  }, {
+    "name" : "geoapify",
+    "config" : {
+      "geocoder.type" : "geoapify",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "results" : [ {
+        "housenumber" : "114",
+        "street" : "East 13th Street",
+        "suburb" : "Manhattan",
+        "city" : "New York",
+        "district" : "East Village",
+        "state" : "New York",
+        "country_code" : "us",
+        "postcode" : "10003",
+        "formatted" : "114 East 13th Street, New York, NY 10003"
+      } ],
+      "query" : {
+        "lat" : 40.733
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.geoapify.com/v1/geocode/reverse?format=json&lat=40.733000&lon=-73.989000&apiKey=K1",
+        "headers" : { }
+      },
+      "address" : "114 East 13th Street, New York, New York, US"
+    }
+  }, {
+    "name" : "geoapify without a key",
+    "config" : {
+      "geocoder.type" : "geoapify",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%f %u %d %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "results" : [ {
+        "housenumber" : "114",
+        "street" : "East 13th Street",
+        "suburb" : "Manhattan",
+        "city" : "New York",
+        "district" : "East Village",
+        "state" : "New York",
+        "country_code" : "us",
+        "postcode" : "10003",
+        "formatted" : "114 East 13th Street, New York, NY 10003"
+      } ],
+      "query" : {
+        "lat" : 40.733
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.geoapify.com/v1/geocode/reverse?format=json&lat=40.733000&lon=-73.989000&lang=en",
+        "headers" : { }
+      },
+      "address" : "Manhattan East Village 10003"
+    }
+  }, {
+    "name" : "geoapify whole address outside the result",
+    "config" : {
+      "geocoder.type" : "geoapify",
+      "geocoder.key" : "K1",
+      "geocoder.format" : "%f",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "results" : [ {
+        "housenumber" : "114",
+        "street" : "East 13th Street",
+        "suburb" : "Manhattan",
+        "city" : "New York",
+        "district" : "East Village",
+        "state" : "New York",
+        "country_code" : "us",
+        "postcode" : "10003",
+        "formatted" : "114 East 13th Street, New York, NY 10003"
+      } ],
+      "query" : {
+        "lat" : 40.733
+      },
+      "formatted" : "outside"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.geoapify.com/v1/geocode/reverse?format=json&lat=40.733000&lon=-73.989000&apiKey=K1",
+        "headers" : { }
+      },
+      "address" : "outside"
+    }
+  }, {
+    "name" : "autonavi",
+    "config" : {
+      "geocoder.type" : "autonavi",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : "1",
+      "info" : "OK",
+      "regeocode" : {
+        "formatted_address" : "广东省广州市番禺区沙湾街道",
+        "addressComponent" : {
+          "country" : "中国",
+          "province" : "广东省",
+          "city" : [ ],
+          "district" : "番禺区",
+          "township" : "沙湾街道",
+          "building" : {
+            "name" : [ ],
+            "type" : [ ]
+          },
+          "streetNumber" : {
+            "street" : "云山大街",
+            "number" : "1号"
+          }
+        },
+        "aois" : [ {
+          "name" : "沙墟一村"
+        } ],
+        "pois" : [ {
+          "name" : "店"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://restapi.amap.com/v3/geocode/regeo?output=json&location=113.381429,22.941767&extensions=all&key=K1",
+        "headers" : { }
+      },
+      "address" : "沙墟一村 云山大街, 广东省, 中国"
+    }
+  }, {
+    "name" : "autonavi building",
+    "config" : {
+      "geocoder.type" : "autonavi",
+      "geocoder.format" : "%f|%h|%u",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "regeocode" : {
+        "formatted_address" : "A",
+        "addressComponent" : {
+          "township" : "T",
+          "building" : {
+            "name" : "B"
+          }
+        },
+        "aois" : [ {
+          "name" : "X"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://restapi.amap.com/v3/geocode/regeo?output=json&location=113.381429,22.941767&extensions=all",
+        "headers" : { }
+      },
+      "address" : "A|B|T"
+    }
+  }, {
+    "name" : "autonavi place",
+    "config" : {
+      "geocoder.type" : "autonavi",
+      "geocoder.format" : "%h",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "regeocode" : {
+        "addressComponent" : { },
+        "aois" : [ ],
+        "pois" : [ {
+          "name" : "P"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://restapi.amap.com/v3/geocode/regeo?output=json&location=113.381429,22.941767&extensions=all",
+        "headers" : { }
+      },
+      "address" : "P"
+    }
+  }, {
+    "name" : "autonavi refuses",
+    "config" : {
+      "geocoder.type" : "autonavi",
+      "geocoder.key" : "bad",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : "0",
+      "info" : "INVALID_USER_KEY"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://restapi.amap.com/v3/geocode/regeo?output=json&location=113.381429,22.941767&extensions=all&key=bad",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "baidu",
+    "config" : {
+      "geocoder.type" : "baidu",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 0,
+      "result" : {
+        "formatted_address" : "广东省广州市番禺区云山街",
+        "addressComponent" : {
+          "country" : "中国",
+          "province" : "广东省",
+          "city" : "广州市",
+          "district" : "番禺区",
+          "town" : "沙湾街道",
+          "street" : "云山街"
+        },
+        "pois" : [ {
+          "name" : "东荟创新园"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.map.baidu.com/reverse_geocoding/v3/?output=json&location=22.941767,113.381429&coordtype=gcj02ll&extensions_poi=1&ak=K1",
+        "headers" : { }
+      },
+      "address" : "东荟创新园 云山街, 广州市, 广东省, 中国"
+    }
+  }, {
+    "name" : "baidu with a language",
+    "config" : {
+      "geocoder.type" : "baidu",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%f, %u, %d",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 0,
+      "result" : {
+        "formatted_address" : "广东省广州市番禺区云山街",
+        "addressComponent" : {
+          "country" : "中国",
+          "province" : "广东省",
+          "city" : "广州市",
+          "district" : "番禺区",
+          "town" : "沙湾街道",
+          "street" : "云山街"
+        },
+        "pois" : [ {
+          "name" : "东荟创新园"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.map.baidu.com/reverse_geocoding/v3/?output=json&location=22.941767,113.381429&coordtype=gcj02ll&extensions_poi=1&ak=K1&language=en&language_auto=1",
+        "headers" : { }
+      },
+      "address" : "广东省广州市番禺区云山街, 沙湾街道, 番禺区"
+    }
+  }, {
+    "name" : "baidu refuses",
+    "config" : {
+      "geocoder.type" : "baidu",
+      "geocoder.key" : "bad",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 200,
+      "message" : "APP不存在"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.map.baidu.com/reverse_geocoding/v3/?output=json&location=22.941767,113.381429&coordtype=gcj02ll&extensions_poi=1&ak=bad",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "tencent",
+    "config" : {
+      "geocoder.type" : "tencent",
+      "geocoder.key" : "K1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 0,
+      "message" : "Success",
+      "result" : {
+        "address" : "广东省广州市番禺区云山大街",
+        "address_component" : {
+          "nation" : "中国",
+          "province" : "广东省",
+          "city" : "广州市",
+          "district" : "番禺区",
+          "street" : "云山大街"
+        },
+        "address_reference" : {
+          "town" : {
+            "title" : "沙湾街道"
+          }
+        },
+        "pois" : [ {
+          "title" : "东荟创新园"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.map.qq.com/ws/geocoder/v1/?location=22.941767,113.381429&get_poi=1&output=json&key=K1",
+        "headers" : { }
+      },
+      "address" : "东荟创新园 云山大街, 广州市, 广东省, 中国"
+    }
+  }, {
+    "name" : "tencent parts",
+    "config" : {
+      "geocoder.type" : "tencent",
+      "geocoder.format" : "%f, %u, %d",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 0,
+      "message" : "Success",
+      "result" : {
+        "address" : "广东省广州市番禺区云山大街",
+        "address_component" : {
+          "nation" : "中国",
+          "province" : "广东省",
+          "city" : "广州市",
+          "district" : "番禺区",
+          "street" : "云山大街"
+        },
+        "address_reference" : {
+          "town" : {
+            "title" : "沙湾街道"
+          }
+        },
+        "pois" : [ {
+          "title" : "东荟创新园"
+        } ]
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.map.qq.com/ws/geocoder/v1/?location=22.941767,113.381429&get_poi=1&output=json",
+        "headers" : { }
+      },
+      "address" : "广东省广州市番禺区云山大街, 沙湾街道, 番禺区"
+    }
+  }, {
+    "name" : "tencent refuses",
+    "config" : {
+      "geocoder.type" : "tencent",
+      "geocoder.key" : "bad",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 22.944354,
+    "longitude" : 113.37593,
+    "response" : {
+      "status" : 190,
+      "message" : "无效的KEY"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://apis.map.qq.com/ws/geocoder/v1/?location=22.941767,113.381429&get_poi=1&output=json&key=bad",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "mygeocode",
+    "config" : {
+      "geocoder.type" : "mygeocode",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "result" : {
+        "formatted" : "118 E 13th St, New York, NY 10003",
+        "components" : {
+          "house_number" : "118",
+          "road" : "E 13th St",
+          "suburb" : "East Village",
+          "city" : "New York",
+          "county" : "New York County",
+          "state" : "New York",
+          "postcode" : "10003",
+          "country_code" : "us"
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.mygeocode.com/v1/reverse?lat=40.733000&lon=-73.989000",
+        "headers" : { }
+      },
+      "address" : "118 E 13th St, New York, New York, US"
+    }
+  }, {
+    "name" : "mygeocode with every option",
+    "config" : {
+      "geocoder.type" : "mygeocode",
+      "geocoder.url" : "https://mygeocode.example.com/v1/reverse",
+      "geocoder.key" : "K1",
+      "geocoder.language" : "en",
+      "geocoder.format" : "%f, %u, %d, %p",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "result" : {
+        "formatted" : "118 E 13th St, New York, NY 10003",
+        "components" : {
+          "house_number" : "118",
+          "road" : "E 13th St",
+          "suburb" : "East Village",
+          "city" : "New York",
+          "county" : "New York County",
+          "state" : "New York",
+          "postcode" : "10003",
+          "country_code" : "us"
+        }
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://mygeocode.example.com/v1/reverse?lat=40.733000&lon=-73.989000&key=K1&lang=en",
+        "headers" : { }
+      },
+      "address" : "118 E 13th St, New York, NY 10003, East Village, New York County, 10003"
+    }
+  }, {
+    "name" : "mygeocode finds nothing",
+    "config" : {
+      "geocoder.type" : "mygeocode",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.733,
+    "longitude" : -73.989,
+    "response" : {
+      "result" : null
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://api.mygeocode.com/v1/reverse?lat=40.733000&lon=-73.989000",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "pluscodes 1",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : { },
+    "expected" : {
+      "address" : "87G8P2M3+G2"
+    }
+  }, {
+    "name" : "pluscodes 2",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : -33.8568,
+    "longitude" : 151.2153,
+    "response" : { },
+    "expected" : {
+      "address" : "4RRH46V8+74"
+    }
+  }, {
+    "name" : "pluscodes 3",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 0,
+    "longitude" : 0,
+    "response" : { },
+    "expected" : {
+      "address" : "6FG22222+22"
+    }
+  }, {
+    "name" : "pluscodes 4",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 90,
+    "longitude" : 180,
+    "response" : { },
+    "expected" : {
+      "address" : "C2X2X2X2+X2"
+    }
+  }, {
+    "name" : "pluscodes 5",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : -90,
+    "longitude" : -180,
+    "response" : { },
+    "expected" : {
+      "address" : "22222222+22"
+    }
+  }, {
+    "name" : "pluscodes 6",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 51.5,
+    "longitude" : -0.1275,
+    "response" : { },
+    "expected" : {
+      "address" : "9C3XGV2F+22"
+    }
+  }, {
+    "name" : "pluscodes 7",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 1.2345675,
+    "longitude" : -179.99999995,
+    "response" : { },
+    "expected" : {
+      "address" : "62H262M2+R2"
+    }
+  }, {
+    "name" : "pluscodes 8",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 28.61296,
+    "longitude" : 77.22945,
+    "response" : { },
+    "expected" : {
+      "address" : "7JWVJ67H+5Q"
+    }
+  }, {
+    "name" : "pluscodes 9",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 82.0585,
+    "longitude" : 172.88975,
+    "response" : { },
+    "expected" : {
+      "address" : "CVJJ3V5Q+9W"
+    }
+  }, {
+    "name" : "pluscodes 10",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 84.20275,
+    "longitude" : -58.432875,
+    "response" : { },
+    "expected" : {
+      "address" : "C8P36H38+3V"
+    }
+  }, {
+    "name" : "pluscodes 11",
+    "config" : {
+      "geocoder.type" : "pluscodes",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : -1.3140928902856786E-10,
+    "longitude" : -13.42964659400349,
+    "response" : { },
+    "expected" : {
+      "address" : "6CF8XHXC+X4"
+    }
+  }, {
+    "name" : "rounding 1",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 5.0E-7,
+    "longitude" : -5.0E-7,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=0.000001&lon=-0.000001&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "rounding 2",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 1.0000015,
+    "longitude" : 2.0000025,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=1.000002&lon=2.000003&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "rounding 3",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : -1.0E-7,
+    "longitude" : 179.9999999,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=-0.000000&lon=180.000000&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "rounding 4",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 12.34,
+    "longitude" : 1.0E-9,
+    "response" : {
+      "place_id" : 1,
+      "lat" : "40.73",
+      "lon" : "-73.99",
+      "display_name" : "35, West 9th Street, Greenwich Village, New York, 10011, United States",
+      "address" : {
+        "house_number" : "35",
+        "road" : "West 9th Street",
+        "suburb" : "Manhattan",
+        "town" : "NYC",
+        "city" : "New York",
+        "state_district" : "New York County",
+        "region" : "North East",
+        "state" : "New York",
+        "postcode" : "10011",
+        "country" : "United States",
+        "country_code" : "us"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=12.340000&lon=0.000000&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "35 West 9th Street, NYC, New York, US"
+    }
+  }, {
+    "name" : "format with separators first",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.format" : ", %u,, %t - %h (%z) $1",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "address" : {
+        "city" : "New York",
+        "house_number" : "35"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "New York - 35 (%z) $1"
+    }
+  }, {
+    "name" : "format with an empty value",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.format" : "%h %r, %t",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "address" : {
+        "house_number" : "",
+        "road" : "A",
+        "city" : "B"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : "A, B"
+    }
+  }, {
+    "name" : "wrong type of value",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : {
+      "address" : {
+        "house_number" : 35,
+        "road" : "A"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  }, {
+    "name" : "not an object",
+    "config" : {
+      "geocoder.type" : "nominatim",
+      "geocoder.enable" : "true"
+    },
+    "latitude" : 40.7337807,
+    "longitude" : -73.9974401,
+    "response" : [ 1 ],
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://nominatim.openstreetmap.org/reverse?format=json&lat=40.733781&lon=-73.997440&zoom=18&addressdetails=1",
+        "headers" : { }
+      },
+      "address" : null
+    }
+  } ],
+  "geolocation" : [ {
+    "name" : "google",
+    "config" : {
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "homeMobileCountryCode" : 310,
+      "homeMobileNetworkCode" : 260,
+      "radioType" : "gsm",
+      "carrier" : "T-Mobile",
+      "considerIp" : false,
+      "cellTowers" : [ {
+        "radioType" : "lte",
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1,
+        "signalStrength" : -60
+      } ],
+      "wifiAccessPoints" : [ {
+        "macAddress" : "01:02:03:04:05:06",
+        "signalStrength" : -70,
+        "channel" : 11
+      }, {
+        "macAddress" : "01:02:03:04:05:07"
+      } ]
+    },
+    "response" : {
+      "location" : {
+        "lat" : 60.07254,
+        "lng" : 30.30996
+      },
+      "accuracy" : 1145.0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://www.googleapis.com/geolocation/v1/geolocate?key=K1",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"homeMobileCountryCode\":310,\"homeMobileNetworkCode\":260,\"radioType\":\"gsm\",\"carrier\":\"T-Mobile\",\"considerIp\":false,\"cellTowers\":[{\"radioType\":\"lte\",\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1,\"signalStrength\":-60}],\"wifiAccessPoints\":[{\"macAddress\":\"01:02:03:04:05:06\",\"signalStrength\":-70,\"channel\":11},{\"macAddress\":\"01:02:03:04:05:07\"}]}"
+      },
+      "location" : [ 60.07254, 30.30996, 1145.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "google one tower",
+    "config" : {
+      "geolocation.type" : "google",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "location" : {
+        "lat" : 60.07254,
+        "lng" : 30.30996
+      },
+      "accuracy" : 1145.0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://www.googleapis.com/geolocation/v1/geolocate?key=K1",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1}]}"
+      },
+      "location" : [ 60.07254, 30.30996, 1145.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "google ignores the address",
+    "config" : {
+      "geolocation.type" : "google",
+      "geolocation.url" : "https://x.example.com",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "location" : {
+        "lat" : 60.07254,
+        "lng" : 30.30996
+      },
+      "accuracy" : 1145.0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://www.googleapis.com/geolocation/v1/geolocate?key=K1",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1}]}"
+      },
+      "location" : [ 60.07254, 30.30996, 1145.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "google refuses",
+    "config" : {
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "error" : {
+        "code" : 404,
+        "message" : "notFound"
+      }
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://www.googleapis.com/geolocation/v1/geolocate?key=K1",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1}]}"
+      },
+      "error" : "org.traccar.geolocation.GeolocationException: notFound"
+    }
+  }, {
+    "name" : "google http error",
+    "config" : {
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "error" : {
+        "code" : 404,
+        "message" : "notFound"
+      }
+    },
+    "status" : 404,
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://www.googleapis.com/geolocation/v1/geolocate?key=K1",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1}]}"
+      },
+      "error" : "jakarta.ws.rs.client.ResponseProcessingException: jakarta.ws.rs.NotFoundException: HTTP 404 Not Found"
+    }
+  }, {
+    "name" : "universal",
+    "config" : {
+      "geolocation.type" : "universal",
+      "geolocation.url" : "https://api.example.com/v1/geolocate",
+      "geolocation.key" : "test",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "homeMobileCountryCode" : 310,
+      "homeMobileNetworkCode" : 260,
+      "radioType" : "gsm",
+      "carrier" : "T-Mobile",
+      "considerIp" : false,
+      "cellTowers" : [ {
+        "radioType" : "lte",
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1,
+        "signalStrength" : -60
+      } ],
+      "wifiAccessPoints" : [ {
+        "macAddress" : "01:02:03:04:05:06",
+        "signalStrength" : -70,
+        "channel" : 11
+      }, {
+        "macAddress" : "01:02:03:04:05:07"
+      } ]
+    },
+    "response" : {
+      "location" : {
+        "lat" : 60.07254,
+        "lng" : 30.30996
+      },
+      "accuracy" : 1145.0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://api.example.com/v1/geolocate?key=test",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"homeMobileCountryCode\":310,\"homeMobileNetworkCode\":260,\"radioType\":\"gsm\",\"carrier\":\"T-Mobile\",\"considerIp\":false,\"cellTowers\":[{\"radioType\":\"lte\",\"cellId\":1234567,\"locationAreaCode\":2,\"mobileCountryCode\":208,\"mobileNetworkCode\":1,\"signalStrength\":-60}],\"wifiAccessPoints\":[{\"macAddress\":\"01:02:03:04:05:06\",\"signalStrength\":-70,\"channel\":11},{\"macAddress\":\"01:02:03:04:05:07\"}]}"
+      },
+      "location" : [ 60.07254, 30.30996, 1145.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "opencellid",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "homeMobileCountryCode" : 310,
+      "homeMobileNetworkCode" : 260,
+      "radioType" : "gsm",
+      "carrier" : "T-Mobile",
+      "considerIp" : false,
+      "cellTowers" : [ {
+        "radioType" : "lte",
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1,
+        "signalStrength" : -60
+      } ],
+      "wifiAccessPoints" : [ {
+        "macAddress" : "01:02:03:04:05:06",
+        "signalStrength" : -70,
+        "channel" : 11
+      }, {
+        "macAddress" : "01:02:03:04:05:07"
+      } ]
+    },
+    "response" : {
+      "lon" : 30.30996,
+      "lat" : 60.07254,
+      "mcc" : 208,
+      "range" : 0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://opencellid.org/cell/get?format=json&mcc=208&mnc=1&lac=2&cellid=1234567&key=K1",
+        "headers" : { }
+      },
+      "location" : [ 60.07254, 30.30996, 0.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "opencellid elsewhere",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.url" : "https://cell.example.com/cell/get",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "lon" : 30.3,
+      "lat" : 60
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://cell.example.com/cell/get?format=json&mcc=208&mnc=1&lac=2&cellid=1234567&key=K1",
+        "headers" : { }
+      },
+      "location" : [ 60.0, 30.3, 0.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "opencellid not found",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "error" : "Cell not found",
+      "code" : 1
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://opencellid.org/cell/get?format=json&mcc=208&mnc=1&lac=2&cellid=1234567&key=K1",
+        "headers" : { }
+      },
+      "error" : "org.traccar.geolocation.GeolocationException: Cell not found (1)"
+    }
+  }, {
+    "name" : "opencellid plain error",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "error" : "Invalid token"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://opencellid.org/cell/get?format=json&mcc=208&mnc=1&lac=2&cellid=1234567&key=K1",
+        "headers" : { }
+      },
+      "error" : "org.traccar.geolocation.GeolocationException: Invalid token"
+    }
+  }, {
+    "name" : "opencellid empty answer",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : { },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://opencellid.org/cell/get?format=json&mcc=208&mnc=1&lac=2&cellid=1234567&key=K1",
+        "headers" : { }
+      },
+      "error" : "org.traccar.geolocation.GeolocationException: Coordinates are missing"
+    }
+  }, {
+    "name" : "opencellid without towers",
+    "config" : {
+      "geolocation.type" : "opencellid",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "wifiAccessPoints" : [ {
+        "macAddress" : "01:02:03:04:05:06",
+        "signalStrength" : -70,
+        "channel" : 11
+      }, {
+        "macAddress" : "01:02:03:04:05:07"
+      } ]
+    },
+    "response" : { },
+    "expected" : {
+      "error" : "org.traccar.geolocation.GeolocationException: No network information"
+    }
+  }, {
+    "name" : "unwired",
+    "config" : {
+      "geolocation.type" : "unwired",
+      "geolocation.url" : "https://us1.unwiredlabs.com/v2/process.php",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "homeMobileCountryCode" : 310,
+      "homeMobileNetworkCode" : 260,
+      "radioType" : "gsm",
+      "carrier" : "T-Mobile",
+      "considerIp" : false,
+      "cellTowers" : [ {
+        "radioType" : "lte",
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1,
+        "signalStrength" : -60
+      } ],
+      "wifiAccessPoints" : [ {
+        "macAddress" : "01:02:03:04:05:06",
+        "signalStrength" : -70,
+        "channel" : 11
+      }, {
+        "macAddress" : "01:02:03:04:05:07"
+      } ]
+    },
+    "response" : {
+      "status" : "ok",
+      "balance" : 99,
+      "lat" : 60.07254,
+      "lon" : 30.30996,
+      "accuracy" : 500
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://us1.unwiredlabs.com/v2/process.php",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"mcc\":310,\"mnc\":260,\"radio\":\"gsm\",\"cells\":[{\"signalStrength\":-60,\"radio\":\"lte\",\"cid\":1234567,\"lac\":2,\"mcc\":208,\"mnc\":1}],\"wifi\":[{\"channel\":11,\"bssid\":\"01:02:03:04:05:06\",\"signal\":-70},{\"bssid\":\"01:02:03:04:05:07\"}],\"token\":\"K1\"}"
+      },
+      "location" : [ 60.07254, 30.30996, 500.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "unwired one tower",
+    "config" : {
+      "geolocation.type" : "unwired",
+      "geolocation.url" : "https://us1.unwiredlabs.com/v2/process.php",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "status" : "ok",
+      "lat" : 60.07254,
+      "lon" : 30.30996,
+      "accuracy" : 500
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://us1.unwiredlabs.com/v2/process.php",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radio\":\"gsm\",\"cells\":[{\"cid\":1234567,\"lac\":2,\"mcc\":208,\"mnc\":1}],\"token\":\"K1\"}"
+      },
+      "location" : [ 60.07254, 30.30996, 500.0 ],
+      "error" : null
+    }
+  }, {
+    "name" : "unwired refuses",
+    "config" : {
+      "geolocation.type" : "unwired",
+      "geolocation.url" : "https://us1.unwiredlabs.com/v2/process.php",
+      "geolocation.key" : "K1",
+      "geolocation.enable" : "true"
+    },
+    "network" : {
+      "cellTowers" : [ {
+        "cellId" : 1234567,
+        "locationAreaCode" : 2,
+        "mobileCountryCode" : 208,
+        "mobileNetworkCode" : 1
+      } ]
+    },
+    "response" : {
+      "status" : "error",
+      "message" : "Invalid token",
+      "balance" : 0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://us1.unwiredlabs.com/v2/process.php",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"radio\":\"gsm\",\"cells\":[{\"cid\":1234567,\"lac\":2,\"mcc\":208,\"mnc\":1}],\"token\":\"K1\"}"
+      },
+      "error" : "org.traccar.geolocation.GeolocationException: Invalid token"
+    }
+  } ],
+  "speedLimits" : [ {
+    "name" : "miles",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "60 mph"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "speedLimit" : 52.13856,
+      "error" : null
+    }
+  }, {
+    "name" : "kilometres",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "80"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "speedLimit" : 43.196560000000005,
+      "error" : null
+    }
+  }, {
+    "name" : "knots",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "5 knots"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "speedLimit" : 5.0,
+      "error" : null
+    }
+  }, {
+    "name" : "words",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "RU:urban"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "error" : "org.traccar.speedlimit.SpeedLimitException: Parsing failed"
+    }
+  }, {
+    "name" : "decimals",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "80.5"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "error" : "org.traccar.speedlimit.SpeedLimitException: Parsing failed"
+    }
+  }, {
+    "name" : "other digits",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "٨٠"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "error" : "org.traccar.speedlimit.SpeedLimitException: Parsing failed"
+    }
+  }, {
+    "name" : "nothing near",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "elements" : [ ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "error" : "org.traccar.speedlimit.SpeedLimitException: Not found"
+    }
+  }, {
+    "name" : "own radius",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter",
+      "speedLimit.accuracy" : "25",
+      "speedLimit.type" : "overpass"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "version" : 0.6,
+      "elements" : [ {
+        "type" : "way",
+        "id" : 1,
+        "tags" : {
+          "highway" : "motorway",
+          "maxspeed" : "50"
+        }
+      } ]
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:25,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "speedLimit" : 26.99785,
+      "error" : null
+    }
+  }, {
+    "name" : "busy",
+    "config" : {
+      "speedLimit.enable" : "true",
+      "speedLimit.url" : "http://overpass.example.com/api/interpreter"
+    },
+    "latitude" : 34.74767,
+    "longitude" : -82.48098,
+    "response" : {
+      "elements" : [ ]
+    },
+    "status" : 429,
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "http://overpass.example.com/api/interpreter?data=[out:json];way[highway][maxspeed](around:100,34.747670,-82.480980);out%20tags;",
+        "headers" : { }
+      },
+      "error" : "jakarta.ws.rs.client.ResponseProcessingException: jakarta.ws.rs.ClientErrorException: HTTP 429 Too Many Requests"
+    }
+  } ],
+  "mapMatchers" : [ {
+    "name" : "traccar",
+    "config" : {
+      "mapMatcher.enable" : "true",
+      "mapMatcher.key" : "K1"
+    },
+    "latitude" : 43.7384,
+    "longitude" : 7.4246,
+    "response" : {
+      "lat" : 43.73841,
+      "lon" : 7.42465,
+      "distance" : 3
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://geocoder.traccar.org/snap?lat=43.7384&lon=7.4246&key=K1",
+        "headers" : { }
+      },
+      "point" : [ 43.73841, 7.42465 ],
+      "error" : null
+    }
+  }, {
+    "name" : "traccar elsewhere",
+    "config" : {
+      "mapMatcher.enable" : "true",
+      "mapMatcher.type" : "traccar",
+      "mapMatcher.url" : "https://snap.example.com/snap",
+      "mapMatcher.key" : "a b&c"
+    },
+    "latitude" : 1.0E-5,
+    "longitude" : -0.0,
+    "response" : {
+      "lat" : 43.73841,
+      "lon" : 7.42465
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://snap.example.com/snap?lat=1.0E-5&lon=-0.0&key=a+b%26c",
+        "headers" : { }
+      },
+      "point" : [ 43.73841, 7.42465 ],
+      "error" : null
+    }
+  }, {
+    "name" : "traccar finds nothing",
+    "config" : {
+      "mapMatcher.enable" : "true",
+      "mapMatcher.key" : "K1"
+    },
+    "latitude" : 43.7384,
+    "longitude" : 7.4246,
+    "response" : {
+      "code" : "NoSegment"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "GET",
+        "url" : "https://geocoder.traccar.org/snap?lat=43.7384&lon=7.4246&key=K1",
+        "headers" : { }
+      },
+      "error" : "java.lang.IllegalStateException: Empty map matcher response"
+    }
+  } ],
+  "positionForwarders" : [ {
+    "name" : "every value",
+    "config" : {
+      "forward.url" : "http://localhost/?a={name}&b={uniqueId}&c={status}&d={deviceId}&e={protocol}&f={deviceTime}&g={fixTime}&h={valid}&i={latitude}&j={longitude}&k={altitude}&l={speed}&m={course}&n={accuracy}&o={statusCode}&p={address}&q={attributes}&r={gprmc}"
+    },
+    "position" : {
+      "id" : 100,
+      "attributes" : {
+        "ignition" : true,
+        "sat" : 9,
+        "hours" : 5000000000,
+        "battery" : 12.5,
+        "distance" : 1.0E-5,
+        "driverUniqueId" : "D,1",
+        "tag" : "ä €\"x\"",
+        "raw" : ""
+      },
+      "deviceId" : 7,
+      "protocol" : "teltonika",
+      "serverTime" : "2024-05-01T10:00:02.000+00:00",
+      "deviceTime" : "2024-05-01T10:00:01.250+00:00",
+      "fixTime" : "2024-05-01T10:00:00.123+00:00",
+      "valid" : true,
+      "latitude" : -8.0512345,
+      "longitude" : -34.9,
+      "altitude" : 12.99,
+      "speed" : 27.005,
+      "course" : 271.996,
+      "address" : "12 Main St, Döner & Co",
+      "accuracy" : 0.0,
+      "network" : {
+        "radioType" : "gsm",
+        "considerIp" : false,
+        "cellTowers" : [ {
+          "cellId" : 1,
+          "locationAreaCode" : 2,
+          "mobileCountryCode" : 3,
+          "mobileNetworkCode" : 4
+        } ]
+      },
+      "geofenceIds" : [ 4, 5 ]
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":100,\"attributes\":{\"ignition\":true,\"sat\":9,\"hours\":5000000000,\"battery\":12.5,\"distance\":1.0E-5,\"driverUniqueId\":\"D,1\",\"tag\":\"ä €\\\"x\\\"\",\"raw\":\"\"},\"deviceId\":7,\"protocol\":\"teltonika\",\"serverTime\":\"2024-05-01T10:00:02.000+00:00\",\"deviceTime\":\"2024-05-01T10:00:01.250+00:00\",\"fixTime\":\"2024-05-01T10:00:00.123+00:00\",\"valid\":true,\"latitude\":-8.0512345,\"longitude\":-34.9,\"altitude\":12.99,\"speed\":27.005,\"course\":271.996,\"address\":\"12 Main St, Döner & Co\",\"accuracy\":0.0,\"network\":{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1,\"locationAreaCode\":2,\"mobileCountryCode\":3,\"mobileNetworkCode\":4}]},\"geofenceIds\":[4,5]},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "request" : {
+        "method" : "GET",
+        "url" : "http://localhost/?a=Van+%26+S%C3%B6hne+1&b=123456789012345&c=online&d=7&e=teltonika&f=1714557601250&g=1714557600123&h=true&i=-8.0512345&j=-34.9&k=12.99&l=27.005&m=271.996&n=0.0&o=0xF11C&p=12+Main+St%2C+D%C3%B6ner+%26+Co&q=%7B%22ignition%22%3Atrue%2C%22sat%22%3A9%2C%22hours%22%3A5000000000%2C%22battery%22%3A12.5%2C%22distance%22%3A1.0E-5%2C%22driverUniqueId%22%3A%22D%2C1%22%2C%22tag%22%3A%22%C3%A4+%E2%82%AC%5C%22x%5C%22%22%2C%22raw%22%3A%22%22%7D&r=$GPRMC,100000.123,A,0803.0741,S,03454.0000,W,27.01,272.00,010524,,*33",
+        "headers" : { }
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "nothing optional",
+    "config" : {
+      "forward.url" : "http://localhost/?a={name}&b={uniqueId}&c={status}&d={deviceId}&e={protocol}&f={deviceTime}&g={fixTime}&h={valid}&i={latitude}&j={longitude}&k={altitude}&l={speed}&m={course}&n={accuracy}&o={statusCode}&q={attributes}&r={gprmc}"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : { },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 20,
+      "longitude" : 30
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "test",
+      "uniqueId" : "123456789012345",
+      "status" : null,
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":20.0,\"longitude\":30.0,\"altitude\":0.0,\"speed\":0.0,\"course\":0.0,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"test\",\"uniqueId\":\"123456789012345\",\"status\":\"offline\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "request" : {
+        "method" : "GET",
+        "url" : "http://localhost/?a=test&b=123456789012345&c=offline&d=7&e=null&f=1451610123000&g=1451610123000&h=true&i=20.0&j=30.0&k=0.0&l=0.0&m=0.0&n=0.0&o=0xF020&q=%7B%7D&r=$GPRMC,010203.000,A,2000.0000,N,03000.0000,E,0.00,0.00,010116,,*05",
+        "headers" : { }
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "no address",
+    "config" : {
+      "forward.url" : "http://localhost/?p={address}"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : { },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 20,
+      "longitude" : 30
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":20.0,\"longitude\":30.0,\"altitude\":0.0,\"speed\":0.0,\"course\":0.0,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "error" : "java.lang.IllegalStateException: The template variable 'address' has no value"
+    }
+  }, {
+    "name" : "unknown placeholder",
+    "config" : {
+      "forward.url" : "http://localhost/?p={nonsense}"
+    },
+    "position" : {
+      "id" : 100,
+      "attributes" : {
+        "ignition" : true,
+        "sat" : 9,
+        "hours" : 5000000000,
+        "battery" : 12.5,
+        "distance" : 1.0E-5,
+        "driverUniqueId" : "D,1",
+        "tag" : "ä €\"x\"",
+        "raw" : ""
+      },
+      "deviceId" : 7,
+      "protocol" : "teltonika",
+      "serverTime" : "2024-05-01T10:00:02.000+00:00",
+      "deviceTime" : "2024-05-01T10:00:01.250+00:00",
+      "fixTime" : "2024-05-01T10:00:00.123+00:00",
+      "valid" : true,
+      "latitude" : -8.0512345,
+      "longitude" : -34.9,
+      "altitude" : 12.99,
+      "speed" : 27.005,
+      "course" : 271.996,
+      "address" : "12 Main St, Döner & Co",
+      "accuracy" : 0.0,
+      "network" : {
+        "radioType" : "gsm",
+        "considerIp" : false,
+        "cellTowers" : [ {
+          "cellId" : 1,
+          "locationAreaCode" : 2,
+          "mobileCountryCode" : 3,
+          "mobileNetworkCode" : 4
+        } ]
+      },
+      "geofenceIds" : [ 4, 5 ]
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":100,\"attributes\":{\"ignition\":true,\"sat\":9,\"hours\":5000000000,\"battery\":12.5,\"distance\":1.0E-5,\"driverUniqueId\":\"D,1\",\"tag\":\"ä €\\\"x\\\"\",\"raw\":\"\"},\"deviceId\":7,\"protocol\":\"teltonika\",\"serverTime\":\"2024-05-01T10:00:02.000+00:00\",\"deviceTime\":\"2024-05-01T10:00:01.250+00:00\",\"fixTime\":\"2024-05-01T10:00:00.123+00:00\",\"valid\":true,\"latitude\":-8.0512345,\"longitude\":-34.9,\"altitude\":12.99,\"speed\":27.005,\"course\":271.996,\"address\":\"12 Main St, Döner & Co\",\"accuracy\":0.0,\"network\":{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1,\"locationAreaCode\":2,\"mobileCountryCode\":3,\"mobileNetworkCode\":4}]},\"geofenceIds\":[4,5]},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "error" : "java.lang.IllegalStateException: The template variable 'nonsense' has no value"
+    }
+  }, {
+    "name" : "alarm",
+    "config" : {
+      "forward.url" : "http://localhost/{statusCode}/{uniqueId}"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : {
+        "alarm" : "sos"
+      },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 20,
+      "longitude" : 30,
+      "speed" : 5
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{\"alarm\":\"sos\"},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":20.0,\"longitude\":30.0,\"altitude\":0.0,\"speed\":5.0,\"course\":0.0,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "request" : {
+        "method" : "GET",
+        "url" : "http://localhost/0xF841/123456789012345",
+        "headers" : { }
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "headers",
+    "config" : {
+      "forward.url" : "http://localhost/?id={uniqueId}",
+      "forward.header" : "Authorization: Bearer a:b\r\nX-Test : 1\nX-Test: 2"
+    },
+    "position" : {
+      "id" : 100,
+      "attributes" : {
+        "ignition" : true,
+        "sat" : 9,
+        "hours" : 5000000000,
+        "battery" : 12.5,
+        "distance" : 1.0E-5,
+        "driverUniqueId" : "D,1",
+        "tag" : "ä €\"x\"",
+        "raw" : ""
+      },
+      "deviceId" : 7,
+      "protocol" : "teltonika",
+      "serverTime" : "2024-05-01T10:00:02.000+00:00",
+      "deviceTime" : "2024-05-01T10:00:01.250+00:00",
+      "fixTime" : "2024-05-01T10:00:00.123+00:00",
+      "valid" : true,
+      "latitude" : -8.0512345,
+      "longitude" : -34.9,
+      "altitude" : 12.99,
+      "speed" : 27.005,
+      "course" : 271.996,
+      "address" : "12 Main St, Döner & Co",
+      "accuracy" : 0.0,
+      "network" : {
+        "radioType" : "gsm",
+        "considerIp" : false,
+        "cellTowers" : [ {
+          "cellId" : 1,
+          "locationAreaCode" : 2,
+          "mobileCountryCode" : 3,
+          "mobileNetworkCode" : 4
+        } ]
+      },
+      "geofenceIds" : [ 4, 5 ]
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":100,\"attributes\":{\"ignition\":true,\"sat\":9,\"hours\":5000000000,\"battery\":12.5,\"distance\":1.0E-5,\"driverUniqueId\":\"D,1\",\"tag\":\"ä €\\\"x\\\"\",\"raw\":\"\"},\"deviceId\":7,\"protocol\":\"teltonika\",\"serverTime\":\"2024-05-01T10:00:02.000+00:00\",\"deviceTime\":\"2024-05-01T10:00:01.250+00:00\",\"fixTime\":\"2024-05-01T10:00:00.123+00:00\",\"valid\":true,\"latitude\":-8.0512345,\"longitude\":-34.9,\"altitude\":12.99,\"speed\":27.005,\"course\":271.996,\"address\":\"12 Main St, Döner & Co\",\"accuracy\":0.0,\"network\":{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1,\"locationAreaCode\":2,\"mobileCountryCode\":3,\"mobileNetworkCode\":4}]},\"geofenceIds\":[4,5]},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "request" : {
+        "method" : "GET",
+        "url" : "http://localhost/?id=123456789012345",
+        "headers" : {
+          "Authorization" : [ "Bearer a:b" ],
+          "X-Test" : [ "1", "2" ]
+        }
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "small numbers",
+    "config" : {
+      "forward.url" : "http://localhost/?i={latitude}&j={longitude}&l={speed}&r={gprmc}"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : { },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 1.234E-4,
+      "longitude" : -5.0E-5,
+      "speed" : 1.0,
+      "course" : 0.125
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":1.234E-4,\"longitude\":-5.0E-5,\"altitude\":0.0,\"speed\":1.0,\"course\":0.125,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "request" : {
+        "method" : "GET",
+        "url" : "http://localhost/?i=1.234E-4&j=-5.0E-5&l=1.0&r=$GPRMC,010203.000,A,0000.0074,N,00000.0030,W,1.00,0.13,010116,,*15",
+        "headers" : { }
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "wialon",
+    "config" : {
+      "forward.type" : "wialon",
+      "forward.url" : "udp://127.0.0.1:PORT"
+    },
+    "position" : {
+      "id" : 100,
+      "attributes" : {
+        "ignition" : true,
+        "sat" : 9,
+        "hours" : 5000000000,
+        "battery" : 12.5,
+        "distance" : 1.0E-5,
+        "driverUniqueId" : "D,1",
+        "tag" : "ä €\"x\"",
+        "raw" : ""
+      },
+      "deviceId" : 7,
+      "protocol" : "teltonika",
+      "serverTime" : "2024-05-01T10:00:02.000+00:00",
+      "deviceTime" : "2024-05-01T10:00:01.250+00:00",
+      "fixTime" : "2024-05-01T10:00:00.123+00:00",
+      "valid" : true,
+      "latitude" : -8.0512345,
+      "longitude" : -34.9,
+      "altitude" : 12.99,
+      "speed" : 27.005,
+      "course" : 271.996,
+      "address" : "12 Main St, Döner & Co",
+      "accuracy" : 0.0,
+      "network" : {
+        "radioType" : "gsm",
+        "considerIp" : false,
+        "cellTowers" : [ {
+          "cellId" : 1,
+          "locationAreaCode" : 2,
+          "mobileCountryCode" : 3,
+          "mobileNetworkCode" : 4
+        } ]
+      },
+      "geofenceIds" : [ 4, 5 ]
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":100,\"attributes\":{\"ignition\":true,\"sat\":9,\"hours\":5000000000,\"battery\":12.5,\"distance\":1.0E-5,\"driverUniqueId\":\"D,1\",\"tag\":\"ä €\\\"x\\\"\",\"raw\":\"\"},\"deviceId\":7,\"protocol\":\"teltonika\",\"serverTime\":\"2024-05-01T10:00:02.000+00:00\",\"deviceTime\":\"2024-05-01T10:00:01.250+00:00\",\"fixTime\":\"2024-05-01T10:00:00.123+00:00\",\"valid\":true,\"latitude\":-8.0512345,\"longitude\":-34.9,\"altitude\":12.99,\"speed\":27.005,\"course\":271.996,\"address\":\"12 Main St, Döner & Co\",\"accuracy\":0.0,\"network\":{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1,\"locationAreaCode\":2,\"mobileCountryCode\":3,\"mobileNetworkCode\":4}]},\"geofenceIds\":[4,5]},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "error" : null,
+      "datagram" : "123456789012345#D#010524;100000;083.07407;S;03454.00000;W;50;271;12;NA;NA;NA;NA;;D,1;ignition:3:true,sat:1:9,hours:1:5000000000,battery:2:12.5,distance:2:1.0E-5,driverUniqueId:3:D,1,tag:3:? ?\"x\",raw:3:\r\n"
+    }
+  }, {
+    "name" : "wialon without extras",
+    "config" : {
+      "forward.type" : "wialon",
+      "forward.url" : "udp://127.0.0.1:PORT"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : { },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 20,
+      "longitude" : 30
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":20.0,\"longitude\":30.0,\"altitude\":0.0,\"speed\":0.0,\"course\":0.0,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "error" : null,
+      "datagram" : "123456789012345#D#010116;010203;200.00000;N;0300.00000;E;0;0;0;NA;NA;NA;NA;;NA;NA\r\n"
+    }
+  }, {
+    "name" : "wialon other corner",
+    "config" : {
+      "forward.type" : "wialon",
+      "forward.url" : "udp://127.0.0.1:PORT"
+    },
+    "position" : {
+      "id" : 0,
+      "attributes" : {
+        "driverUniqueId" : "Ж1",
+        "n" : 1.0E10,
+        "io1" : "x:y"
+      },
+      "deviceId" : 7,
+      "serverTime" : "2016-01-01T01:02:04.000+00:00",
+      "deviceTime" : "2016-01-01T01:02:03.000+00:00",
+      "fixTime" : "2016-01-01T01:02:03.000+00:00",
+      "valid" : true,
+      "latitude" : 5.0E-7,
+      "longitude" : 179.9999999,
+      "speed" : 54.0,
+      "course" : 359.9,
+      "altitude" : -5.7
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "json" : "{\"position\":{\"id\":0,\"attributes\":{\"driverUniqueId\":\"Ж1\",\"n\":1.0E10,\"io1\":\"x:y\"},\"deviceId\":7,\"protocol\":null,\"serverTime\":\"2016-01-01T01:02:04.000+00:00\",\"deviceTime\":\"2016-01-01T01:02:03.000+00:00\",\"fixTime\":\"2016-01-01T01:02:03.000+00:00\",\"valid\":true,\"latitude\":5.0E-7,\"longitude\":179.9999999,\"altitude\":-5.7,\"speed\":54.0,\"course\":359.9,\"address\":null,\"accuracy\":0.0,\"network\":null,\"geofenceIds\":null},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}",
+      "error" : null,
+      "datagram" : "123456789012345#D#010116;010203;000.00003;N;17959.99999;E;100;359;-5;NA;NA;NA;NA;;?1;driverUniqueId:3:?1,n:2:1.0E10,io1:3:x:y\r\n"
+    }
+  } ],
+  "eventForwarders" : [ {
+    "name" : "geofence",
+    "config" : {
+      "event.forward.url" : "https://events.example.com/hook"
+    },
+    "event" : {
+      "id" : 55,
+      "attributes" : {
+        "speed" : 60.5
+      },
+      "deviceId" : 7,
+      "type" : "geofenceEnter",
+      "eventTime" : "2024-05-01T10:00:01.250+00:00",
+      "positionId" : 100,
+      "geofenceId" : 4,
+      "maintenanceId" : 0
+    },
+    "position" : {
+      "id" : 100,
+      "attributes" : {
+        "ignition" : true,
+        "sat" : 9,
+        "hours" : 5000000000,
+        "battery" : 12.5,
+        "distance" : 1.0E-5,
+        "driverUniqueId" : "D,1",
+        "tag" : "ä €\"x\"",
+        "raw" : ""
+      },
+      "deviceId" : 7,
+      "protocol" : "teltonika",
+      "serverTime" : "2024-05-01T10:00:02.000+00:00",
+      "deviceTime" : "2024-05-01T10:00:01.250+00:00",
+      "fixTime" : "2024-05-01T10:00:00.123+00:00",
+      "valid" : true,
+      "latitude" : -8.0512345,
+      "longitude" : -34.9,
+      "altitude" : 12.99,
+      "speed" : 27.005,
+      "course" : 271.996,
+      "address" : "12 Main St, Döner & Co",
+      "accuracy" : 0.0,
+      "network" : {
+        "radioType" : "gsm",
+        "considerIp" : false,
+        "cellTowers" : [ {
+          "cellId" : 1,
+          "locationAreaCode" : 2,
+          "mobileCountryCode" : 3,
+          "mobileNetworkCode" : 4
+        } ]
+      },
+      "geofenceIds" : [ 4, 5 ]
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "geofence" : {
+      "id" : 4,
+      "attributes" : {
+        "floor" : 1.5
+      },
+      "calendarId" : 0,
+      "name" : "Depot",
+      "description" : null,
+      "area" : "CIRCLE (10.0 20.0, 100)"
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://events.example.com/hook",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"event\":{\"id\":55,\"attributes\":{\"speed\":60.5},\"deviceId\":7,\"type\":\"geofenceEnter\",\"eventTime\":\"2024-05-01T10:00:01.250+00:00\",\"positionId\":100,\"geofenceId\":4,\"maintenanceId\":0},\"position\":{\"id\":100,\"attributes\":{\"ignition\":true,\"sat\":9,\"hours\":5000000000,\"battery\":12.5,\"distance\":1.0E-5,\"driverUniqueId\":\"D,1\",\"tag\":\"ä €\\\"x\\\"\",\"raw\":\"\"},\"deviceId\":7,\"protocol\":\"teltonika\",\"serverTime\":\"2024-05-01T10:00:02.000+00:00\",\"deviceTime\":\"2024-05-01T10:00:01.250+00:00\",\"fixTime\":\"2024-05-01T10:00:00.123+00:00\",\"valid\":true,\"latitude\":-8.0512345,\"longitude\":-34.9,\"altitude\":12.99,\"speed\":27.005,\"course\":271.996,\"address\":\"12 Main St, Döner & Co\",\"accuracy\":0.0,\"network\":{\"radioType\":\"gsm\",\"considerIp\":false,\"cellTowers\":[{\"cellId\":1,\"locationAreaCode\":2,\"mobileCountryCode\":3,\"mobileNetworkCode\":4}]},\"geofenceIds\":[4,5]},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null},\"geofence\":{\"id\":4,\"attributes\":{\"floor\":1.5},\"calendarId\":0,\"name\":\"Depot\",\"description\":null,\"area\":\"CIRCLE (10.0 20.0, 100)\"}}"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "maintenance without position",
+    "config" : {
+      "event.forward.url" : "https://events.example.com/hook"
+    },
+    "event" : {
+      "id" : 55,
+      "attributes" : {
+        "speed" : 60.5
+      },
+      "deviceId" : 7,
+      "type" : "maintenance",
+      "eventTime" : "2024-05-01T10:00:01.250+00:00",
+      "positionId" : 100,
+      "geofenceId" : 0,
+      "maintenanceId" : 6
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "maintenance" : {
+      "id" : 6,
+      "attributes" : { },
+      "name" : "Oil",
+      "type" : "totalDistance",
+      "start" : 1000.0,
+      "period" : 5000.0
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://events.example.com/hook",
+        "headers" : {
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"event\":{\"id\":55,\"attributes\":{\"speed\":60.5},\"deviceId\":7,\"type\":\"maintenance\",\"eventTime\":\"2024-05-01T10:00:01.250+00:00\",\"positionId\":100,\"geofenceId\":0,\"maintenanceId\":6},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null},\"maintenance\":{\"id\":6,\"attributes\":{},\"name\":\"Oil\",\"type\":\"totalDistance\",\"start\":1000.0,\"period\":5000.0}}"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "headers",
+    "config" : {
+      "event.forward.url" : "https://events.example.com/hook",
+      "event.forward.header" : "Authorization: Bearer x\nX-A: b\nContent-Type: text/plain"
+    },
+    "event" : {
+      "id" : 55,
+      "attributes" : {
+        "speed" : 60.5
+      },
+      "deviceId" : 7,
+      "type" : "geofenceEnter",
+      "eventTime" : "2024-05-01T10:00:01.250+00:00",
+      "positionId" : 100,
+      "geofenceId" : 4,
+      "maintenanceId" : 0
+    },
+    "device" : {
+      "id" : 7,
+      "attributes" : {
+        "speedLimit" : 50.5
+      },
+      "groupId" : 3,
+      "calendarId" : 0,
+      "name" : "Van & Söhne 1",
+      "uniqueId" : "123456789012345",
+      "status" : "online",
+      "lastUpdate" : "2024-05-01T10:00:00.000+00:00",
+      "positionId" : 99,
+      "phone" : null,
+      "model" : "FMB920",
+      "contact" : null,
+      "category" : "van",
+      "disabled" : false,
+      "expirationTime" : null
+    },
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://events.example.com/hook",
+        "headers" : {
+          "Authorization" : [ "Bearer x" ],
+          "X-A" : [ "b" ],
+          "Content-Type" : [ "application/json" ]
+        },
+        "body" : "{\"event\":{\"id\":55,\"attributes\":{\"speed\":60.5},\"deviceId\":7,\"type\":\"geofenceEnter\",\"eventTime\":\"2024-05-01T10:00:01.250+00:00\",\"positionId\":100,\"geofenceId\":4,\"maintenanceId\":0},\"device\":{\"id\":7,\"attributes\":{\"speedLimit\":50.5},\"groupId\":3,\"calendarId\":0,\"name\":\"Van & Söhne 1\",\"uniqueId\":\"123456789012345\",\"status\":\"online\",\"lastUpdate\":\"2024-05-01T10:00:00.000+00:00\",\"positionId\":99,\"phone\":null,\"model\":\"FMB920\",\"contact\":null,\"category\":\"van\",\"disabled\":false,\"expirationTime\":null}}"
+      },
+      "error" : null
+    }
+  } ],
+  "sms" : [ {
+    "name" : "form",
+    "config" : {
+      "sms.http.url" : "https://sms.example.com/send?x=1",
+      "sms.http.template" : "to={phone}&text={message}",
+      "sms.http.user" : "u",
+      "sms.http.password" : "p:ß"
+    },
+    "phone" : "+1 (555) 0100",
+    "message" : "Ärger \"50%\" & <more>\n\t\\ it's \u0001   \uD83D\uDE00",
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://sms.example.com/send?x=1",
+        "headers" : {
+          "Authorization" : [ "Basic dTpwOsOf" ],
+          "Content-Type" : [ "application/x-www-form-urlencoded;charset=UTF-8" ]
+        },
+        "body" : "to=%2B1+%28555%29+0100&text=%C3%84rger+%2250%25%22+%26+%3Cmore%3E%0A%09%5C+it%27s+%01+%E2%80%A8+%F0%9F%98%80"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "json",
+    "config" : {
+      "sms.http.url" : "https://sms.example.com/send?x=1",
+      "sms.http.template" : " {\"to\":\"{phone}\",\"text\":\"{message}\"} ",
+      "sms.http.authorization" : "Bearer t"
+    },
+    "phone" : "+1 (555) 0100",
+    "message" : "Ärger \"50%\" & <more>\n\t\\ it's \u0001   \uD83D\uDE00",
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://sms.example.com/send?x=1",
+        "headers" : {
+          "Authorization" : [ "Bearer t" ],
+          "Content-Type" : [ "application/json;charset=UTF-8" ]
+        },
+        "body" : "{\"to\":\"+1 (555) 0100\",\"text\":\"Ärger \\\"50%\\\" & <more>\\n\\t\\\\ it's \\u0001   \uD83D\uDE00\"}"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "json list",
+    "config" : {
+      "sms.http.url" : "https://sms.example.com/send?x=1",
+      "sms.http.template" : "[{\"to\":\"{phone}\",\"text\":\"{message}\"}]",
+      "sms.http.authorizationHeader" : "X-Key",
+      "sms.http.authorization" : "k"
+    },
+    "phone" : "+1 (555) 0100",
+    "message" : "Ärger \"50%\" & <more>\n\t\\ it's \u0001   \uD83D\uDE00",
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://sms.example.com/send?x=1",
+        "headers" : {
+          "X-Key" : [ "k" ],
+          "Content-Type" : [ "application/json;charset=UTF-8" ]
+        },
+        "body" : "[{\"to\":\"+1 (555) 0100\",\"text\":\"Ärger \\\"50%\\\" & <more>\\n\\t\\\\ it's \\u0001   \uD83D\uDE00\"}]"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "xml",
+    "config" : {
+      "sms.http.url" : "https://sms.example.com/send?x=1",
+      "sms.http.template" : "<sms to=\"{phone}\">{message}</sms>"
+    },
+    "phone" : "+1 (555) 0100",
+    "message" : "Ärger \"50%\" & <more>\n\t\\ it's \u0001   \uD83D\uDE00",
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://sms.example.com/send?x=1",
+        "headers" : {
+          "Content-Type" : [ "application/xml;charset=UTF-8" ]
+        },
+        "body" : "<sms to=\"+1 (555) 0100\">Ärger &quot;50%&quot; &amp; &lt;more&gt;\n\t\\ it&apos;s    \uD83D\uDE00</sms>"
+      },
+      "error" : null
+    }
+  }, {
+    "name" : "phone placeholder in the message",
+    "config" : {
+      "sms.http.url" : "https://sms.example.com/send?x=1",
+      "sms.http.template" : "{\"to\":\"{phone}\",\"text\":\"{message}\"}"
+    },
+    "phone" : "+1 (555) 0100",
+    "message" : "{phone} {message}",
+    "expected" : {
+      "request" : {
+        "method" : "POST",
+        "url" : "https://sms.example.com/send?x=1",
+        "headers" : {
+          "Content-Type" : [ "application/json;charset=UTF-8" ]
+        },
+        "body" : "{\"to\":\"+1 (555) 0100\",\"text\":\"{phone} {message}\"}"
+      },
+      "error" : null
+    }
+  } ],
+  "sns" : [ {
+    "headers" : {
+      "authorization" : "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20261224/eu-west-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date, Signature=031f5eb2eceaa720de071ef0fda1d0d3312a0dd51e772f774322619694b3d353",
+      "amz-sdk-invocation-id" : "c9e1fea8-a0d1-b635-ba92-a1b631e340d3",
+      "amz-sdk-request" : "attempt=1; max=3",
+      "content-length" : "376",
+      "content-type" : "application/x-www-form-urlencoded; charset=utf-8",
+      "host" : "127.0.0.1:33863",
+      "x-amz-content-sha256" : "ed0adedbdd27c7db964d3352e1d1b0b7c4c0c15046ae4eae48fea4776d1873e3",
+      "x-amz-date" : "20261224T155423Z"
+    },
+    "body" : "Action=Publish&Version=2010-03-31&PhoneNumber=%2B15550100&Message=Hello&MessageAttributes.entry.1.Name=AWS.SNS.SMS.SMSType&MessageAttributes.entry.1.Value.DataType=String&MessageAttributes.entry.1.Value.StringValue=Transactional&MessageAttributes.entry.2.Name=AWS.SNS.SMS.SenderID&MessageAttributes.entry.2.Value.DataType=String&MessageAttributes.entry.2.Value.StringValue=SNS"
+  }, {
+    "headers" : {
+      "authorization" : "AWS4-HMAC-SHA256 Credential=AKIDEXAMPLE/20261224/eu-west-1/sns/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date, Signature=790383c26f3ea367926a420a220549bd6bc5ffd24525c49e07d42424dd6cbd78",
+      "amz-sdk-invocation-id" : "40409922-f0e0-cf57-74f0-97a4046d2adf",
+      "amz-sdk-request" : "attempt=1; max=3",
+      "content-length" : "419",
+      "content-type" : "application/x-www-form-urlencoded; charset=utf-8",
+      "host" : "127.0.0.1:33863",
+      "x-amz-content-sha256" : "bbae8e22bd1907b2ffa12c8743b427358fb6bc570cf89f70ea1073ae78c880bb",
+      "x-amz-date" : "20261224T155423Z"
+    },
+    "body" : "Action=Publish&Version=2010-03-31&PhoneNumber=%2B15550100&Message=%C3%84rger+%26+50%25+%7E*%2B+%2Fx%0A%F0%9F%98%80&MessageAttributes.entry.1.Name=AWS.SNS.SMS.SMSType&MessageAttributes.entry.1.Value.DataType=String&MessageAttributes.entry.1.Value.StringValue=Transactional&MessageAttributes.entry.2.Name=AWS.SNS.SMS.SenderID&MessageAttributes.entry.2.Value.DataType=String&MessageAttributes.entry.2.Value.StringValue=SNS"
+  } ]
+}

@@ -11,8 +11,28 @@ fleet-core.workspace = true
 fleet-processing.workspace = true
 anyhow.workspace = true
 async-trait.workspace = true
-reqwest.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hmac = "0.12"
+lapin = { version = "4", default-features = false, features = ["rustls--ring", "rustls-webpki-roots-certs", "tokio"] }
+lru = "0.16"
+percent-encoding = "2"
+redis = { version = "1", default-features = false, features = ["tokio-comp", "connection-manager", "tokio-rustls-comp", "tls-rustls-webpki-roots"] }
+reqwest = { workspace = true, features = ["rustls-tls-native-roots"] }
+rskafka = { version = "0.6", default-features = false, features = ["transport-tls"] }
+rumqttc = { version = "0.25", default-features = false, features = ["use-rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
 serde.workspace = true
 serde_json.workspace = true
+sha2 = "0.10"
 tokio.workspace = true
 tracing.workspace = true
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
+webpki-roots = "1"
+
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
