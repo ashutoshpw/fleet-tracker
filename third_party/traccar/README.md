@@ -16,6 +16,8 @@ Each generated JSON file carries `"source": "traccar v6.18.1, Apache-2.0"`.
 `harness/fixtures/golden/java/org/traccar/FleetGoldenDumpTest.java` is Fleet's own code. It is copied
 into a Traccar checkout in CI and runs against Traccar's code there; no Traccar code is vendored for it.
 
-Traccar's OpenAPI specification may be added under this directory later; it isn't included yet.
+Traccar's OpenAPI specification is vendored separately in `harness/contract/spec/`, with its own copy of the license.
 
 Traccar's repository has no NOTICE file at v6.18.1.
+
+Copyright 2012 - 2026 Anton Tananaev and Traccar contributors, including Anatoliy Golubev (named in `AdmProtocolEncoderTest.java`). Licensed under the Apache License, Version 2.0.

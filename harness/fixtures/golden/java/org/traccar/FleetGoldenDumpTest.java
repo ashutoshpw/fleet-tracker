@@ -13,7 +13,7 @@
  * (MainModule.provideObjectMapper), frames and encoded messages as hex/text.
  *
  * It lives in package org.traccar so it can call the protected decode() and BaseTest.inject()
- * exactly like ProtocolTest does. Licensed like the rest of Fleet's harness; it links against
+ * exactly like ProtocolTest does. It is Fleet code; it links against
  * Traccar (Apache-2.0) only at test time.
  */
 package org.traccar;
