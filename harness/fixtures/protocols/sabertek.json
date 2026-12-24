@@ -1,0 +1,126 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "sabertek",
+  "protocolClass": "SabertekProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SabertekFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/SabertekProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SabertekFrameDecoder": [
+      "sabertek"
+    ],
+    "SabertekProtocolDecoder": [
+      "sabertek"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "SabertekFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SabertekFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "SabertekFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "022c3939393939393939392c332c34302c36352c372c302c312c2d32352e3738313636362c32382e3235343730322c34302c3236382c313431342c382c35353632332c030d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2c3939393939393939392c332c34302c36352c372c302c312c2d32352e3738313636362c32382e3235343730322c34302c3236382c313431342c382c35353632332c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SabertekFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SabertekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SabertekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SabertekProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": ",999999999,3,40,65,7,0,1,-25.781666,28.254702,40,268,1414,8,55623,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SabertekProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SabertekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SabertekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SabertekProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": ",999999999,4,356495040613400,89270200120171498287,+27821234123,20180525145412,60,75,15,1,1,-25.781666,28.254702,40,268,1414,8,24844,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SabertekProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

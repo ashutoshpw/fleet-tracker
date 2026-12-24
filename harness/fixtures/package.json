@@ -1,0 +1,17 @@
+{
+  "name": "@fleet/harness-fixtures",
+  "private": true,
+  "type": "module",
+  "description": "Decoder test vectors extracted from Traccar v6.18.1 (Apache-2.0) for Fleet's parity harness.",
+  "scripts": {
+    "fetch-traccar": "bun tools/fetch-traccar.ts",
+    "extract": "bun tools/extract.ts",
+    "check": "bun tools/extract.ts --check",
+    "validate": "bun tools/validate.ts",
+    "test": "bun test test/",
+    "check-golden": "bun tools/check-golden.ts"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1"
+  }
+}

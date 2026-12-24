@@ -1,0 +1,1303 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gosafe",
+  "protocolClass": "GoSafeProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/GoSafeFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "GoSafeFrameDecoder": [
+      "gosafe"
+    ],
+    "GoSafeProtocolDecoder": [
+      "gosafe"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GoSafeFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GoSafeFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2a475330362c3836303037383032343230363834342c3037343932393235303631392c2c5359533a473353433b56332e33373b56312e312e382c4750533a413b31303b4e332e3030393533343b453130312e3531323039363b333b3138383b33313b302e37302c434f543a32373337363637312c4144433a32352e36323b342e33373b322e35312c4454543a353030343b45313b303b303b303b3323"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2a475330362c3836303037383032343230363834342c3037343932393235303631392c2c5359533a473353433b56332e33373b56312e312e382c4750533a413b31303b4e332e3030393533343b453130312e3531323039363b333b3138383b33313b302e37302c434f543a32373337363637312c4144433a32352e36323b342e33373b322e35312c4454543a353030343b45313b303b303b303b3323"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "GoSafeFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "GoSafeFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "f80601013fb82203661b002ee46249007a13003f45feefeeb401db1b00be00000000060e00d602018904036412080c010111e121003100410051010807000000000000004655f8"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "f80601013fb82203661b2ee46249007a13003f45feefeeb401db1bbe00000000060e00d602018904036412080c010111e121003100410051010807000000000000004655f8"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "f80601013fb82203661b2ee46249007a13003f45feefeeb401db1bbe00000000060e00d602018904036412080c010111e121003100410051010807000000000000004655f8"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,357330050846344,RST#",
+        "hex": "2a475330362c3335373333303035303834363334342c52535423"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,353218073585128,181255300523,,SYS:Smart Track;V9.31;V1.1.5,GPS:A;5;N31.551856;E74.366920;0;0;;2.15;2.64,COT:0,ADC:10.78;0.02,DTT:4002;E1;0;0;0;1$181325300523,,SYS:Smart Track;V9.31;V1.1.5,GPS:A;6;N31.551856;E74.366920;0;0;;2.05;2.13,COT:0,ADC:10.79;0.02,DTT:4002;E1;0;0;0;1#",
+        "hex": "2a475330362c3335333231383037333538353132382c3138313235353330303532332c2c5359533a536d61727420547261636b3b56392e33313b56312e312e352c4750533a413b353b4e33312e3535313835363b4537342e3336363932303b303b303b3b322e31353b322e36342c434f543a302c4144433a31302e37383b302e30322c4454543a343030323b45313b303b303b303b31243138313332353330303532332c2c5359533a536d61727420547261636b3b56392e33313b56312e312e352c4750533a413b363b4e33312e3535313835363b4537342e3336363932303b303b303b3b322e30353b322e31332c434f543a302c4144433a31302e37393b302e30322c4454543a343030323b45313b303b303b303b3123"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,356449068350122,013519070819,,SYS:G6S;V3.37;V1.1.8,GPS:A;12;N23.169866;E113.450728;0;255;54;0.79,COT:18779;,ADC:12.66;0.58,DTT:4084;E1;0;0;0;1,IWD:0;1;ad031652643fff28;23.2;1;1;86031652504fff28;24.3;2;1;e603165252a5ff28;24.2;3;1;bb0416557da6ff28;24.0#",
+        "hex": "2a475330362c3335363434393036383335303132322c3031333531393037303831392c2c5359533a4736533b56332e33373b56312e312e382c4750533a413b31323b4e32332e3136393836363b453131332e3435303732383b303b3235353b35343b302e37392c434f543a31383737393b2c4144433a31322e36363b302e35382c4454543a343038343b45313b303b303b303b312c4957443a303b313b616430333136353236343366666632383b32332e323b313b313b383630333136353235303466666632383b32342e333b323b313b653630333136353235326135666632383b32342e323b333b313b626230343136353537646136666632383b32342e3023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp3",
+                "keyRef": "Position.PREFIX_TEMP + 3",
+                "value": 24,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,351535058659335,081234310719,,SYS:G6S;V3.37;V1.1.8,GPS:A;10;N23.169758;E113.450640;0;323;47;0.82,COT:18539;,ADC:10.81;4.07,DTT:4000;E0;0;0;0;1,IWD:0;1;9f00000655705d28;22.5#",
+        "hex": "2a475330362c3335313533353035383635393333352c3038313233343331303731392c2c5359533a4736533b56332e33373b56312e312e382c4750533a413b31303b4e32332e3136393735383b453131332e3435303634303b303b3332333b34373b302e38322c434f543a31383533393b2c4144433a31302e38313b342e30372c4454543a343030303b45303b303b303b303b312c4957443a303b313b396630303030303635353730356432383b32322e3523"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp0",
+                "keyRef": "Position.PREFIX_TEMP + 0",
+                "value": 22.5,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,359568052580548,091946150719,1C,SYS:G3C;V1.40;V1.0.4,GPS:A;5;S25.750200;E28.204858;0;0;1337;1.68,COT:,ADC:13.12;4.06,DTT:4004;C6;0;0;10000000;0$091948150719,,SYS:G3C;V1.40;V1.0.4,GPS:A;5;S25.750200;E28.204858;0;0;1337;1.68,COT:,ADC:12.96;4.06,DTT:4004;C6;0;0;0;1#",
+        "hex": "2a475330362c3335393536383035323538303534382c3039313934363135303731392c31432c5359533a4733433b56312e34303b56312e302e342c4750533a413b353b5332352e3735303230303b4532382e3230343835383b303b303b313333373b312e36382c434f543a2c4144433a31332e31323b342e30362c4454543a343030343b43363b303b303b31303030303030303b30243039313934383135303731392c2c5359533a4733433b56312e34303b56312e302e342c4750533a413b353b5332352e3735303230303b4532382e3230343835383b303b303b313333373b312e36382c434f543a2c4144433a31322e39363b342e30362c4454543a343030343b43363b303b303b303b3123"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "event",
+                "keyRef": "Position.KEY_EVENT",
+                "value": 28,
+                "type": "int"
+              }
+            ]
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,860078024226974,101437211218,,SYS:G3SC;V3.36;V1.1.8,GPS:A;7;N3.052302;E101.787216;16;137;48;1.58,COT:4261733103,ADC:22.86;0.58;0.01,DTT:4004;E1;0;0;0;3$101439211218,,SYS:G3SC;V3.36;V1.1.8,GPS:A;8;N3.052265;E101.787200;12;152;46;1.31,COT:4261733103,ADC:22.98;0.58;0.01,DTT:4004;E1;0;0;0;3$101441211218,,SYS:G3SC;V3.36;V1.1.8,GPS:A;8;N3.052247;E101.787232;8;131;46;1.34,COT:4261733103,ADC:23.13;0.58;0.01,DTT:4004;E1;0;0;0;3$101510211218,,SYS:G3SC;V3.36;V1.1.8,GPS:A;8;N3.052150;E101.787152;0;131;40;0.97,COT:4261733160,ADC:22.88;0.58;0.01,DTT:4000;E1;0;0;0;1$101540211218,,SYS:G3SC;V3.36;V1.1.8,GPS:A;7;N3.052150;E101.787152;0;131;40;0.97,COT:4261733160,ADC:22.91;0.58;0.00,DTT:4000;E1;0;0;0;1#",
+        "hex": "2a475330362c3836303037383032343232363937342c3130313433373231313231382c2c5359533a473353433b56332e33363b56312e312e382c4750533a413b373b4e332e3035323330323b453130312e3738373231363b31363b3133373b34383b312e35382c434f543a343236313733333130332c4144433a32322e38363b302e35383b302e30312c4454543a343030343b45313b303b303b303b33243130313433393231313231382c2c5359533a473353433b56332e33363b56312e312e382c4750533a413b383b4e332e3035323236353b453130312e3738373230303b31323b3135323b34363b312e33312c434f543a343236313733333130332c4144433a32322e39383b302e35383b302e30312c4454543a343030343b45313b303b303b303b33243130313434313231313231382c2c5359533a473353433b56332e33363b56312e312e382c4750533a413b383b4e332e3035323234373b453130312e3738373233323b383b3133313b34363b312e33342c434f543a343236313733333130332c4144433a32332e31333b302e35383b302e30312c4454543a343030343b45313b303b303b303b33243130313531303231313231382c2c5359533a473353433b56332e33363b56312e312e382c4750533a413b383b4e332e3035323135303b453130312e3738373135323b303b3133313b34303b302e39372c434f543a343236313733333136302c4144433a32322e38383b302e35383b302e30312c4454543a343030303b45313b303b303b303b31243130313534303231313231382c2c5359533a473353433b56332e33363b56312e312e382c4750533a413b373b4e332e3035323135303b453130312e3738373135323b303b3133313b34303b302e39372c434f543a343236313733333136302c4144433a32322e39313b302e35383b302e30302c4454543a343030303b45313b303b303b303b3123"
+      },
+      "expect": {
+        "count": 5,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,359568052570135,090349191018,,SYS:G3C;V1.40;V1.0.4,GPS:A;10;S26.112722;E28.078766;0;23;1581;0.80,COT:,ADC:10.86;3.79,DTT:4000;E7;0;0;0;1$090419191018,,SYS:G3C;V1.40;V1.0.4,GPS:A;10;S26.112722;E28.078766;0;23;1581;0.80,COT:,ADC:10.85;3.79,DTT:4000;E7;0;0;0;1#",
+        "hex": "2a475330362c3335393536383035323537303133352c3039303334393139313031382c2c5359533a4733433b56312e34303b56312e302e342c4750533a413b31303b5332362e3131323732323b4532382e3037383736363b303b32333b313538313b302e38302c434f543a2c4144433a31302e38363b332e37392c4454543a343030303b45373b303b303b303b31243039303431393139313031382c2c5359533a4733433b56312e34303b56312e302e342c4750533a413b31303b5332362e3131323732323b4532382e3037383736363b303b32333b313538313b302e38302c434f543a2c4144433a31302e38353b332e37392c4454543a343030303b45373b303b303b303b3123"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,359913060650380,152248050718,,SYS:G3C;V1.38;V05,GPS:A;10;N31.914370;E35.914640;0;0,COT:689,ADC:0.18;3.55,DTT:4025;E6;0;0;0;1#",
+        "hex": "2a475330362c3335393931333036303635303338302c3135323234383035303731382c2c5359533a4733433b56312e33383b5630352c4750533a413b31303b4e33312e3931343337303b4533352e3931343634303b303b302c434f543a3638392c4144433a302e31383b332e35352c4454543a343032353b45363b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,359913060650380,101019050718,,SYS:G3C;V1.38;V05,GPS:L;6;N31.916576;E35.908480;0;0,GSM:1;4;416;3;627A;A84B;-66,COT:188,ADC:4.31;3.88,DTT:4005;E6;0;0;0;1#",
+        "hex": "2a475330362c3335393931333036303635303338302c3130313031393035303731382c2c5359533a4733433b56312e33383b5630352c4750533a4c3b363b4e33312e3931363537363b4533352e3930383438303b303b302c47534d3a313b343b3431363b333b363237413b413834423b2d36362c434f543a3138382c4144433a342e33313b332e38382c4454543a343030353b45363b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,860078024287174,070120310318,,SYS:G3SC;V3.32;V1.1.8,GPS:A;9;N23.169946;E113.450568;0;0;23;0.86,COT:65;20,ADC:4.27;3.73;0.01;0.02,DTT:4004;E0;0;0;0;1,IWD:0;0;000000000000#",
+        "hex": "2a475330362c3836303037383032343238373137342c3037303132303331303331382c2c5359533a473353433b56332e33323b56312e312e382c4750533a413b393b4e32332e3136393934363b453131332e3435303536383b303b303b32333b302e38362c434f543a36353b32302c4144433a342e32373b332e37333b302e30313b302e30322c4454543a343030343b45303b303b303b303b312c4957443a303b303b30303030303030303030303023"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,860078024213915,032544190318,,SYS:G3SC;V3.32;V1.1.8,GPS:A;7;N3.052417;E101.787112;0;0;94;1.38,COT:686;0-0-0,ADC:16.25;4.09,DTT:4000;E0;0;0;0;1#",
+        "hex": "2a475330362c3836303037383032343231333931352c3033323534343139303331382c2c5359533a473353433b56332e33323b56312e312e382c4750533a413b373b4e332e3035323431373b453130312e3738373131323b303b303b39343b312e33382c434f543a3638363b302d302d302c4144433a31362e32353b342e30392c4454543a343030303b45303b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS06,351535058659335,062728190318,,SYS:G6S;V3.32;V1.0.5,GPS:A;10;N23.169806;E113.450760;0;0;81;0.77,COT:0,ADC:0.00;0.16,DTT:80;E0;0;0;0;1#",
+        "hex": "2a475330362c3335313533353035383635393333352c3036323732383139303331382c2c5359533a4736533b56332e33323b56312e302e352c4750533a413b31303b4e32332e3136393830363b453131332e3435303736303b303b303b38313b302e37372c434f543a302c4144433a302e30303b302e31362c4454543a38303b45303b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 65
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS26,356449061046586,082522030117,,SYS:G737IC;V1.13;V1.0.5,GPS:V;5;N42.594136;W70.723832;0;0;8;2.06,GSM:;;310;260;C76D;9F1D;-85,ADC:3.86,DTT:3918C;;0;0;0;1,#",
+        "hex": "2a475332362c3335363434393036313034363538362c3038323532323033303131372c2c5359533a4737333749433b56312e31333b56312e302e352c4750533a563b353b4e34322e3539343133363b5737302e3732333833323b303b303b383b322e30362c47534d3a3b3b3331303b3236303b433736443b394631443b2d38352c4144433a332e38362c4454543a33393138433b3b303b303b303b312c23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 69
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS56,357330051092344,123918301116,10,GPS:L;9;N47.582920;W122.238720;0;0;102;0.99,GSM:0;0;310;410;A7DB;385C;-86,COT:76506,ADC:0.82;3.77,DTT:2184;;0;0;10000;0$000000000000,86,GPS:A;6;N47.582912;W122.238840;0;0;88;2.20,COT:76506,ADC:0.00;3.75,DTT:0;;0;0;40;0$000000000000,86,GPS:A;6;N47.582912;W122.238840;0;0;88;2.20,COT:76506,ADC:0.00;3.74,DTT:0;;0;0;40;0$000000000000,93,GPS:A;6;N47.582912;W122.238840;0;0;88;2.20,COT:76506,ADC:0.00;3.73,DTT:8000;;0;0;80000;0$000000000000,13,GPS:L;6;N47.582912;W122.238840;0;0;88;2.20,COT:76506,ADC:11.09;3.79,DTT:2004;;0;0;80000;0$000000000000,90,GPS:L;6;N47.582912;W122.238840;0;0;88;2.20,COT:76506,ADC:11.13;3.79,DTT:23004;;0;0;10000;0$000000000000,,GPS:L;6;N47.582912;W122.238840;0;0;88;2.20,GSM:5;2;310;410;A7DB;385C;-89,COT:76506,ADC:14.12;3.81,DTT:23184;;0;0;0;6#",
+        "hex": "2a475335362c3335373333303035313039323334342c3132333931383330313131362c31302c4750533a4c3b393b4e34372e3538323932303b573132322e3233383732303b303b303b3130323b302e39392c47534d3a303b303b3331303b3431303b413744423b333835433b2d38362c434f543a37363530362c4144433a302e38323b332e37372c4454543a323138343b3b303b303b31303030303b30243030303030303030303030302c38362c4750533a413b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c434f543a37363530362c4144433a302e30303b332e37352c4454543a303b3b303b303b34303b30243030303030303030303030302c38362c4750533a413b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c434f543a37363530362c4144433a302e30303b332e37342c4454543a303b3b303b303b34303b30243030303030303030303030302c39332c4750533a413b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c434f543a37363530362c4144433a302e30303b332e37332c4454543a383030303b3b303b303b38303030303b30243030303030303030303030302c31332c4750533a4c3b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c434f543a37363530362c4144433a31312e30393b332e37392c4454543a323030343b3b303b303b38303030303b30243030303030303030303030302c39302c4750533a4c3b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c434f543a37363530362c4144433a31312e31333b332e37392c4454543a32333030343b3b303b303b31303030303b30243030303030303030303030302c2c4750533a4c3b363b4e34372e3538323931323b573132322e3233383834303b303b303b38383b322e32302c47534d3a353b323b3331303b3431303b413744423b333835433b2d38392c434f543a37363530362c4144433a31342e31323b332e38312c4454543a32333138343b3b303b303b303b3623"
+      },
+      "expect": {
+        "count": 7,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS26,356449061139936,022918011216,,SYS:G737IC;V1.13;V1.0.5,GPS:A;9;N42.651728;W70.623520;0;0;48;1.50,ADC:4.08,DTT:3900C;;0;0;0;1,#",
+        "hex": "2a475332362c3335363434393036313133393933362c3032323931383031313231362c2c5359533a4737333749433b56312e31333b56312e302e352c4750533a413b393b4e34322e3635313732383b5737302e3632333532303b303b303b34383b312e35302c4144433a342e30382c4454543a33393030433b3b303b303b303b312c23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 77
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS56,356449063230915,052339180916,,SYS:G7S;V1.08;V1.2,GPS:V;4;N24.730006;E46.637816;14;0;630,GSM:;;420;4;5655;507A;-70,COT:75242;2-8-17,ADC:13.22;0.08,DTT:23004;;0;0;0;1#",
+        "hex": "2a475335362c3335363434393036333233303931352c3035323333393138303931362c2c5359533a4737533b56312e30383b56312e322c4750533a563b343b4e32342e3733303030363b4534362e3633373831363b31343b303b3633302c47534d3a3b3b3432303b343b353635353b353037413b2d37302c434f543a37353234323b322d382d31372c4144433a31332e32323b302e30382c4454543a32333030343b3b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 81
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS56,356449063230915,052349180916,,SYS:G7S;V1.08;V1.2,GPS:V;6;N24.730384;E46.637620;47;56;607,GSM:;;420;4;5655;507A;-70,COT:75290;2-8-27,ADC:13.24;0.08,DTT:23004;;0;0;0;1#",
+        "hex": "2a475335362c3335363434393036333233303931352c3035323334393138303931362c2c5359533a4737533b56312e30383b56312e322c4750533a563b363b4e32342e3733303338343b4534362e3633373632303b34373b35363b3630372c47534d3a3b3b3432303b343b353635353b353037413b2d37302c434f543a37353239303b322d382d32372c4144433a31332e32343b302e30382c4454543a32333030343b3b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 85
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS56,356449063230915,052444180916,,SYS:G7S;V1.08;V1.2,GPS:V;6;N24.730384;E46.637620;47;56;607,GSM:;;420;4;5655;F319;-102,COT:75290;2-9-27,ADC:13.00;0.08,DTT:23004;;0;0;0;1$052449180916,,SYS:G7S;V1.08;V1.2,GPS:V;6;N24.730384;E46.637620;47;56;607,GSM:;;420;4;5655;F319;-102,COT:75290;2-9-27,ADC:13.13;0.08,DTT:23004;;0;0;0;1#",
+        "hex": "2a475335362c3335363434393036333233303931352c3035323434343138303931362c2c5359533a4737533b56312e30383b56312e322c4750533a563b363b4e32342e3733303338343b4534362e3633373632303b34373b35363b3630372c47534d3a3b3b3432303b343b353635353b463331393b2d3130322c434f543a37353239303b322d392d32372c4144433a31332e30303b302e30382c4454543a32333030343b3b303b303b303b31243035323434393138303931362c2c5359533a4737533b56312e30383b56312e322c4750533a563b363b4e32342e3733303338343b4534362e3633373632303b34373b35363b3630372c47534d3a3b3b3432303b343b353635353b463331393b2d3130322c434f543a37353239303b322d392d32372c4144433a31332e31333b302e30382c4454543a32333030343b3b303b303b303b3123"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "none"
+          },
+          {
+            "checks": "none"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 89
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,356449062643845,141224290316,,SYS:G79;V1.13;V1.0.2,GPS:V;5;N24.694972;E46.680736;46;334;606;1.43,GSM:;;420;4;5655;4EB8;-57,COT:330034,ADC:13.31;3.83,DTT:27004;;0;0;0;1,OBD:064101000400000341057E04410304000341510104411001C203410F4B0341112904411F01AB0641010004000014490201FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF03410D21,FUL:28260",
+        "hex": "2a475331362c3335363434393036323634333834352c3134313232343239303331362c2c5359533a4737393b56312e31333b56312e302e322c4750533a563b353b4e32342e3639343937323b4534362e3638303733363b34363b3333343b3630363b312e34332c47534d3a3b3b3432303b343b353635353b344542383b2d35372c434f543a3333303033342c4144433a31332e33313b332e38332c4454543a32373030343b3b303b303b303b312c4f42443a30363431303130303034303030303033343130353745303434313033303430303033343135313031303434313130303143323033343130463442303334313131323930343431314630314142303634313031303030343030303031343439303230314646464646464646464646464646464646464646464646464646464646464646464630333431304432312c46554c3a3238323630"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 94
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,145425130316,,GPS:V;0;N0.000000;E0.000000;0;0;0;0.00;0.00,GSM:1;3;416;3;A8C;2820;-81;416;3;A8C;281F;-83;416;3;A8C;368A;-87;416;3;A8C;368B;-89;416;3;A8C;2C26;-103;416;3;A8C;3689;-107;416;3;A8C;2D83;-107",
+        "hex": "2a475331362c3335313533353035393433393230382c3134353432353133303331362c2c4750533a563b303b4e302e3030303030303b45302e3030303030303b303b303b303b302e30303b302e30302c47534d3a313b333b3431363b333b4138433b323832303b2d38313b3431363b333b4138433b323831463b2d38333b3431363b333b4138433b333638413b2d38373b3431363b333b4138433b333638423b2d38393b3431363b333b4138433b324332363b2d3130333b3431363b333b4138433b333638393b2d3130373b3431363b333b4138433b324438333b2d313037"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 98
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS02,358696043774648,GPS:230040;A;S1.166829;E36.934287;0;0;170116,STT:20;0,MGR:32755204,ADC:0;11.2;1;28.3;2;4.1,GFS:0;0",
+        "hex": "2a475330322c3335383639363034333737343634382c4750533a3233303034303b413b53312e3136363832393b4533362e3933343238373b303b303b3137303131362c5354543a32303b302c4d47523a33323735353230342c4144433a303b31312e323b313b32382e333b323b342e312c4746533a303b30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 102
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS02,358696043774648",
+        "hex": "2a475330322c333538363936303433373734363438"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 106
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535058709775,100356130215,,SYS:G79W;V1.06;V1.0.2,GPS:A;6;N24.802700;E46.616828;0;0;684;1.35,COT:60,ADC:4.31;0.10,DTT:20000;;0;0;0;1",
+        "hex": "2a475331362c3335313533353035383730393737352c3130303335363133303231352c2c5359533a473739573b56312e30363b56312e302e322c4750533a413b363b4e32342e3830323730303b4534362e3631363832383b303b303b3638343b312e33352c434f543a36302c4144433a342e33313b302e31302c4454543a32303030303b3b303b303b303b31"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 109
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,074558291015,,GPS:A;9;N31.935942;E35.867092;;345;921;1.03;1.59,GSM:1;3;416;3;A8C;368B;-78;416;3;A8C;2820;-73;416;3;BB8;2CBE;-76;416;3;A8C;368A;-76;416;3;A8C;2C26;-79,OBD:04410C122003410D0F03411C0103410547037F011203411100",
+        "hex": "2a475331362c3335313533353035393433393230382c3037343535383239313031352c2c4750533a413b393b4e33312e3933353934323b4533352e3836373039323b3b3334353b3932313b312e30333b312e35392c47534d3a313b333b3431363b333b4138433b333638423b2d37383b3431363b333b4138433b323832303b2d37333b3431363b333b4242383b324342453b2d37363b3431363b333b4138433b333638413b2d37363b3431363b333b4138433b324332363b2d37392c4f42443a3034343130433132323030333431304430463033343131433031303334313035343730333746303131323033343131313030"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 113
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,083515281015,,GPS:A;9;N31.959502;E35.908316;;108;890;1.05;1.79,GSM:1;4;416;3;AF0;A3A6;-59;416;3;AF0;A3A3;-50;416;3;AF0;A3A4;-56;416;3;AF0;A3A5;-62;416;3;AF0;B195;-76,OBD:04410C194603410D2303411C0103410583037F011203411115",
+        "hex": "2a475331362c3335313533353035393433393230382c3038333531353238313031352c2c4750533a413b393b4e33312e3935393530323b4533352e3930383331363b3b3130383b3839303b312e30353b312e37392c47534d3a313b343b3431363b333b4146303b413341363b2d35393b3431363b333b4146303b413341333b2d35303b3431363b333b4146303b413341343b2d35363b3431363b333b4146303b413341353b2d36323b3431363b333b4146303b423139353b2d37362c4f42443a3034343130433139343630333431304432333033343131433031303334313035383330333746303131323033343131313135"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 117
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535058709775",
+        "hex": "2a475331362c333531353335303538373039373735"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 121
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,103441131015,,GPS:A;8;N31.960122;E35.921652;27;99;847;1.33;2.41,GSM:1;4;416;3;AF0;9C73;-61;416;3;AF0;9C89;-68,OBD:04410C0DA403410D0B03411C010341057A037F011203411100$103453131015,,GPS:A;8;N31.959976;E35.922144;6;0;835;1.33;2.41,GSM:1;4;416;3;AF0;9C73;-67;416;3;AF0;9C89;-64;416;3;AF0;B389;-83,OBD:04410C0D8E03410D0B03411C010341057D037F011203411100$103503131015,,GPS:A;9;N31.959870;E35.922284;11;127;830;1.33;2.41,GSM:1;4;416;3;AF0;9C73;-67;416;3;AF0;9C89;-64;416;3;AF0;B389;-83,OBD:04410C0D8E03410D0B03411C010341057D037F011203411100$103513131015,,GPS:A;9;N31.959742;E35.922516;10;106;830;1.37;2.91,GSM:1;4;416;3;AF0;9C73;-67;416;3;AF0;9C89;-64;416;3;AF0;B389;-83,OBD:04410C0D1003410D0603411C010341057E037F011203411100$103553131015,,GPS:A;8;N31.959564;E35.923308;6;0;836;1.41;2.43,GSM:1;4;416;3;AF0;9C73;-65;416;3;AF0;B389;-71;416;3;AF0;9C89;-74,OBD:04410C0DAE03410D0403411C010341057C037F011203411100#",
+        "hex": "2a475331362c3335313533353035393433393230382c3130333434313133313031352c2c4750533a413b383b4e33312e3936303132323b4533352e3932313635323b32373b39393b3834373b312e33333b322e34312c47534d3a313b343b3431363b333b4146303b394337333b2d36313b3431363b333b4146303b394338393b2d36382c4f42443a3034343130433044413430333431304430423033343131433031303334313035374130333746303131323033343131313030243130333435333133313031352c2c4750533a413b383b4e33312e3935393937363b4533352e3932323134343b363b303b3833353b312e33333b322e34312c47534d3a313b343b3431363b333b4146303b394337333b2d36373b3431363b333b4146303b394338393b2d36343b3431363b333b4146303b423338393b2d38332c4f42443a3034343130433044384530333431304430423033343131433031303334313035374430333746303131323033343131313030243130333530333133313031352c2c4750533a413b393b4e33312e3935393837303b4533352e3932323238343b31313b3132373b3833303b312e33333b322e34312c47534d3a313b343b3431363b333b4146303b394337333b2d36373b3431363b333b4146303b394338393b2d36343b3431363b333b4146303b423338393b2d38332c4f42443a3034343130433044384530333431304430423033343131433031303334313035374430333746303131323033343131313030243130333531333133313031352c2c4750533a413b393b4e33312e3935393734323b4533352e3932323531363b31303b3130363b3833303b312e33373b322e39312c47534d3a313b343b3431363b333b4146303b394337333b2d36373b3431363b333b4146303b394338393b2d36343b3431363b333b4146303b423338393b2d38332c4f42443a3034343130433044313030333431304430363033343131433031303334313035374530333746303131323033343131313030243130333535333133313031352c2c4750533a413b383b4e33312e3935393536343b4533352e3932333330383b363b303b3833363b312e34313b322e34332c47534d3a313b343b3431363b333b4146303b394337333b2d36353b3431363b333b4146303b423338393b2d37313b3431363b333b4146303b394338393b2d37342c4f42443a303434313043304441453033343130443034303334313143303130333431303537433033374630313132303334313131303023"
+      },
+      "expect": {
+        "count": 5,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 124
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,155750220815,,SYS:G79;V1.10;V1.0.2,GPS:A;4;N31.944198;E35.846644;0;0;923;9.47;1.00,COT:155133,ADC:12.21;0.10,DTT:20002;;0;0;0;1#",
+        "hex": "2a475331362c3335313533353035393433393230382c3135353735303232303831352c2c5359533a4737393b56312e31303b56312e302e322c4750533a413b343b4e33312e3934343139383b4533352e3834363634343b303b303b3932333b392e34373b312e30302c434f543a3135353133332c4144433a31322e32313b302e31302c4454543a32303030323b3b303b303b303b3123"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 128
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "GoSafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GoSafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GoSafeProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "buffer",
+        "text": "*GS16,351535059439208,070034220815,,SYS:G79;V1.10;V1.0.2,GPS:A;8;N31.945970;E35.859848;29;65;922;1.14;1.68,COT:147528,ADC:14.07;0.11,DTT:27006;;0;0;0;3,OBD:04410C1ECD03410D2D03411C010341057A037F011203411107$070035220815,,SYS:G79;V1.10;V1.0.2,GPS:A;8;N31.945934;E35.859908;29;86;922;1.14;1.68,COT:147528,ADC:13.94;0.15,DTT:27006;;0;0;0;3,OBD:04410C1ECD03410D2D03411C010341057A037F011203411107$070037220815,,SYS:G79;V1.10;V1.0.2,GPS:A;8;N31.945844;E35.859952;29;123;922;1.14;1.68,COT:147625,ADC:13.75;0.11,DTT:27006;;0;0;0;3,OBD:04410C0FE803410D1803411C010341057C037F011203411100$070038220815,,SYS:G79;V1.10;V1.0.2,GPS:A;8;N31.945808;E35.859940;29;145;923;1.14;1.68,COT:147625,ADC:14.00;0.11,DTT:27006;;0;0;0;3,OBD:04410C0FE803410D1803411C010341057C037F011203411100#",
+        "hex": "2a475331362c3335313533353035393433393230382c3037303033343232303831352c2c5359533a4737393b56312e31303b56312e302e322c4750533a413b383b4e33312e3934353937303b4533352e3835393834383b32393b36353b3932323b312e31343b312e36382c434f543a3134373532382c4144433a31342e30373b302e31312c4454543a32373030363b3b303b303b303b332c4f42443a3034343130433145434430333431304432443033343131433031303334313035374130333746303131323033343131313037243037303033353232303831352c2c5359533a4737393b56312e31303b56312e302e322c4750533a413b383b4e33312e3934353933343b4533352e3835393930383b32393b38363b3932323b312e31343b312e36382c434f543a3134373532382c4144433a31332e39343b302e31352c4454543a32373030363b3b303b303b303b332c4f42443a3034343130433145434430333431304432443033343131433031303334313035374130333746303131323033343131313037243037303033373232303831352c2c5359533a4737393b56312e31303b56312e302e322c4750533a413b383b4e33312e3934353834343b4533352e3835393935323b32393b3132333b3932323b312e31343b312e36382c434f543a3134373632352c4144433a31332e37353b302e31312c4454543a32373030363b3b303b303b303b332c4f42443a3034343130433046453830333431304431383033343131433031303334313035374330333746303131323033343131313030243037303033383232303831352c2c5359533a4737393b56312e31303b56312e302e322c4750533a413b383b4e33312e3934353830383b4533352e3835393934303b32393b3134353b3932333b312e31343b312e36382c434f543a3134373632352c4144433a31342e30303b302e31312c4454543a32373030363b3b303b303b303b332c4f42443a303434313043304645383033343130443138303334313143303130333431303537433033374630313132303334313131303023"
+      },
+      "expect": {
+        "count": 4,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GoSafeProtocolDecoderTest.java",
+        "line": 132
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+name: Decoder fixtures
+
+# Checks the Traccar decoder fixtures (harness/fixtures) and, in a second job,
+# runs every fixture input through Traccar's own decoders to produce golden
+# outputs. See harness/fixtures/README.md.
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - harness/fixtures/**
+      - .github/workflows/fixtures.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixtures-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRACCAR_TAG: v6.18.1
+
+jobs:
+  fixtures:
+    name: Extract, test and validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: harness/fixtures
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: traccar/traccar
+          ref: ${{ env.TRACCAR_TAG }}
+          path: harness/fixtures/.traccar
+          fetch-depth: 1
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run validate
+      - name: Regenerating produces no diff
+        run: bun run check
+
+  golden:
+    name: Golden outputs from Traccar's decoders
+    needs: fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Advisory until the dumper has run green once and golden files are committed;
+    # set the repository variable FLEET_GOLDEN_REQUIRED=true to make it blocking.
+    continue-on-error: ${{ vars.FLEET_GOLDEN_REQUIRED != 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: traccar/traccar
+          ref: ${{ env.TRACCAR_TAG }}
+          path: traccar
+          fetch-depth: 1
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Add the dumper to Traccar's test sources
+        run: cp harness/fixtures/golden/java/org/traccar/FleetGoldenDumpTest.java traccar/src/test/java/org/traccar/
+      - name: Run fixtures through Traccar
+        working-directory: traccar
+        env:
+          FLEET_FIXTURES_DIR: ${{ github.workspace }}/harness/fixtures/protocols
+          FLEET_GOLDEN_OUT: ${{ github.workspace }}/golden-out
+          # Fix the JVM zone so decoders that use the default time zone are reproducible.
+          TZ: UTC
+        run: ./gradlew test --tests org.traccar.FleetGoldenDumpTest --no-daemon --info
+      - name: Dumper produced output
+        run: test "$(ls golden-out/*.json | wc -l)" -gt 0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - name: Traccar's outputs satisfy the fixture expectations
+        working-directory: harness/fixtures
+        run: |
+          bun install --frozen-lockfile
+          bun run check-golden --golden="$GITHUB_WORKSPACE/golden-out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: golden-${{ env.TRACCAR_TAG }}
+          path: golden-out/
+          if-no-files-found: warn
+      - name: Committed golden files match
+        run: |
+          shopt -s nullglob
+          committed=(harness/fixtures/golden/*.json)
+          if [ ${#committed[@]} -eq 0 ]; then
+            echo "No golden files committed yet; download the artifact and commit it to harness/fixtures/golden/ to enable this check."
+            exit 0
+          fi
+          diff -ru --exclude=java harness/fixtures/golden golden-out | head -200
+          diff -rq --exclude=java harness/fixtures/golden golden-out

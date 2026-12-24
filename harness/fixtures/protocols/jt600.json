@@ -1,0 +1,2499 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "jt600",
+  "protocolClass": "Jt600Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "Jt600FrameDecoder": [
+      "jt600"
+    ],
+    "Jt600ProtocolDecoder": [
+      "jt600"
+    ],
+    "Jt600ProtocolEncoder": [
+      "jt600"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28383035343230313937332c312c3136382c574c4e45542c352c322c3d15022508595325169288057327940900003d1502250859551021220618730140644701011d4300000029"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "28383035343230313937332c312c3136382c574c4e45542c352c322c28022508595325169288057327940900002802250859551021220618730140644701011d4300000029"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2460201102320112003401010000000422434199114158229e000000000009000000000010e06400000000000020100e0868817043592664000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2460201102320112003401010000000422434199114158229e000000000009000000000010e06400000000000020100e0868817043592664000000000000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24657060730131001b13111710361906538525079524797f000000000000000003f300036c"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24657060730131001b13111710361906538525079524797f000000000000000003f300036c"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2480413009781914003406102107544354193631006213423b00000000006c070000000020e064f91ea0671d00020f0f0f0f0f0f0f0f0f0f07f100ea0f6e"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2480413009781914003406102107544354193631006213423b00000000006c070000000020e064f91ea0671d00020f0f0f0f0f0f0f0f0f0f07f100ea0f6e"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2478905197081711003405101917164812492365028134847d0a1c000002640c0000000020c032759600731000000f0f0f0f0f0f0f0f0f0f000702850274"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2478905197081711003405101917164812492365028134847d0a1c000002640c0000000020c032759600731000000f0f0f0f0f0f0f0f0f0f000702850274"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24315011626912001b21111718095900000000000000000e0000005c00000000000000000024315011626912001b22111708130400000000000000000e0000005a00000000000000000024315011626912001b22111708140400000000000000000e0000005a000000723e18a61b01"
+      },
+      "expect": {
+        "count": 3,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24315011626912001b21111718095900000000000000000e0000005c000000000000000000"
+          },
+          {
+            "type": "binary",
+            "hex": "24315011626912001b22111708130400000000000000000e0000005a000000000000000000"
+          },
+          {
+            "type": "binary",
+            "hex": "24315011626912001b22111708140400000000000000000e0000005a000000723e18a61b01"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475604055531611002311111600311326144436028210791d016c0000001f070000000020c03c4f6d07d80ccf"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2475604055531611002311111600311326144436028210791d016c0000001f070000000020c03c4f6d07d80ccf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 7,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475605035891613002328091601152806086750106533350c00000000000a000000000000e1ff4f97007f1607"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2475605035891613002328091601152806086750106533350c00000000000a000000000000e1ff4f97007f1607"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 8,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28333132303832303032392c5730312c30323535332e333535352c452c323433382e303939372c532c412c3137313031322c3035333333392c302c382c32302c362c33312c352c32302c323029"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "28333132303832303032392c5730312c30323535332e333535352c452c323433382e303939372c532c412c3137313031322c3035333333392c302c382c32302c362c33312c352c32302c323029"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 9,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24312082002911001b171012053405243809970255335555000406140003ee2b91044d1f02"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24312082002911001b171012053405243809970255335555000406140003ee2b91044d1f02"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 10,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Jt600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Jt600FrameDecoderTest.testDecode#2",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28373536303430353535332c404a5429"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "28373536303430353535332c404a5429"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600FrameDecoderTest.java",
+        "line": 45
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2480006200111911003418042116225922348310113550543f12980000002d060000000020e028109228661f00010000868822040248195f000001cc0156"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2021-04-18T16:22:59.000Z",
+              "fixTimeMs": 1618762979000,
+              "valid": true,
+              "latitude": 22.580517,
+              "longitude": 113.917572
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000620011,P45,170720,020614,22.56035,N,114.01640,E,A,36,270,1,1,0008627839,0,0,24,5)",
+        "hex": "28383030303632303031312c5034352c3137303732302c3032303631342c32322e35363033352c4e2c3131342e30313634302c452c412c33362c3237302c312c312c303030383632373833392c302c302c32342c3529"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "driverUniqueId",
+                "keyRef": "Position.KEY_DRIVER_UNIQUE_ID",
+                "value": "0008627839",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000620011,P45,280222,091744,22.58161,N,113.91524,E,A,0,0,4,1,0000000000,1,0,4,37,868822040248195,0)",
+        "hex": "28383030303632303031312c5034352c3238303232322c3039313734342c32322e35383136312c4e2c3131332e39313532342c452c412c302c302c342c312c303030303030303030302c312c302c342c33372c3836383832323034303234383139352c3029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "odometer",
+                "keyRef": "Position.KEY_ODOMETER",
+                "value": 37000,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28383133303633303030312c312c3131302c574c4e45542c352c322c19042111353422348344113550520f0000190421113533e0172600041201681057040040000000310029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000620011,P52,2,113271)",
+        "hex": "28383030303632303031312c5035322c322c31313332373129"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000620011,P22,2)",
+        "hex": "28383030303632303031312c5032322c3229"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000620011,@JT)",
+        "hex": "28383030303632303031312c404a5429"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28383035343230313937332c312c3136382c574c4e45542c352c322c28022508595325169288057327940900002802250859551021220618730140644701011d4300000029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28373530303331333630392c32332c32392c574c4e45542c352c322c22071916311822350966113549495e1f232207191622591190702002fe0117623c0101134700000029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp1",
+                "keyRef": "Position.PREFIX_TEMP + 1",
+                "value": 27.5,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(2050018634,P45,051124,204046,9.861502,N,83.950336,W,A,1,0,1,1,0012260888,0,0,0)",
+        "hex": "28323035303031383633342c5034352c3035313132342c3230343034362c392e3836313530322c4e2c38332e3935303333362c572c412c312c302c312c312c303031323236303838382c302c302c3029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2480433966040111002718031919195822424550114158888e15a40000f124080000000000f00f110a24991900000df0c7"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(8000632862,P45,290322,132412,25.28217,S,57.54683,W,A,0,0,5,0,0000000000,0,0,9,0)",
+        "hex": "28383030303633323836322c5034352c3239303332322c3133323431322c32352e32383231372c532c35372e35343638332c572c412c302c302c352c302c303030303030303030302c302c302c392c3029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 55
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2480413009781914003406102107544354193631006213423b00000000006c070000000020e064f91ea0671d00020f0f0f0f0f0f0f0f0f0f07f100ea0f6e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 59
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2478807035371711003419081920061851380856003256223b000000000000070000000020c0ff965d54de1800000f0f0f0f0f0f0f0f0f0f02d600ea0a21"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 63
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475201509261611002313101503464722331560113555309f00000000002d0500cb206800f064109326381a03"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 67
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475810297431713003401010000030100000000000000000e000000000001000000000020e0641aba1b6f1b00000f0f0f0f0f0f0f0f0f0f000001942803"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 71
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2440811188882400a209060908045322564025113242329f0598000001003f0000002d0009060908050322564025113242329f0598000001003f0000002d0009060908051322564025113242329f0598000001003f0000002d0009060908052322564025113242329f0598000001003f0000002d0009060908053322564025113242329f0598000001003f0000002d0009060908054322564025113242329f0598000001003f0000002d001f"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 75
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24408111888823019509060908045322564025113242329f0598000001003f0000002d0009060908050322564025113242329f0598000001003f0000002d0009060908051322564025113242329f0598000001003f0000002d0009060908052322564025113242329f0598000001003f0000002d0009060908053322564025113242329f0598000001003f0000002d0009060908054322564025113242329f0598000001003f0000002d0009060908055322564025113242329f0598000001003f0000002d0009060908060322564025113242329f0598000001003f0000002d0009060908061322564025113242329f0598000001003f0000002d0009060908062322564025113242329f0598000001003f0000002d0009060908063322564025113242329f0598000001003f0000002d0009060908064322564025113242329f0598000001003f0000002d0009060908065322564025113242329f0598000001003f0000002d0009060908070322564025113242329f0598000001003f0000002d0009060908071322564025113242329f0598000001003f0000002d001f"
+      },
+      "expect": {
+        "count": 15,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 79
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475801263981711002713061813333723501622090221558f012f0000002a070000000020c055b88552191f000f0f0f07"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 83
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24408111888821001b09060908045322564025113242329f0598000001003f0000002d00ab"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 87
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475609213701711002701010000020200000000000000000e00000000000f000000000020c164cd7b00d516000f0f0f02"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 91
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24657060730131001b13111710361906538525079524797f000000000000000003f300036c"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 95
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24624090196121001b19071703493631277203074235752f295800005308010000768b0822"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 99
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24624090196123019519071703412131285623074214252f10560000130801000076850819071703420631282832074215165f172c0000030801000076850919071703422131282792074216635f222e0000130801000076850919071703423631282808074218261f212a0000130801000076860819071703435131283678074222928f08350000930801000076860919071703440631283003074223174f19500000930801000076870819071703445131279872074224584f07380000930801000076870819071703453631280643074227091f1b220000530801000076880919071703455131281043074228216f0a260000530801000076880819071703460631281229074228988f0c260000530801000076880819071703462131281551074229954f1f220000530801000076880919071703463631281289074230503f114e0000530801000076880819071703465131281186074230884f094f0000530801000076880819071703470631280308074231240f17500000530801000076880619071703472131280358074231636f0b1d0000530801000076890821"
+      },
+      "expect": {
+        "count": 15,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 103
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475604055531611002311111600311326144436028210791d016c0000001f070000000020c03c4f6d07d80ccf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 107
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475201509260111002313101503464722331560113555309f00000000002d0500cb206800f064109326381a03"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 111
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2475605035891613002328091601152806086750106533350c00000000000a000000000000e1ff4f97007f1607"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 115
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U01,040812,185302,T,22.564025,N,113.242329,E,5.21,152,9,32%,00000000000011,10133,5173,22,100,1)",
+        "hex": "28333330313231303030332c5530312c3034303831322c3138353330322c542c32322e3536343032352c4e2c3131332e3234323332392c452c352e32312c3135322c392c3332252c30303030303030303030303031312c31303133332c353137332c32322c3130302c3129"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 119
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U02,040812,185302,T,22.564025,N,113.242329,E,5,152,9,32%,00000000000011,10133,5173,22,100,1)",
+        "hex": "28333330313231303030332c5530322c3034303831322c3138353330322c542c32322e3536343032352c4e2c3131332e3234323332392c452c352c3135322c392c3332252c30303030303030303030303031312c31303133332c353137332c32322c3130302c3129"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 123
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U03,040812,185302,T,22.564025,N,113.242329,E,5,152,9,32%,00000000000011,10133,5173,22,100,1)",
+        "hex": "28333330313231303030332c5530332c3034303831322c3138353330322c542c32322e3536343032352c4e2c3131332e3234323332392c452c352c3135322c392c3332252c30303030303030303030303031312c31303133332c353137332c32322c3130302c3129"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 127
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U04)",
+        "hex": "28333330313231303030332c55303429"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 131
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U06,1,040812,185302,T,22.564025,N,113.242329,E,5,152,9,32%,0000000000011,10133,5173,22,100,1,300,100,10)",
+        "hex": "28333330313231303030332c5530362c312c3034303831322c3138353330322c542c32322e3536343032352c4e2c3131332e3234323332392c452c352c3135322c392c3332252c303030303030303030303031312c31303133332c353137332c32322c3130302c312c3330302c3130302c313029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 134
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3460311327,U01,220916,135251,T,9.552607,N,13.658292,W,0.31,0,9,0%,00001001000000,11012,10,27,0,0,33)",
+        "hex": "28333436303331313332372c5530312c3232303931362c3133353235312c542c392e3535323630372c4e2c31332e3635383239322c572c302e33312c302c392c30252c30303030313030313030303030302c31313031322c31302c32372c302c302c333329"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 138
+      }
+    },
+    {
+      "index": 44,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3460311327,U01,010100,000024,F,0.000000,N,0.000000,E,0.00,0,0,100%,00000001000000,263,1,18,0,0,33)",
+        "hex": "28333436303331313332372c5530312c3031303130302c3030303032342c462c302e3030303030302c4e2c302e3030303030302c452c302e30302c302c302c313030252c30303030303030313030303030302c3236332c312c31382c302c302c333329"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 142
+      }
+    },
+    {
+      "index": 45,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3460311327,@JT)",
+        "hex": "28333436303331313332372c404a5429"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 146
+      }
+    },
+    {
+      "index": 46,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3460311327,U06,11,220916,135643,T,9.552553,N,13.658265,W,0.61,0,9,100%,00000001000000,11012,10,30,0,0,126,0,30)",
+        "hex": "28333436303331313332372c5530362c31312c3232303931362c3133353634332c542c392e3535323535332c4e2c31332e3635383236352c572c302e36312c302c392c313030252c30303030303030313030303030302c31313031322c31302c33302c302c302c3132362c302c333029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 149
+      }
+    },
+    {
+      "index": 47,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3460311327,U06,10,220916,140619,T,9.552495,N,13.658227,W,0.43,0,7,0%,00101001000000,11012,10,0,0,0,126,0,30)",
+        "hex": "28333436303331313332372c5530362c31302c3232303931362c3134303631392c542c392e3535323439352c4e2c31332e3635383232372c572c302e34332c302c372c30252c30303130313030313030303030302c31313031322c31302c302c302c302c3132362c302c333029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 153
+      }
+    },
+    {
+      "index": 48,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24311021600111001b16021105591022329862114046227b0598095080012327951435161f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2011-02-16T05:59:10.000Z",
+              "fixTimeMs": 1297835950000,
+              "valid": true,
+              "latitude": 22.54977,
+              "longitude": -114.07705
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 157
+      }
+    },
+    {
+      "index": 49,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24312082002911001b171012052831243810120255336425001907190003fd2b91044d1fa0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 161
+      }
+    },
+    {
+      "index": 50,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24312082002911001b1710120533052438099702553358450004061e0003ee000000000c00"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 165
+      }
+    },
+    {
+      "index": 51,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24608111888821001b09060908045322564025113242329f0598000001003f0000002d00ab"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 169
+      }
+    },
+    {
+      "index": 52,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3110312099,W01,11404.6204,E,2232.9961,N,A,040511,063736,4,7,100,4,17,1,1,company)",
+        "hex": "28333131303331323039392c5730312c31313430342e363230342c452c323233322e393936312c4e2c412c3034303531312c3036333733362c342c372c3130302c342c31372c312c312c636f6d70616e7929"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2011-05-04T06:37:36.000Z",
+              "fixTimeMs": 1304491056000,
+              "valid": true,
+              "latitude": 22.54994,
+              "longitude": 114.07701
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 173
+      }
+    },
+    {
+      "index": 53,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3120820029,W01,02553.3555,E,2438.0997,S,A,171012,053339,0,8,20,6,31,5,20,20)",
+        "hex": "28333132303832303032392c5730312c30323535332e333535352c452c323433382e303939372c532c412c3137313031322c3035333333392c302c382c32302c362c33312c352c32302c323029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 177
+      }
+    },
+    {
+      "index": 54,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3330104377,U01,010100,010228,F,00.000000,N,000.000000,E,0,0,0,0%,00001000000000,741,14,22,0,206)",
+        "hex": "28333333303130343337372c5530312c3031303130302c3031303232382c462c30302e3030303030302c4e2c3030302e3030303030302c452c302c302c302c30252c30303030313030303030303030302c3734312c31342c32322c302c32303629"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 181
+      }
+    },
+    {
+      "index": 55,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 45
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(6221107674,2,U09,129,2,A,280513113036,E,02711.0500,S,1721.0876,A,030613171243,E,02756.7618,S,2300.0325,3491,538200,14400,1)",
+        "hex": "28363232313130373637342c322c5530392c3132392c322c412c3238303531333131333033362c452c30323731312e303530302c532c313732312e303837362c412c3033303631333137313234332c452c30323735362e373631382c532c323330302e303332352c333439312c3533383230302c31343430302c3129"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 185
+      }
+    },
+    {
+      "index": 56,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 46
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U02,040812,185302,T,00.000000,N,000.000000,E,0,0,0,0%,00000000000011,741,51,22,0,1,05)",
+        "hex": "28333330313231303030332c5530322c3034303831322c3138353330322c542c30302e3030303030302c4e2c3030302e3030303030302c452c302c302c302c30252c30303030303030303030303031312c3734312c35312c32322c302c312c303529"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 188
+      }
+    },
+    {
+      "index": 57,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 47
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3301210003,U06,4,250916,133207,T,7.011013,N,25.060708,W,27.61,102,10,0%,00101011000000,0,1,0,448,0,126,1,30)",
+        "hex": "28333330313231303030332c5530362c342c3235303931362c3133333230372c542c372e3031313031332c4e2c32352e3036303730382c572c32372e36312c3130322c31302c30252c30303130313031313030303030302c302c312c302c3434382c302c3132362c312c333029"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 192
+      }
+    },
+    {
+      "index": 58,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Jt600ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Jt600ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolDecoderTest.testDecode#1",
+        "step": 48
+      },
+      "input": {
+        "type": "buffer",
+        "text": "(3551001012,U01,010100,000032,F,0.000000,N,0.000000,E,0.00,0,0,10%,00000000010000,15748,7923,23,0,0,3E)",
+        "hex": "28333535313030313031322c5530312c3031303130302c3030303033322c462c302e3030303030302c4e2c302e3030303030302c452c302e30302c302c302c3130252c30303030303030303031303030302c31353734382c373932332c32332c302c302c334529"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolDecoderTest.java",
+        "line": 196
+      }
+    },
+    {
+      "index": 59,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Jt600ProtocolEncoderTest",
+        "method": "testEngineStop"
+      },
+      "handler": {
+        "class": "Jt600ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolEncoderTest.testEngineStop#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(S07,0)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 60,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Jt600ProtocolEncoderTest",
+        "method": "testEngineResume"
+      },
+      "handler": {
+        "class": "Jt600ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolEncoderTest.testEngineResume#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "type": {
+            "type": "string",
+            "value": "engineResume"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(S07,1)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 61,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Jt600ProtocolEncoderTest",
+        "method": "testSetTimezone"
+      },
+      "handler": {
+        "class": "Jt600ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolEncoderTest.testSetTimezone#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "type": {
+            "type": "string",
+            "value": "setTimezone"
+          },
+          "attributes": [
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+4"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(S09,1,240)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 62,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Jt600ProtocolEncoderTest",
+        "method": "testReboot"
+      },
+      "handler": {
+        "class": "Jt600ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Jt600ProtocolEncoderTest.testReboot#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "type": {
+            "type": "string",
+            "value": "rebootDevice"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "(S17)"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Jt600ProtocolEncoderTest.java",
+        "line": 57
+      }
+    }
+  ]
+}

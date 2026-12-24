@@ -1,0 +1,2299 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "atrack",
+  "protocolClass": "AtrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "AtrackFrameDecoder": [
+      "atrack"
+    ],
+    "AtrackProtocolDecoder": [
+      "atrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4052698c032a924f000147027fe5d7425f642e56060f031847bb68cb500719e26752c25bebc11c7fddce2b8ed4eff4ed863b187cc6653b5b1c1fc6803884d21aeeedae2ec6e72781d97e95b965610c1d107e5400cd5a7b7b3b592e676091c6a5893d80af9b3c63ae4de20d6e5bc60440bf2c299fbabfe268039d558e4b8589dd5173c926b7f51b916ba29f21d46ff9170793fe450072d691896e114fddce4fd29f7f2f9b74e41ca83814015e8a00ffd1f9bd475e2a44624e074a009455ab5628e39fce8036a09368cf1d2ba0d2653b979c0a00e9edc82335a56d1ee6071401d468b0f4cd761a743d011401d15b4636015721870dd0500695b2edabeabf2f4a00a514645cc83a739ad165f320c1ed401617a0a2800a2803ffd2faa68a004660aa598e00acd8f4d866d54eab3c7994284881fe11ebf5e68034e8a0086e674850927f0ae2bc4dafa5844659674451d39e49a00e1dae23d76ed67bb72211d109e4d5bd756da3b68a4b755021e30076a00cf31431a064e41e6a19a68d5396518f7a00f1ff008bfe27f31068766dbb7e1a723d3fbbf8d79aeb764748b489662be7ccbbb6820e07d4500734caa727765aa32ac0720e28026b4bb9ed7ccf2594798bb5b2a0f1f8f4a82800a2803fffd3f9b97352ae02e45004c808e4f7a997823bd005e86600618f26b7b4a9cab819fa500767a749b9403cd74162b903de803acd1e3c28aebf4d4c81401d05a4441fad682444738a00b712f2055f03e502802b14c5dffbc2ac106343ed4012a905411e94b40051401fffd4faa6992488980c793d0773400d54676df2f1e8b9e054b400564ebb77750c463b442d2119247f08f53e9401e7da85d6a12cd221d427217a856c60fe15caea9689292f2832bfac8777f3a00e67538ef150ff00665d9b4b95fba4aee46f623fa8ae26fbe24f88b49b87d3b5bd2a12e38ca3950e3d41e7228008be2ac02d423dadc09071c1047e791fcab96d77c79acdf92969279113f1c1cb7e7401876c4c939b8ba73230e5998e49ac4d66ee6bebd796462ddb9f4ed40140a12339e9dea225b1824d0025140051401fffd5f9bc676f6a7ae4af6e280255cf5c7153a7b0a0052d8715bba64bf32f39a00ed74694902bb1d306e65c500763a5afca2baed2"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "4052698c032a924f000147027fe5d7425f642e56060f031847bb68cb500719e26752c25bebc11c7fddce2b8ed4eff4ed863b187cc6653b5b1c1fc6803884d21aeeedae2ec6e72781d97e95b965610c1d107e5400cd5a7b7b3b592e676091c6a5893d80af9b3c63ae4de20d6e5bc60440bf2c299fbabfe268039d558e4b8589dd5173c926b7f51b916ba29f21d46ff9170793fe450072d691896e114fddce4fd29f7f2f9b74e41ca83814015e8a00ffd1f9bd475e2a44624e074a009455ab5628e39fce8036a09368cf1d2ba0d2653b979c0a00e9edc82335a56d1ee6071401d468b0f4cd761a743d011401d15b4636015721870dd0500695b2edabeabf2f4a00a514645cc83a739ad165f320c1ed401617a0a2800a2803ffd2faa68a004660aa598e00acd8f4d866d54eab3c7994284881fe11ebf5e68034e8a0086e674850927f0ae2bc4dafa5844659674451d39e49a00e1dae23d76ed67bb72211d109e4d5bd756da3b68a4b755021e30076a00cf31431a064e41e6a19a68d5396518f7a00f1ff008bfe27f31068766dbb7e1a723d3fbbf8d79aeb764748b489662be7ccbbb6820e07d4500734caa727765aa32ac0720e28026b4bb9ed7ccf2594798bb5b2a0f1f8f4a82800a2803fffd3f9b97352ae02e45004c808e4f7a997823bd005e86600618f26b7b4a9cab819fa500767a749b9403cd74162b903de803acd1e3c28aebf4d4c81401d05a4441fad682444738a00b712f2055f03e502802b14c5dffbc2ac106343ed4012a905411e94b40051401fffd4faa6992488980c793d0773400d54676df2f1e8b9e054b400564ebb77750c463b442d2119247f08f53e9401e7da85d6a12cd221d427217a856c60fe15caea9689292f2832bfac8777f3a00e67538ef150ff00665d9b4b95fba4aee46f623fa8ae26fbe24f88b49b87d3b5bd2a12e38ca3950e3d41e7228008be2ac02d423dadc09071c1047e791fcab96d77c79acdf92969279113f1c1cb7e7401876c4c939b8ba73230e5998e49ac4d66ee6bebd796462ddb9f4ed40140a12339e9dea225b1824d0025140051401fffd5f9bc676f6a7ae4af6e280255cf5c7153a7b0a0052d8715bba64bf32f39a00ed74694902bb1d306e65c500763a5afca2baed2"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40502c414246342c3532362c3939312c3335363936313037353933313136352c313533343338313635362c313533343338313635392c313533343338313635392c2d38383432393138382c34343237313232352c37302c322c3230303536332c392c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d5625425625434d25445425474c25474e254756254c43254d4525524c25525025534125534d255452254941254d502c302c3331303236302c31382c392c302c302c3254314b523332453238433730363138352c302c302c302c35342c383930313236303838313231353234373735392c3235322c36302c3132322c34312c3331303236303838313532343737352c302c687474703a2f2f6d6170732e676f6f676c652e636f6d2f6d6170733f713d34342e3237313232352c2d38382e343239313834201a2c3030393830303442303346343030393830303442303346343030393830303442303346333030393830303442303346343030393830303442303346343030393930303442303346343030393830303442303346343030393830303442303346343030393830303442303346343030393830303442303346331a2c3030343846463130303345381a2c302c3335363936313037353933313136352c302c3938302c31322c302c31382c35302c300d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "40502c414246342c3532362c3939312c3335363936313037353933313136352c313533343338313635362c313533343338313635392c313533343338313635392c2d38383432393138382c34343237313232352c37302c322c3230303536332c392c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d5625425625434d25445425474c25474e254756254c43254d4525524c25525025534125534d255452254941254d502c302c3331303236302c31382c392c302c302c3254314b523332453238433730363138352c302c302c302c35342c383930313236303838313231353234373735392c3235322c36302c3132322c34312c3331303236303838313532343737352c302c687474703a2f2f6d6170732e676f6f676c652e636f6d2f6d6170733f713d34342e3237313232352c2d38382e343239313834201a2c3030393830303442303346343030393830303442303346343030393830303442303346333030393830303442303346343030393830303442303346343030393930303442303346343030393830303442303346343030393830303442303346343030393830303442303346343030393830303442303346331a2c3030343846463130303345381a2c302c3335363936313037353933313136352c302c3938302c31322c302c31382c35302c300d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40502c383732442c3731322c36353232312c3335373239383037303432363439382c313533343731353836322c313533343731353836322c313533343732363437342c2d38383531303939352c34343236303637362c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134342c31360d0a313533343731353932312c313533343731353932322c313533343732363437342c2d38383531313032332c34343236303636382c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32382c31302c3331303236302c373838383637342c3134342c31360d0a313533343731353938322c313533343731353938322c313533343732363437342c2d38383531313034362c34343236303636382c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c392c3331303236302c373838383637342c3134342c31360d0a313533343731363034312c313533343731363034322c313533343732363437342c2d38383531313031312c34343236303636332c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134342c31360d0a313533343731363130322c313533343731363130322c313533343732363437342c2d38383531303938382c34343236303637362c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134352c31360d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "40502c383732442c3731322c36353232312c3335373239383037303432363439382c313533343731353836322c313533343731353836322c313533343732363437342c2d38383531303939352c34343236303637362c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134342c31360d0a313533343731353932312c313533343731353932322c313533343732363437342c2d38383531313032332c34343236303636382c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32382c31302c3331303236302c373838383637342c3134342c31360d0a313533343731353938322c313533343731353938322c313533343732363437342c2d38383531313034362c34343236303636382c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c392c3331303236302c373838383637342c3134342c31360d0a313533343731363034312c313533343731363034322c313533343732363437342c2d38383531313031312c34343236303636332c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134342c31360d0a313533343731363130322c313533343731363130322c313533343732363437342c2d38383531303938382c34343236303637362c3137362c322c35363832372c362c312c302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c32392c31302c3331303236302c373838383637342c3134352c31360d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40502c373542332c3132302c37393737392c3335383930313034383039313535342c32303138303431323134323531342c32303138303431323134323531342c32303138303431333030303635352c31363432333338392c34383137383730302c3130382c322c362e352c392c302c302c302c302c302c323030302c323030302c1a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "40502c373542332c3132302c37393737392c3335383930313034383039313535342c32303138303431323134323531342c32303138303431323134323531342c32303138303431333030303635352c31363432333338392c34383137383730302c3130382c322c362e352c392c302c302c302c302c302c323030302c323030302c1a0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "244f4b0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "244f4b0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fe0200014104d8f196820001"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "fe0200014104d8f196820001"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "AtrackFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "AtrackFrameDecoderTest.testDecode#2",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "40501e58003301e000014104d8f19682525ecd5d525ee344525ee35effc88815026ab4d70000020000104403de01000b0000000007d007d000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "40501e58003301e000014104d8f19682525ecd5d525ee344525ee35effc88815026ab4d70000020000104403de01000b0000000007d007d000"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackFrameDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4052698c032a924f000147027fe5d7425f642e56060f031847bb68cb500719e26752c25bebc11c7fddce2b8ed4eff4ed863b187cc6653b5b1c1fc6803884d21aeeedae2ec6e72781d97e95b965610c1d107e5400cd5a7b7b3b592e676091c6a5893d80af9b3c63ae4de20d6e5bc60440bf2c299fbabfe268039d558e4b8589dd5173c926b7f51b916ba29f21d46ff9170793fe450072d691896e114fddce4fd29f7f2f9b74e41ca83814015e8a00ffd1f9bd475e2a44624e074a009455ab5628e39fce8036a09368cf1d2ba0d2653b979c0a00e9edc82335a56d1ee6071401d468b0f4cd761a743d011401d15b4636015721870dd0500695b2edabeabf2f4a00a514645cc83a739ad165f320c1ed401617a0a2800a2803ffd2faa68a004660aa598e00acd8f4d866d54eab3c7994284881fe11ebf5e68034e8a0086e674850927f0ae2bc4dafa5844659674451d39e49a00e1dae23d76ed67bb72211d109e4d5bd756da3b68a4b755021e30076a00cf31431a064e41e6a19a68d5396518f7a00f1ff008bfe27f31068766dbb7e1a723d3fbbf8d79aeb764748b489662be7ccbbb6820e07d4500734caa727765aa32ac0720e28026b4bb9ed7ccf2594798bb5b2a0f1f8f4a82800a2803fffd3f9b97352ae02e45004c808e4f7a997823bd005e86600618f26b7b4a9cab819fa500767a749b9403cd74162b903de803acd1e3c28aebf4d4c81401d05a4441fad682444738a00b712f2055f03e502802b14c5dffbc2ac106343ed4012a905411e94b40051401fffd4faa6992488980c793d0773400d54676df2f1e8b9e054b400564ebb77750c463b442d2119247f08f53e9401e7da85d6a12cd221d427217a856c60fe15caea9689292f2832bfac8777f3a00e67538ef150ff00665d9b4b95fba4aee46f623fa8ae26fbe24f88b49b87d3b5bd2a12e38ca3950e3d41e7228008be2ac02d423dadc09071c1047e791fcab96d77c79acdf92969279113f1c1cb7e7401876c4c939b8ba73230e5998e49ac4d66ee6bebd796462ddb9f4ed40140a12339e9dea225b1824d0025140051401fffd5f9bc676f6a7ae4af6e280255cf5c7153a7b0a0052d8715bba64bf32f39a00ed74694902bb1d306e65c500763a5afca2baed2"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "03012c433538312c3135372c342c3335383838373039353933353839342c32303230303430313037353933312c32303230303430313037353933312c32303230303430313037353933312c32373933393534312c2d32363132313934332c3238382c302c3136322c31312c302c302c302c302c2c323030302c323030302c1a2c313537352c302c302c302c3132342c302c31302c302c302c302c302c3132352c302c372c302c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "@P,93D1,419,0,357766091026083,1557178589,1557178590,1557178590,-121899637,37406241,338,230,2809,8,0,0,0,0,,2000,2000,\r\n",
+        "hex": "40502c393344312c3431392c302c3335373736363039313032363038332c313535373137383538392c313535373137383539302c313535373137383539302c2d3132313839393633372c33373430363234312c3333382c3233302c323830392c382c302c302c302c302c2c323030302c323030302c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "@P,3A34,146,41431,353816057242284,20180622015809,20180622015809,20180622015809,9720689,4014230,61,2,0,20,1,0,0,0,0,2000,2000,12160,42,624,002,20009,20014,\r\n",
+        "hex": "40502c334133342c3134362c34313433312c3335333831363035373234323238342c32303138303632323031353830392c32303138303632323031353830392c32303138303632323031353830392c393732303638392c343031343233302c36312c322c302c32302c312c302c302c302c302c323030302c323030302c31323136302c34322c3632342c3030322c32303030392c32303031342c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "@P,1126,121,104547,358901048091554,20180412143513,20180412143514,20180413060000,16423389,48178700,108,2,6.5,9,0,0,0,0,0,2000,2000,\r\n",
+        "hex": "40502c313132362c3132312c3130343534372c3335383930313034383039313535342c32303138303431323134333531332c32303138303431323134333531342c32303138303431333036303030302c31363432333338392c34383137383730302c3130382c322c362e352c392c302c302c302c302c302c323030302c323030302c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "@P,434E,124,104655,358901048091554,20180412143706,20180412143706,20180413060107,16423389,48178700,108,121,6.5,10,0,0,0,0,0,2000,2000,\r\n",
+        "hex": "40502c343334452c3132342c3130343635352c3335383930313034383039313535342c32303138303431323134333730362c32303138303431323134333730362c32303138303431333036303130372c31363432333338392c34383137383730302c3130382c3132312c362e352c31302c302c302c302c302c302c323030302c323030302c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4050b5ed004a2523000310c83713f8c05a88b43e5a88b43f5a88b43f021e0ad5fffdc0a800f3020003059100080000000000000007d007d046554c533a463d3230393120743d3137204e3d3039303100"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$INFO=358683066267395,AX7,Rev.0.61 Build.1624,358683066267395,466924131626767,89886920041316267670,144,0,9,1,12,1,0\r\n",
+        "hex": "24494e464f3d3335383638333036363236373339352c4158372c5265762e302e3631204275696c642e313632342c3335383638333036363236373339352c3436363932343133313632363736372c38393838363932303034313331363236373637302c3134342c302c392c312c31322c312c300d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "0203b494003c00eb00014104d8dd3a3e07de011b0b1f0307de011b0b1f0307de011b0b1f0300307f28030574d30000020000000600160100020000000007d007d000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "405064e503092d8600000000000f54ab660786b0660786b0660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f002800660786ec660786ec660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f0028006607872866078728660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f0028006607876466078764660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f002800660787a0660787a0660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f002800660787dc660787dc660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f0028006607881866078818660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f0028006607885466078854660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f0028006607889066078890660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f002800660788cc660788cc660a12c4fa2e202d01cfd32a005a02000022b700060000000000000007d007d000254349254d56254256254d5400007f0028006607890866078908660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f0028006607894466078944660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f0028006607898066078980660a12c4fa2e202d01cfd32a005a02000022b700070000000000000007d007d000254349254d56254256254d5400007f002800"
+      },
+      "expect": {
+        "count": 13,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "4050d78502e01d29000312fa45441d6d647d8e67647d8e67647eef190205437c021846e6001a020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010c0000000000000000000000000000000000000000000000000e647d8e85647d8e86647eef190205437c021846e60019020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010c0000000000000000000000000000000000000000000000000e647d8ea3647d8ea4647eef190205437c021846e60019020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010b0000000000000000000000000000000000000000000000000e647d8ec1647d8ec2647eef190205437c021846e60019020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010a0000000000000000000000000000000000000000000000000e647d8edf647d8ee0647eef190205437c021846e60019020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010a0000000000000000000000000000000000000000000000000e647d8efd647d8efe647eef190205437c021846e60019020002d7f000070000000000000007d007d000254349254d5625525025564e254d4625454c25545225455425464c254d4c25464325534d25494e3025484125484225484325415400010a0000000000000000000000000000000000000000000000000e"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "405099280272000300014399e3f93d136438abdf644083f56440842afb2711c701b9eaee0067020003e0bb03de0000000000000007d007d00025434925454c25455425464325464c255250254d4c25534d25545225494125454f25564e254d56254256254548255a4c33255a4f3134255a4f3131255a4f3130255a4f32255a4c3400000000000000000000000000000000000000000000930025000000000000000000000000000000006438abdf644083f76440842afb2711c701b9eaee0067710003e0bb03de0100000000000007d007d00025434925454c25455425464325464c255250254d4c25534d25545225494125454f25564e254d56254256254548255a4c33255a4f3134255a4f3131255a4f3130255a4f32255a4c3400000000000000000000000000000000000000000000950025000000000000000000000000000000006438abdf644083f76440842afb2711c701b9eaee0067840003e0bb03de0100000000000007d007d00025434925454c25455425464325464c255250254d4c25534d25545225494125454f25564e254d56254256254548255a4c33255a4f3134255a4f3131255a4f3130255a4f32255a4c3400000000000000000000000000000000000000000000950025000000000000000000000000000000006438abdf644083f86440842afb2711c701b9eaee0067760003e0bb03de0100000000000007d007d00025434925454c25455425464325464c255250254d4c25534d25545225494125454f25564e254d56254256254548255a4c33255a4f3134255a4f3131255a4f3130255a4f32255a4c340000000000000000000000000000000000000000000095002500000000000000000000000000000000"
+      },
+      "expect": {
+        "count": 4,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,7A66,153,9022,863003048505515,20210207000103,20210207000103,20210207000103,103939276,1348903,97,2,5628,8,0,0,0,0,,2000,2000,\u001a,%CI%BC,3:224:F128833445E6002C09C6\r\n",
+        "hex": "40502c374136362c3135332c393032322c3836333030333034383530353531352c32303231303230373030303130332c32303231303230373030303130332c32303231303230373030303130332c3130333933393237362c313334383930332c39372c322c353632382c382c302c302c302c302c2c323030302c323030302c1a2c2543492542432c333a3232343a46313238383333343435453630303243303943360d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,9493,402,143,356961075931165,1546830150,1546830151,1546830151,-88429209,44271154,54,10,0,10,1,0,0,0,1858AE010000,2000,2000,\u001a,%CI%FL%ML%VN%PD%FC%EL%ET%AT%MF%MV%BV%DT%GN%GV%ME%RL%RP%SA%SM%TR%IA%MP,0,0,2T1KR32E28C706185,0,1,0,7,251,89,118,41,0,00A5001A040800A5001A040B00A5001A040C00A5001A040900A4001C040D00A50019040900A60019040900A4001B040B00A5001A040900A7001A040E\u001a,008CFE7C03C4\u001a,356961075931165,0,0,12,0,18,5,0\n",
+        "hex": "40502c393439332c3430322c3134332c3335363936313037353933313136352c313534363833303135302c313534363833303135312c313534363833303135312c2d38383432393230392c34343237313135342c35342c31302c302c31302c312c302c302c302c3138353841453031303030302c323030302c323030302c1a2c25434925464c254d4c25564e25504425464325454c254554254154254d46254d5625425625445425474e254756254d4525524c25525025534125534d255452254941254d502c302c302c3254314b523332453238433730363138352c302c312c302c372c3235312c38392c3131382c34312c302c3030413530303141303430383030413530303141303430423030413530303141303430433030413530303141303430393030413430303143303430443030413530303139303430393030413630303139303430393030413430303142303430423030413530303141303430393030413730303141303430451a2c3030384346453743303343341a2c3335363936313037353933313136352c302c302c31322c302c31382c352c300a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,FD34,720,12256,357520076794151,1535445349,1535445354,1535500603,106784149,-6283086,105,2,138,0,3,0,0,0,,2000,2000,\u001a,%CI%TR%MV%BV%AT%SA%ET%GQ%GS%PC%RP%OD%AV1%XS%VS,0,0,0,0,0,0,0,0,1011677,0,138,0,0,0\r\n1535445376,1535445374,1535500603,106783763,-6282981,105,101,138,6,2,0,0,0,,2000,2000,\u001a,%CI%TR%MV%BV%AT%SA%ET%GQ%GS%PC%RP%OD%AV1%XS%VS,0,141,41,60,12,0,0,7,1011677,0,138,0,0,0\r\n1535445380,1535445378,1535500603,106783763,-6282981,105,103,138,6,2,0,0,0,,2000,2000,\u001a,%CI%TR%MV%BV%AT%SA%ET%GQ%GS%PC%RP%OD%AV1%XS%VS,0,135,41,61,12,0,0,9,1011677,0,138,0,0,0\r\n1535445415,1535445415,1535500603,106783763,-6282981,105,2,138,7,2,0,0,0,,2000,2000,\u001a,%CI%TR%MV%BV%AT%SA%ET%GQ%GS%PC%RP%OD%AV1%XS%VS,0,135,41,61,12,0,21,10,1011677,0,138,0,0,0\r\n",
+        "hex": "40502c464433342c3732302c31323235362c3335373532303037363739343135312c313533353434353334392c313533353434353335342c313533353530303630332c3130363738343134392c2d363238333038362c3130352c322c3133382c302c332c302c302c302c2c323030302c323030302c1a2c254349255452254d56254256254154255341254554254751254753255043255250254f44254156312558532556532c302c302c302c302c302c302c302c302c313031313637372c302c3133382c302c302c300d0a313533353434353337362c313533353434353337342c313533353530303630332c3130363738333736332c2d363238323938312c3130352c3130312c3133382c362c322c302c302c302c2c323030302c323030302c1a2c254349255452254d56254256254154255341254554254751254753255043255250254f44254156312558532556532c302c3134312c34312c36302c31322c302c302c372c313031313637372c302c3133382c302c302c300d0a313533353434353338302c313533353434353337382c313533353530303630332c3130363738333736332c2d363238323938312c3130352c3130332c3133382c362c322c302c302c302c2c323030302c323030302c1a2c254349255452254d56254256254154255341254554254751254753255043255250254f44254156312558532556532c302c3133352c34312c36312c31322c302c302c392c313031313637372c302c3133382c302c302c300d0a313533353434353431352c313533353434353431352c313533353530303630332c3130363738333736332c2d363238323938312c3130352c322c3133382c372c322c302c302c302c2c323030302c323030302c1a2c254349255452254d56254256254154255341254554254751254753255043255250254f44254156312558532556532c302c3133352c34312c36312c31322c302c32312c31302c313031313637372c302c3133382c302c302c300d0a"
+      },
+      "expect": {
+        "count": 4,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,0EBB,687,1917,357298070426498,1534718280,1534718279,1534739774,-88643875,44210148,270,2,57128,6,1,130,0,0,,2000,2000,\u001a,%CI%GQ%GS%CN%CE%MV%SA,5,10,310260,7888593,137,16\r\n1534718283,1534718283,1534739774,-88645243,44210145,269,2,57129,6,1,129,0,0,,2000,2000,\u001a,%CI%GQ%GS%CN%CE%MV%SA,5,10,310260,7888593,137,16\r\n1534718286,1534718285,1534739774,-88646581,44210136,269,2,57130,6,1,127,0,0,,2000,2000,\u001a,%CI%GQ%GS%CN%CE%MV%SA,99,10,0,0,137,16\r\n1534718289,1534718288,1534739774,-88647911,44210123,269,2,57131,6,1,127,0,0,,2000,2000,\u001a,%CI%GQ%GS%CN%CE%MV%SA,99,10,0,0,137,16\r\n1534718292,1534718291,1534739774,-88649229,44210111,269,2,57132,6,1,124,0,0,,2000,2000,\u001a,%CI%GQ%GS%CN%CE%MV%SA,99,10,0,0,136,16\r\n",
+        "hex": "40502c304542422c3638372c313931372c3335373239383037303432363439382c313533343731383238302c313533343731383237392c313533343733393737342c2d38383634333837352c34343231303134382c3237302c322c35373132382c362c312c3133302c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c352c31302c3331303236302c373838383539332c3133372c31360d0a313533343731383238332c313533343731383238332c313533343733393737342c2d38383634353234332c34343231303134352c3236392c322c35373132392c362c312c3132392c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c352c31302c3331303236302c373838383539332c3133372c31360d0a313533343731383238362c313533343731383238352c313533343733393737342c2d38383634363538312c34343231303133362c3236392c322c35373133302c362c312c3132372c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c39392c31302c302c302c3133372c31360d0a313533343731383238392c313533343731383238382c313533343733393737342c2d38383634373931312c34343231303132332c3236392c322c35373133312c362c312c3132372c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c39392c31302c302c302c3133372c31360d0a313533343731383239322c313533343731383239312c313533343733393737342c2d38383634393232392c34343231303131312c3236392c322c35373133322c362c312c3132342c302c302c2c323030302c323030302c1a2c25434925475125475325434e254345254d562553412c39392c31302c302c302c3133362c31360d0a"
+      },
+      "expect": {
+        "count": 5,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 81
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "4050b63b02c401af000144a77a21281d5b79d8ef5b79d8ef5b79d8f0fab84831029f35580056020003144d00080100130000000007d007d00025434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d5625425625434d25445425474c25474e254756254c43254d4525524c25525025534125534d255452254941254d5000000000000004bbf41f0900003254314b5233324532384337303631383500000000000053005f3839303132363038383132313532343737353900000000fd078e0085002900011a2e3da1882700687474703a2f2f6d6170732e676f6f676c652e636f6d2f6d6170733f713d34332e3938383331322c2d38382e35383631383920000013ff4e04190023ff13041100a3ffdc0402009affde03fc00a4ffe3040c0093ffab03ee004dffbb04130012ff7a04180010ff6e04100037ff4d0402ffd8000c04140000000144a77a21281d0009470c00131b2b005b79d8f05b79d8f05b79d8f0fab8488e029f356f0043020003144d00080100170000000007d007d00025434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d5625425625434d25445425474c25474e254756254c43254d4525524c25525025534125534d255452254941254d5000000000000004bbf41f0900003254314b5233324532384337303631383500000000000052005f3839303132363038383132313532343737353900000000fd09190085002900011a2e3da1882700687474703a2f2f6d6170732e676f6f676c652e636f6d2f6d6170733f713d34332e3938383333352c2d38382e35383630393820000013ff4e04190023ff1304110017ff0c0424000cff30041a00a4ffe3040c0093ffab03ee004dffbb04130012ff7a04180010ff6e04100037ff4d0402ffd8000c04140000000144a77a21281d0009470c00171c2b00"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 89
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "405ad77c01670410000144a77a21281d5b74d2335b74d2335b74d233fabaf3bc02a38d3d010c0200030f8e000701001a0000000007d007d00025434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d5625425625434d25445425474c25474e254756254c43254d4525524c25525025534125534d255452254941254d5000000000000004bbf41c0900003254314b523332453238433730363138350000000000004800543839303132363038383132313532343737353900000000ec06a50089002900011a2e3da1882700687474703a2f2f6d6170732e676f6f676c652e636f6d2f6d6170733f713d34342e3237323935372c2d38382e34313132303120000075ff4903fb006fff63040a004dff5d04080030ffa10407003b001304060026000503f9001e002504020078ff6204000073ff7d03f9007aff6903f3ffc0001804040000000144a77a21281d00073f0c001a182400"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 94
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,6254,235,989,356961075931165,1534381563,1534381564,1534381564,-88429188,44271225,70,2,200563,8,1,0,0,0,,2000,2000,\u001a,%CI%CE%CN%GQ%GS%FL%ML%VN%PD%FC%EL%ET%CD%AT%MF%MV,0,310260,18,9,0,0,2T1KR32E28C706185,0,0,0,54,8901260881215247759,252,489,123",
+        "hex": "40502c363235342c3233352c3938392c3335363936313037353933313136352c313533343338313536332c313533343338313536342c313533343338313536342c2d38383432393138382c34343237313232352c37302c322c3230303536332c382c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d562c302c3331303236302c31382c392c302c302c3254314b523332453238433730363138352c302c302c302c35342c383930313236303838313231353234373735392c3235322c3438392c313233"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 98
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,27A6,663,707,356961075931165,1534211298,1534211297,1534211437,-88429190,44271135,288,2,200235,8,1,0,0,0,,2000,2000,\u001a,%CI%CE%CN%GQ%GS%FL%ML%VN%PD%FC%EL%ET%CD%AT%MF%MV,0,310260,17,9,0,0,2T1KR32E28C706185,0,0,0,80,8901260881215247759,251,59,124\r\n1534211353,1534211357,1534211437,-88429190,44271135,288,2,200235,7,1,0,0,0,,2000,2000,\u001a,%CI%CE%CN%GQ%GS%FL%ML%VN%PD%FC%EL%ET%CD%AT%MF%MV,0,310260,17,2,0,0,2T1KR32E28C706185,0,0,0,79,8901260881215247759,251,60,124\r\n1534211417,1534211417,1534211437,-88429190,44271135,288,2,200235,7,1,0,0,0,,2000,2000,\u001a,%CI%CE%CN%GQ%GS%FL%ML%VN%PD%FC%EL%ET%CD%AT%MF%MV,0,310260,17,2,0,0,2T1KR32E28C706185,0,0,0,78,8901260881215247759,251,56,124\r\n",
+        "hex": "40502c323741362c3636332c3730372c3335363936313037353933313136352c313533343231313239382c313533343231313239372c313533343231313433372c2d38383432393139302c34343237313133352c3238382c322c3230303233352c382c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d562c302c3331303236302c31372c392c302c302c3254314b523332453238433730363138352c302c302c302c38302c383930313236303838313231353234373735392c3235312c35392c3132340d0a313533343231313335332c313533343231313335372c313533343231313433372c2d38383432393139302c34343237313133352c3238382c322c3230303233352c372c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d562c302c3331303236302c31372c322c302c302c3254314b523332453238433730363138352c302c302c302c37392c383930313236303838313231353234373735392c3235312c36302c3132340d0a313533343231313431372c313533343231313431372c313533343231313433372c2d38383432393139302c34343237313133352c3238382c322c3230303233352c372c312c302c302c302c2c323030302c323030302c1a2c25434925434525434e25475125475325464c254d4c25564e25504425464325454c254554254344254154254d46254d562c302c3331303236302c31372c322c302c302c3254314b523332453238433730363138352c302c302c302c37382c383930313236303838313231353234373735392c3235312c35362c3132340d0a"
+      },
+      "expect": {
+        "count": 3,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 102
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,CA4B,122,1,358683064932578,1533633976,1533633975,1533633975,121562641,25082649,72,0,1638,15,0,0,1,0,,2000,2000,\u001a,%CI%MV%BV,143,0\r\n",
+        "hex": "40502c434134422c3132322c312c3335383638333036343933323537382c313533333633333937362c313533333633333937352c313533333633333937352c3132313536323634312c32353038323634392c37322c302c313633382c31352c302c302c312c302c2c323030302c323030302c1a2c254349254d562542562c3134332c300d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 110
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "405025e30096eb730001452efaf6a7d6562fe4f8562fe4f7562fe52c02a006d902273f810064650000e0f5000a0100000000000007d007d000254349255341254d5625425625475125415400090083002a1a000001a8562fe4f8562fe4f7562fe52c02a006d902273f810064020000e0f5000a0100000000000007d007d000254349255341254d5625425625475125415400090083002a1a000001a8"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 114
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "fe0200014104d8f196820001"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 121
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "40503835003300070001441c3d8ed1c400000000000000c9000000c900000000000000000000020000000003de0100000000000007d007d000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "location": {
+              "fixTime": "1970-01-01T00:00:00.000Z",
+              "fixTimeMs": 0,
+              "valid": true,
+              "latitude": 0,
+              "longitude": 0
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 124
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "4050993f005c000200014104d8f19682525666c252568c3c52568c63ffc8338402698885000002000009cf03de0100000000000007d007d000525666c252568c5a52568c63ffc8338402698885000002000009cf03de0100000000000007d007d000"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 128
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "40501e58003301e000014104d8f19682525ecd5d525ee344525ee35effc88815026ab4d70000020000104403de01000b0000000007d007d000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 133
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "40501e58003301e000014104d8f19682525ecd5d525ee344525ee35effc88815026ab4d70000020000104403de01000b0000000007d007d000000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 137
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "$OK\r\n",
+        "hex": "244f4b0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 141
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "config": [
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setLongDate",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "$ERROR=101\r\n",
+        "hex": "244552524f523d3130310d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 145
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecodeCustom"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecodeCustom#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setForm",
+          "args": [
+            {
+              "type": "string",
+              "value": "%AT%BV%MV%SA%VN%PD%IA%MP%EL%ET%FC%FL%RP%ML%MF%TR%EH%DL%EG%HA%HB%HC%IP%MT"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,7E02,186,0,357766091026083,1558908265,1558908266,1558908266,-121900220,37407524,175,2,6,6,1,39,0,0,,2000,2000, ,3,40,142,12,JN8AZ1MU1BW066090,0,30,0,58,90,22,72,1187,0,1232,9,409,0,1,0,0,0,0,1\r\n",
+        "hex": "40502c374530322c3138362c302c3335373736363039313032363038332c313535383930383236352c313535383930383236362c313535383930383236362c2d3132313930303232302c33373430373532342c3137352c322c362c362c312c33392c302c302c2c323030302c323030302c202c332c34302c3134322c31322c4a4e38415a314d553142573036363039302c302c33302c302c35382c39302c32322c37322c313138372c302c313233322c392c3430392c302c312c302c302c302c302c310d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 160
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecodeCustom"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecodeCustom#1",
+        "step": 2
+      },
+      "config": [
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setForm",
+          "args": [
+            {
+              "type": "string",
+              "value": "%AT%BV%MV%SA%VN%PD%IA%MP%EL%ET%FC%FL%RP%ML%MF%TR%EH%DL%EG%HA%HB%HC%IP%MT"
+            }
+          ]
+        },
+        {
+          "method": "setForm",
+          "args": [
+            {
+              "type": "string",
+              "value": "%AT%BV%CD%CE%CM%CN%DT%GN%GQ%GS%GV%LC%ME%MV%RL%SA%SM%CS%HT%VN%PD%IA%MP%EL%ET%FC%FL%RP%ML%MF%TR%EH%CR%DL%EG%HA%HB%HC%IP%MT%PF"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "buffer",
+        "text": "@P,DCCE,422,5818,357766091026083,1557904779,1557904780,1557904780,-121899644,37406291,129,2,21,10,0,0,0,0,,2000,2000,\u001a,13,40,8942310017000752067,21096194,295050910083206,310260,0,FF00001F0393FF01001E0395FF01001E0394FF01001F0393FF02001D0393FF00001F0394FF0100200394FF01001F0393FF02001F0395FF0100200394\u001a,20,10,002C005C03B4\u001a,14953,357766091026083,125,38,11,0,1,Device:Fail,JN8AZ1MU1BW066090,0,0,0,0,0,99,0,0,0,0,0,264,5,0,0,0,0,0,0,0,0\r\n",
+        "hex": "40502c444343452c3432322c353831382c3335373736363039313032363038332c313535373930343737392c313535373930343738302c313535373930343738302c2d3132313839393634342c33373430363239312c3132392c322c32312c31302c302c302c302c302c2c323030302c323030302c1a2c31332c34302c383934323331303031373030303735323036372c32313039363139342c3239353035303931303038333230362c3331303236302c302c4646303030303146303339334646303130303145303339354646303130303145303339344646303130303146303339334646303230303144303339334646303030303146303339344646303130303230303339344646303130303146303339334646303230303146303339354646303130303230303339341a2c32302c31302c3030324330303543303342341a2c31343935332c3335373736363039313032363038332c3132352c33382c31312c302c312c4465766963653a4661696c2c4a4e38415a314d553142573036363039302c302c302c302c302c302c39392c302c302c302c302c302c3236342c352c302c302c302c302c302c302c302c300d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 166
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "AtrackProtocolDecoderTest",
+        "method": "testDecodeBeacon"
+      },
+      "handler": {
+        "class": "AtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AtrackProtocolDecoderTest.testDecodeBeacon#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setCustom",
+          "args": [
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ]
+        },
+        {
+          "method": "setForm",
+          "args": [
+            {
+              "type": "string",
+              "value": "%BC"
+            }
+          ]
+        },
+        {
+          "method": "setFrameMask",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "40502c434239442c3638372c32353637372c3836363036393036363732353437322c313733383838393238332c313734333733333839352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c304445304344394638463146343046453039324430424130433546300d0a313733383838393238332c313734333733333930352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c304445304344394638463146343046453039324530424130433546300d0a313733383838393238332c313734333733333931352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c0d0a313733383838393238332c313734333733333932352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c304445304344394638463146343046453039324530423934433545420d0a313733383838393238332c313734333733333933352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c304445304344394638463146343046453039324530423934433545420d0a313733383838393238332c313734333733333934352c313734333733343336382c3135333030383837362c2d32373435363632332c3132302c322c313531322c3939302c302c35332c302c302c2c323030302c323030302c1a2c0d0a"
+      },
+      "expect": {
+        "count": 6,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "tag1Temp",
+                "value": 23.49,
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AtrackProtocolDecoderTest.java",
+        "line": 181
+      }
+    }
+  ]
+}

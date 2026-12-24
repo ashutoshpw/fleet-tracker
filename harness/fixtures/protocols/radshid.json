@@ -1,0 +1,228 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "radshid",
+  "protocolClass": "RadshidProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RadshidProtocolDecoder": [
+      "radshid"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "RadshidProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RadshidProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RadshidProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "670100000100208f440301e0000000000000006af891140000090000008000001200000000c000153f88a31ea5d6700458013c100a490d84007a000000164d0000f8000000000000000000646279640002000070c20000a0c14700bc9eb9f7d1020400b00100000b0000009d080000582f00006400000036000000caffffff01e0000000000000006af8905e0300030000008000009700000000c000153f8a221ea5def8046b015d100a490d840079000000614c0000f8000100000000000000646279640002000070c20000a0c12200bc9eb9f7d1020400b00100000b0000009d080000582f00006400000036000000c9ffffff01e0000000000000006af88fa80000010000008000000000000000c000153f8a221ea5def8046600491009490d840078000000ac4b0000f8000000000000000000646279640002000070c20000a0c18200bc9eb9f7d1020400b00100000b0000009d080000582f00006400000036000000daffffff93f9"
+      },
+      "expect": {
+        "count": 3,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "distance",
+                "keyRef": "Position.KEY_DISTANCE",
+                "value": 18,
+                "type": "long"
+              }
+            ]
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RadshidProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RadshidProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RadshidProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "7d0000000100208f440101e0000000000000006af8eafd0000000000008000000000000000c00013f611041cd5041a04cf01520c0d490d8400e7010000e1a60000f800000000000000000057227a640002000070c20000a0c1d000bc9eb9f7d1020400b00100000b0000007d060000465000006d00000015000000c3ffffff8e6a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "RadshidProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RadshidProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RadshidProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "a800000001001f60ca0201fc0000000000000063959bb800000000000080000000000000008000150c37a81c0427aeff9a00000d0924076000040000007802000014000000ca0100007702432277640000400600002c0100003401fc0000000000000063959bbd00000000000080000000000000008000150c37a81c0427aeff9a00000c0a24076000050000007902000014000000ca0100000000432277640000400600002c010000682e6e"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 11.9,
+                "type": "double"
+              }
+            ]
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "RadshidProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RadshidProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RadshidProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "600000000114fcfb160201e0000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a010001f3000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a0100657a"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RadshidProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RadshidProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RadshidProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5200000001001e9bfd01e00100000000000000659d4c795151635b04df000000130001e275e00015896cf81e04d54a052401300e0f1e020b067f000000a33d0000000000000000000000001c6b000b29a5a514a5cdd9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidProtocolDecoderTest.java",
+        "line": 34
+      }
+    }
+  ]
+}
