@@ -1,0 +1,566 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "mictrack",
+  "protocolClass": "MictrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "MictrackProtocolDecoder": [
+      "mictrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;5;867035041396795;Y1;220111085741+test,8c:53:c3:db:e7:26,-58,jiuide-842,80:26:89:f0:5e:4f,-74,jiu2ide 403,94:e4:4b:0a:31:08,-75,jiu3ide,7a:91:e9:50:26:0b,-85,CNet-9rNe,78:91:e9:40:26:0b,-87+0+4092+1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "867035041390699 netlock=Success!"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "netlock=Success",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "mode=Success!"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "mode=Success",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;6;866425031361423;R0;10+190109091803+22.63827+114.02922+2.14+69+2+3744+113"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2019-01-09T09:18:03.000Z",
+              "fixTimeMs": 1547025483000,
+              "valid": true,
+              "latitude": 22.63827,
+              "longitude": 114.02922
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;6;866425031377981;R1;190108024848+6a:db:54:5a:79:6d,-91,00:9a:cd:a2:e6:21,-94+3+3831+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;1;866425031379169;R2;181129081017+0,21681,20616,460+4+3976+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;1;866425031379169;R3;181129081017+0,167910723,14924,460,176+4+3976+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;6;866425031377981;R12;190108024848+6a:db:54:5a:79:6d,-91,00:9a:cd:a2:e6:21,-94+0,21681,20616,460+3+3831+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;6;866425031377981;R13;190108024848+6a:db:54:5a:79:6d,-91,00:9a:cd:a2:e6:21,-94+0,167910723,14924,460,176+3+3831+0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeStandard"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeStandard#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "MT;5;866425031379169;RH;5+190116112648+0+0+0+0+11+3954+1"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeLowAltitude"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeLowAltitude#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "861836051888035$162835.00,A,4139.6460,N,07009.7239,W,,41.53,-25.8,220621"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeLowAltitude"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeLowAltitude#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "861108032038761$062232.00,A,2238.2832,N,11401.7381,E,0.01,309.62,95.0,131117"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeLowAltitude"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeLowAltitude#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "861108032038761$062232.00,A,2238.2832,N,11401.7381,E,0.01,309.62,95.0,131117$062332.00,A,2238.2836,N,11401.7386,E,0.06,209.62,95.0,131117"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 68
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MictrackProtocolDecoderTest",
+        "method": "testDecodeLowAltitude"
+      },
+      "handler": {
+        "class": "MictrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MictrackProtocolDecoderTest.testDecodeLowAltitude#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "861108032038761$062232.00,A,2238.2832,N,11401.7381,E,0.01,309.62,95.0,131117"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-11-13T06:22:32.000Z",
+              "fixTimeMs": 1510554152000,
+              "valid": true,
+              "latitude": 22.63806,
+              "longitude": 114.028976
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MictrackProtocolDecoderTest.java",
+        "line": 73
+      }
+    }
+  ]
+}

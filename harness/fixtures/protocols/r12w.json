@@ -1,0 +1,48 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "r12w",
+  "protocolClass": "R12wProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/R12wProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "R12wProtocolDecoder": [
+      "r12w"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "R12wProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "R12wProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "R12wProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$HX,0001,860721009104316,e92c,933402042499509,55792760080,12345678,01,a8d940a9,#,50,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/R12wProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

@@ -21,13 +21,21 @@ The smoke test creates the first user on an empty server, which becomes the admi
 
 ## Ports
 
+The default is tunnel only: nothing is open on the VM's public IP.
+
 | Port | Who uses it | How it is reached |
 | --- | --- | --- |
-| 8082 | Web UI and REST API | Bound to `127.0.0.1` only. The tunnel reaches it over the compose network at `http://traccar:8082`. |
-| 5055 | OsmAnd, the two phone apps | Through the tunnel at `http://traccar:5055`, or the VM's public IP. |
-| 5000 to 5500 | Socket trackers, TCP and UDP | The VM's public IP only. Cloudflare's free plan doesn't carry raw TCP or UDP. |
+| 8082 | Web UI and REST API | Cloudflare Tunnel, at `http://traccar:8082` on the compose network. Also `127.0.0.1:8082` on the VM. |
+| 5055 | OsmAnd, the two phone apps | Cloudflare Tunnel, at `http://traccar:5055`. Also `127.0.0.1:5055` on the VM. |
+| 5000 to 5500 | Hardware trackers that speak raw TCP or UDP | Off by default. Add `compose.public-ports.yaml` to publish them on the VM's public IP. |
 
-Publishing 1,000 ports starts many docker-proxy processes. Set `DEVICE_PORTS` in `.env` to a smaller range, such as the ports of the trackers you actually use.
+Cloudflare Tunnel on the free plan carries web traffic only, so hardware trackers that open raw TCP or UDP sockets can't use it. The phone apps and other HTTP trackers can. When the first hardware tracker arrives, either publish its port with the override file or move ingest to a VM with a public IP:
+
+```sh
+docker compose -f compose.yaml -f compose.public-ports.yaml --profile tunnel up -d
+```
+
+Set `DEVICE_PORTS` in `.env` to just the ports of the trackers you use, since each published port starts a docker-proxy process.
 
 ## Tunnel hostnames
 
@@ -36,7 +44,7 @@ Create a remotely managed tunnel in Cloudflare and put its token in `TUNNEL_TOKE
 - `fleet-traccar.w3dev.app` to `http://traccar:8082`
 - `fleet-osmand.w3dev.app` to `http://traccar:5055`
 
-These names are suggestions. Socket trackers need a DNS-only record that points at the VM's public IP.
+These names are suggestions. In the phone apps, set the server address to the OsmAnd hostname, for example `https://fleet-osmand.w3dev.app`.
 
 ## Configuration
 

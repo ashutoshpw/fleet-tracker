@@ -1,0 +1,199 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "enfora",
+  "protocolClass": "EnforaProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "EnforaProtocolDecoder": [
+      "enfora"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EnforaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EnforaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EnforaProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "000a08002020202020303131303730303030353730323637"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EnforaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EnforaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EnforaProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "003b000502000000000820202020202030313130373030303035373032363720383a000000000d00508401358e640032b37700000367b00000a804"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EnforaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EnforaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EnforaProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "007100040200202020202020202020382020202020202031323334353637383930313233343520313320244750524d432c3232333135322e30302c412c333530392e3836303539342c4e2c30333332322e3734333838372c452c302e302c302e302c3032303631322c2c2c412a35320d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2012-06-02T22:31:52.000Z",
+              "fixTimeMs": 1338676312000,
+              "valid": true,
+              "latitude": 35.16434,
+              "longitude": 33.37906
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EnforaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EnforaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EnforaProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "007600040200202020202020202020382020202020202030313138393230303036303831383920313320244750524d432c3137313834312e30302c412c333530392e3835323431302c4e2c30333332322e3735393131332c452c302e302c302e302c3137303731322c332e342c572c412a32350d0a00"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EnforaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EnforaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EnforaProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "006a000a081000202020202020202020333320202020202038363130373430323137313936353620204750524d432c3136313234382e30302c412c333433322e36393231312c532c30353833312e30323231372c572c302e3034382c2c3232303831342c2c2c412a3734"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EnforaProtocolDecoderTest.java",
+        "line": 27
+      }
+    }
+  ]
+}

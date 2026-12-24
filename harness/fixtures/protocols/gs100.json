@@ -1,0 +1,134 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gs100",
+  "protocolClass": "Gs100Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Gs100ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Gs100ProtocolDecoder": [
+      "gs100"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Gs100ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gs100ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gs100ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "474c490f383632343632303332353036373030133839333831303131363039313838343837323546084657312e302e3236"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gs100ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Gs100ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gs100ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gs100ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "47440416900000124833220421018478956c445263460110426616900000124838220421018478907c445263470055824116900000124839220421018478890c445263440091526116900000124840220421018478867c4452634401312272"
+      },
+      "expect": {
+        "count": 4,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gs100ProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "Gs100ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gs100ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gs100ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "47440216900000064113030417020236402c452286650051929716900000064115030417020236408c4522866800379020"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gs100ProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

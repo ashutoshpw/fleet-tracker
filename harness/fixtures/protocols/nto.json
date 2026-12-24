@@ -1,0 +1,59 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "nto",
+  "protocolClass": "NtoProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/NtoProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "NtoProtocolDecoder": [
+      "nto"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "NtoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "NtoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "NtoProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "^NB,880002023090601,N00,050923,233519,V,N,2236.1994,E,11315.4645,5,0,000000000000,460:00:0:75217090,-04:00,,1693971319,31,2DA5"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2023-09-05T23:35:19.000Z",
+              "fixTimeMs": 1693956919000,
+              "valid": false,
+              "latitude": 22.60332,
+              "longitude": 113.25774
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/NtoProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

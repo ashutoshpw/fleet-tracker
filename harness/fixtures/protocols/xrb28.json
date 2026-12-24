@@ -1,0 +1,392 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "xrb28",
+  "protocolClass": "Xrb28Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Xrb28ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "Xrb28ProtocolDecoder": [
+      "xrb28"
+    ],
+    "Xrb28ProtocolEncoder": [
+      "xrb28"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "*SCOR,OM,123456789123456,Q0,412,80,28#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "*SCOR,OM,867584030387299,D0,0,012102.00,A,0608.00062,S,10659.70331,E,12,0.69,151118,30.3,M,A#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "*SCOR,OM,863158022988725,H0,0,412,28,80,0#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "*HBCR,OM,123456789123456,R0,0,55,1234,1497689816#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "*HBCR,OM,123456789123456,D0,0,124458.00,A,2237.7514,N,11408.6214,E,6,0.21,151216,10,M,A#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "*SCOR,OM,863158022988725,D0,0,124458.00,A,2237.7514,N,11408.6214,E,6,0.21,151216,10,M,A#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xrb28ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "*SCOR,NG,868020030308430,D0,1,020455.00,A,2359.36129,S,04615.24677,W,12,0.72,201119,8.5,M,A#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 7,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xrb28ProtocolEncoderTest",
+        "method": "testEncodePositionPeriodic"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolEncoderTest.testEncodePositionPeriodic#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 300
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "ÿÿ*SCOS,OM,123456789012345,D1,300#\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolEncoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 8,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xrb28ProtocolEncoderTest",
+        "method": "testEncodeCustom"
+      },
+      "handler": {
+        "class": "Xrb28ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xrb28ProtocolEncoderTest.testEncodeCustom#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "S7,0,3,0,0,20,25"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "ÿÿ*SCOS,OM,123456789012345,S7,0,3,0,0,20,25#\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xrb28ProtocolEncoderTest.java",
+        "line": 34
+      }
+    }
+  ]
+}
