@@ -1,0 +1,36 @@
+/**
+ * Texts that Traccar's translation files do not have. English only for now. A key added to
+ * a file in l10n/ takes precedence, so they can be translated there one by one.
+ */
+export const fleetStrings = {
+  fleetContinueWithEmail: 'Continue with Email',
+  fleetContinueWithGoogle: 'Continue with Google',
+  fleetCreateAccount: 'Create account',
+  fleetSignIn: 'Sign in',
+  fleetSignInTitle: 'Sign in to {title}',
+  fleetNewHere: 'New here?',
+  fleetHaveAccount: 'Already have an account?',
+  fleetForgotPassword: 'Forgot password?',
+  fleetChangeEmail: 'Change',
+  fleetOr: 'or',
+  fleetFirstAccount: 'This is a new server. The first account becomes its administrator.',
+  fleetShowPassword: 'Show password',
+  fleetHidePassword: 'Hide password',
+  fleetTryAgain: 'Try again',
+  fleetOffline: 'Live updates are paused. Reconnecting.',
+  fleetSomethingWrong: 'Something went wrong',
+  fleetNotBuilt: 'This page is not built yet.',
+  fleetMenu: 'Menu',
+  fleetBack: 'Back',
+  fleetClose: 'Close',
+  fleetClear: 'Clear',
+  fleetExpandMenu: 'Expand menu',
+  fleetCollapseMenu: 'Collapse menu',
+  fleetActions: 'Actions',
+  fleetShowOnMap: 'Show on map',
+  fleetHideMap: 'Hide map',
+  fleetMapLayers: 'Map layers',
+  fleetPreviousPeriod: 'Previous period',
+  fleetNextPeriod: 'Next period',
+  fleetSelectDevice: 'Choose a device and a period to see the report.',
+} as const;
