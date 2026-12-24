@@ -23,28 +23,34 @@ export type RecordedEvent =
 export const toHex = (bytes: Uint8Array): string => Buffer.from(bytes).toString("hex");
 export const fromHex = (hex: string): Uint8Array<ArrayBuffer> => new Uint8Array(Buffer.from(hex, "hex"));
 
-/** Headers that change between servers and say nothing about the device. */
+/** Headers that change between servers, or carry secrets or the device's IP, and say nothing about the protocol. */
 export const DROPPED_HEADERS = new Set([
   "host",
   "connection",
   "content-length",
   "accept-encoding",
-  "cf-connecting-ip",
-  "cf-ipcountry",
-  "cf-ray",
-  "cf-visitor",
   "cdn-loop",
-  "x-forwarded-for",
-  "x-forwarded-proto",
+  "forwarded",
+  "true-client-ip",
   "x-real-ip",
+  "via",
   "cookie",
   "authorization",
+  "proxy-authorization",
 ]);
+
+/** Header name prefixes that are dropped too: everything Cloudflare adds (cf-ray, cf-access-jwt-assertion, ...) and proxy headers. */
+export const DROPPED_HEADER_PREFIXES = ["cf-", "x-forwarded-"];
+
+export function isDroppedHeader(name: string): boolean {
+  const key = name.toLowerCase();
+  return DROPPED_HEADERS.has(key) || DROPPED_HEADER_PREFIXES.some((p) => key.startsWith(p));
+}
 
 export function keepHeaders(headers: Headers): Record<string, string> {
   const out: Record<string, string> = {};
   headers.forEach((value, key) => {
-    if (!DROPPED_HEADERS.has(key.toLowerCase())) out[key.toLowerCase()] = value;
+    if (!isDroppedHeader(key)) out[key.toLowerCase()] = value;
   });
   return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
 }

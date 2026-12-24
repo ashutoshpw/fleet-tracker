@@ -3,6 +3,7 @@ import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { proxyHttp, proxyTcp, proxyUdp } from "./proxy";
 import { readRecording, replay, type ReplayTarget } from "./replay";
+import { keepPruning, retentionDays } from "./retention";
 import { parseRoutes } from "./routes";
 import { RecordingWriter } from "./writer";
 
@@ -11,10 +12,11 @@ const usage = `fleet-recorder
   record   Sits in front of a tracking server and records every device conversation.
            RECORDER_ROUTES="osmand=http:5055->traccar:5055,gt06=tcp:5023->traccar:5023"
            RECORDER_DIR=/recordings (default ./recordings)
+           RECORDER_RETENTION_DAYS=14 (default 14; deletes older day files; 0 keeps everything)
 
   replay   Sends recordings to another server and compares its answers.
            replay <file-or-folder>... --host <host> [--port route=port]... [--default-port <port>]
-                  [--http route=https://base]... [--timeout-ms 2000] [--json]
+                  [--http route=https://base]... [--timeout-ms 2000] [--quiet-ms 300] [--json]
 `;
 
 function files(paths: string[]): string[] {
@@ -32,8 +34,14 @@ function files(paths: string[]): string[] {
 async function record() {
   const routes = parseRoutes(process.env.RECORDER_ROUTES ?? "");
   if (!routes.length) throw new Error("Set RECORDER_ROUTES, for example osmand=http:5055->traccar:5055");
-  const writer = new RecordingWriter(process.env.RECORDER_DIR ?? "recordings");
+  const dir = process.env.RECORDER_DIR ?? "recordings";
+  const days = retentionDays(process.env.RECORDER_RETENTION_DAYS);
+  const writer = new RecordingWriter(dir);
   const stops: (() => void)[] = [];
+  if (days > 0) {
+    stops.push(keepPruning(dir, days));
+    console.log(`keeping ${days} days of recordings in ${dir}`);
+  } else console.log(`keeping every recording in ${dir}`);
   for (const route of routes) {
     if (route.transport === "tcp") {
       const l = proxyTcp(route, writer);
@@ -77,6 +85,7 @@ async function replayCommand(args: string[]) {
       const at = v.indexOf("=");
       target.httpBase![v.slice(0, at)] = v.slice(at + 1);
     } else if (a === "--timeout-ms") target.replyTimeoutMs = Number(next());
+    else if (a === "--quiet-ms") target.quietMs = Number(next());
     else if (a === "--json") json = true;
     else inputs.push(a);
   }

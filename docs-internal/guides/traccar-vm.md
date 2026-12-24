@@ -50,4 +50,6 @@ To keep real device conversations for replaying against Fleet, add the recorder:
 docker compose -f compose.yaml -f compose.recorder.yaml --profile tunnel up -d
 ```
 
-Then point the tunnel's OsmAnd hostname at `http://recorder:5055`. See `harness/recorder/README.md` for adding hardware tracker routes and for replaying.
+Then point the tunnel's OsmAnd hostname at `http://recorder:5055`. Recordings stay on the VM in the `recordings` volume, and day files older than `RECORDER_RETENTION_DAYS` (default 14) are deleted.
+
+To record a hardware tracker, add its route to `RECORDER_ROUTES` and publish its port on the `recorder` service instead of on Traccar: take it out of `DEVICE_PORTS`, and don't publish it with `compose.public-ports.yaml` at the same time. See `harness/recorder/README.md` for routes and for replaying.
