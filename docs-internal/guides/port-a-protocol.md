@@ -19,7 +19,8 @@ Start from three finished files: `freedom.rs` (text), `noran.rs` (binary, with c
 - Arithmetic wraps, as in Java. Shifts by a variable use `wrapping_shl` and `wrapping_shr`. `>>>` on an `int` is a shift of the value cast to `u32`.
 - `(short)`, `(byte)` and `(int)` casts are `as i16 as i32`, `as i8 as i32` and `as i32`. A Java cast from `double` to `int` saturates, and so does Rust's.
 - `position.set` ignores `None` and `""`, as in Java. `position.add` takes an optional pair.
-- Text is ASCII with U+FFFD for other bytes in `read_string` and `to_ascii`. Use `to_utf8` where Java names UTF-8.
+- `read_string` and `to_ascii` decode like Netty 4.2 does for ASCII: a byte above 127 becomes the Latin-1 character with the same number. Use `to_utf8` where Java names UTF-8, and `java::ascii_bytes` where Java calls `getBytes(US_ASCII)`.
+- Java's `trim()` is `java::trim`. Rust's own `trim` keeps control characters.
 - `String.format` becomes `format!`. A number joined to text prints as in Java; for an `f64` use `java::double_to_string`.
 - `java.util.regex` patterns built with `Pattern.compile` use `Pattern::new`. `PatternBuilder` has the same methods in snake case. A Java `PatternBuilder` without `Parser` works the same way.
 - The system time zone of the server is UTC.
@@ -38,6 +39,6 @@ Start from three finished files: `freedom.rs` (text), `noran.rs` (binary, with c
 cargo test -p fleet-protocols gt06
 ```
 
-A protocol is done when its test passes with no change to the vectors. Two protocols have no vectors because Traccar has no tests for them; say so in the file.
+A protocol is done when its test passes with no change to the vectors. Traccar has no tests for `apel`, `carcell` and `mta6`. The vectors of the first two were recorded from Traccar with made-up input; `mta6` has only its own unit tests.
 
 The vectors come from `harness/fixtures` and a recording of Traccar's classes. `crates/protocols/tools/build-vectors.py` joins them.

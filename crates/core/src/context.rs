@@ -90,6 +90,7 @@ pub struct Context {
     close: bool,
     model_override: Option<String>,
     media: Option<ByteBuf>,
+    media_capacity: i32,
     media_session: Option<SessionRef>,
     state: HashMap<TypeId, Box<dyn Any + Send>>,
 }
@@ -105,6 +106,7 @@ impl Context {
             close: false,
             model_override: None,
             media: None,
+            media_capacity: 0,
             media_session: None,
             state: HashMap::new(),
         }
@@ -327,14 +329,17 @@ impl Context {
 
     /// Buffer for a photo that arrives in pieces. Java `newMediaBuffer()`.
     pub fn new_media_buffer(&mut self) -> &mut ByteBuf {
+        self.media_capacity = self.config().get_i32(&keys::MEDIA_BUFFER_SIZE);
         self.media.insert(ByteBuf::new())
     }
 
     /// Java `newMediaBuffer(size)`: fails if a device announces more than the configured limit.
     pub fn new_media_buffer_sized(&mut self, size: i32) -> Result<&mut ByteBuf> {
+        self.media = None;
         if size < 0 || size > self.config().get_i32(&keys::MEDIA_BUFFER_SIZE) {
             bail!("media size exceeds limit");
         }
+        self.media_capacity = size;
         Ok(self.media.insert(ByteBuf::new()))
     }
 
@@ -343,9 +348,14 @@ impl Context {
         self.media.as_mut()
     }
 
-    /// Adds to the media buffer, up to the configured limit.
+    /// Bytes still missing from the size the buffer was started with. Java `maxWritableBytes()`.
+    pub fn media_remaining(&self) -> i32 {
+        self.media.as_ref().map_or(0, |buffer| self.media_capacity - buffer.writer_index())
+    }
+
+    /// Adds to the media buffer, up to the size it was started with.
     pub fn append_media(&mut self, data: &[u8]) -> Result<()> {
-        let limit = self.config().get_i32(&keys::MEDIA_BUFFER_SIZE);
+        let limit = self.media_capacity;
         let Some(buffer) = self.media.as_mut() else { bail!("no media in progress") };
         if buffer.writer_index() as i64 + data.len() as i64 > limit as i64 {
             bail!("media size exceeds limit");

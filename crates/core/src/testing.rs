@@ -28,11 +28,11 @@ pub struct Args<'a>(&'a [Json]);
 
 impl Args<'_> {
     pub fn bool(&self, index: usize) -> bool {
-        self.0[index].as_bool().unwrap_or_default()
+        self.0.get(index).and_then(Json::as_bool).unwrap_or_default()
     }
 
     pub fn int(&self, index: usize) -> i32 {
-        self.0[index].as_i64().unwrap_or_default() as i32
+        self.0.get(index).and_then(Json::as_i64).unwrap_or_default() as i32
     }
 }
 
@@ -266,7 +266,12 @@ fn compare_positions(expected: &Json, actual: &[Position], problems: &mut Vec<St
                         Value::Json(_) => "Json",
                     };
                     let json = serde_json::to_value(found)?;
-                    let wanted_kind = types.get(key).and_then(Json::as_str).unwrap_or(kind);
+                    // Java keeps a few raw `Short` and `Float` values, which its JSON can't tell from the wider types.
+                    let wanted_kind = match types.get(key).and_then(Json::as_str) {
+                        Some("Byte" | "Short") => "Integer",
+                        Some("Float") => "Double",
+                        other => other.unwrap_or(kind),
+                    };
                     if !same(value, &json) || (kind != wanted_kind && !is_volatile(value)) {
                         problems.push(format!(
                             "position {index} attribute {key}: expected {wanted_kind} {value}, got {kind} {json}"

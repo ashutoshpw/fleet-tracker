@@ -3,8 +3,10 @@
 use anyhow::{Context as _, Result};
 pub use serde_json::Value as Json;
 
+/// Reads the first value and ignores anything after it, as `Json.createReader(..).readObject()` does.
 pub fn parse(text: &str) -> Result<Json> {
-    serde_json::from_str(text).context("invalid JSON")
+    let mut values = serde_json::Deserializer::from_str(text).into_iter::<Json>();
+    values.next().context("empty JSON")?.context("invalid JSON")
 }
 
 pub trait JsonExt {

@@ -22,9 +22,19 @@ pub fn parse_long_radix(text: &str, radix: u32) -> Result<i64> {
     i64::from_str_radix(text, radix).with_context(|| format!("not a number: {text:?}"))
 }
 
+/// `text.trim()`: drops spaces and control characters, and no other white space.
+pub fn trim(text: &str) -> &str {
+    text.trim_matches(|c| c <= ' ')
+}
+
+/// `text.getBytes(US_ASCII)`: other characters become `?`.
+pub fn ascii_bytes(text: &str) -> Vec<u8> {
+    text.chars().map(|c| if c.is_ascii() { c as u8 } else { b'?' }).collect()
+}
+
 /// `Double.parseDouble(text)`: allows surrounding spaces and a `d` or `f` suffix.
 pub fn parse_double(text: &str) -> Result<f64> {
-    let trimmed = text.trim();
+    let trimmed = trim(text);
     let number =
         trimmed.strip_suffix(['d', 'D', 'f', 'F']).filter(|n| n.ends_with(|c: char| c.is_ascii_digit() || c == '.'));
     let number = number.unwrap_or(trimmed);
@@ -151,6 +161,13 @@ mod tests {
         ] {
             assert_eq!(double_to_string(value), text);
         }
+    }
+
+    #[test]
+    fn trims_like_java() {
+        assert_eq!(trim("\0 a b\u{11}\r\n"), "a b");
+        assert_eq!(trim("\u{a0}a"), "\u{a0}a");
+        assert_eq!(parse_double("44.5\u{11}").unwrap(), 44.5);
     }
 
     #[test]

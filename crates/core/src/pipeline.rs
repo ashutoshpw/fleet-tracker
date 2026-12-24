@@ -286,7 +286,7 @@ impl Pipeline {
             }
             if !buffer.is_readable() {
                 buffer.clear();
-                return Ok(());
+                return self.flush(ctx, events);
             }
             let before = buffer.readable_bytes();
             let frame = decoder.decode(ctx, buffer)?;
@@ -343,7 +343,7 @@ impl Pipeline {
             message = match (stage, message) {
                 (Stage::StringEncoder(charset), Message::Text(text)) => Message::from(match charset {
                     Charset::Utf8 => text.into_bytes(),
-                    Charset::Ascii => ByteBuf::from(text.as_str()).as_slice().to_vec(),
+                    Charset::Ascii => crate::java::ascii_bytes(&text),
                     Charset::Latin1 => text.chars().map(|c| u8::try_from(c as u32).unwrap_or(b'?')).collect(),
                 }),
                 (Stage::Http(_), Message::HttpResponse(response)) => Message::Binary(http::encode_response(&response)),
@@ -460,6 +460,9 @@ impl Pipeline {
     #[doc(hidden)]
     pub fn frames_once(&mut self, ctx: &mut Context, bytes: &ByteBuf) -> Result<Vec<ByteBuf>> {
         let Some(Stage::Frame { decoder, buffer }) = self.stages.first_mut() else { bail!("no frame decoder") };
+        if !buffer.is_readable() {
+            buffer.clear();
+        }
         buffer.write_buf(bytes);
         let mut frames = Vec::new();
         while buffer.is_readable() {

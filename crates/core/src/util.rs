@@ -201,7 +201,7 @@ pub mod checksum {
 
     /// `*5C`, the suffix of an NMEA sentence.
     pub fn nmea(text: &str) -> String {
-        format!("*{:02X}", xor(text.as_bytes()) as u8)
+        format!("*{:02X}", xor(&crate::java::ascii_bytes(text)) as u8)
     }
 
     /// Sum of bytes, truncated to a signed byte.
@@ -215,7 +215,7 @@ pub mod checksum {
 
     /// Java `Checksum.sum(String)`: two upper-case hex digits.
     pub fn sum_text(text: &str) -> String {
-        format!("{:02X}", modulo256(text.as_bytes()))
+        format!("{:02X}", modulo256(&crate::java::ascii_bytes(text)))
     }
 
     pub fn luhn(imei: i64) -> i64 {
@@ -404,7 +404,14 @@ pub mod text {
     }
 
     pub fn encode_gbk(text: &str) -> Vec<u8> {
-        encoding_rs::GBK.encode(text).0.into_owned()
+        let mut bytes = Vec::with_capacity(text.len());
+        for c in text.chars() {
+            match encoding_rs::GBK.encode(c.encode_utf8(&mut [0; 4])) {
+                (_, _, true) => bytes.push(b'?'),
+                (encoded, _, false) => bytes.extend_from_slice(&encoded),
+            }
+        }
+        bytes
     }
 
     pub fn encode_utf16_be(text: &str) -> Vec<u8> {

@@ -241,18 +241,6 @@ macro_rules! attribute_access {
                 self.attributes.get_string(key)
             }
 
-            pub fn get_f64(&self, key: &str) -> f64 {
-                self.attributes.get_f64(key)
-            }
-
-            pub fn get_i32(&self, key: &str) -> i32 {
-                self.attributes.get_i32(key)
-            }
-
-            pub fn get_i64(&self, key: &str) -> i64 {
-                self.attributes.get_i64(key)
-            }
-
             pub fn get_bool(&self, key: &str) -> bool {
                 self.attributes.get_bool(key)
             }
@@ -316,6 +304,20 @@ impl Default for Position {
 }
 
 attribute_access!(Position);
+
+impl Position {
+    pub fn get_f64(&self, key: &str) -> f64 {
+        self.attributes.get_f64(key)
+    }
+
+    pub fn get_i32(&self, key: &str) -> i32 {
+        self.attributes.get_i32(key)
+    }
+
+    pub fn get_i64(&self, key: &str) -> i64 {
+        self.attributes.get_i64(key)
+    }
+}
 
 impl Position {
     pub fn new(protocol: &str) -> Self {
@@ -559,6 +561,14 @@ attribute_access!(Command);
 impl Command {
     pub fn new(device_id: i64, kind: &str) -> Self {
         Self { device_id, kind: kind.to_owned(), ..Self::default() }
+    }
+
+    /// Java `getInteger(key)`: 0 for an absent attribute, an error for text that isn't a number.
+    pub fn get_i32(&self, key: &str) -> Result<i32> {
+        match self.attributes.get(key) {
+            Some(Value::String(text)) => java::parse_int(text),
+            value => Ok(value.and_then(Value::as_i32).unwrap_or_default()),
+        }
     }
 
     /// Java `getString(key, default)`.

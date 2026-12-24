@@ -228,7 +228,7 @@ impl ByteBuf {
     }
 
     /// Java `readCharSequence(length, US_ASCII)` and `BufferUtil.readString`.
-    /// Bytes above 127 become U+FFFD, as Java's ASCII decoder does.
+    /// Bytes above 127 become Latin-1 characters, as Netty's ASCII decoder does.
     pub fn read_string(&mut self, length: i32) -> Result<String> {
         Ok(ascii(&self.read_bytes(length)?))
     }
@@ -343,9 +343,9 @@ impl ByteBuf {
         self.write_bytes(other.as_slice())
     }
 
-    /// Java `writeCharSequence(value, US_ASCII)`: characters outside ASCII become `?`.
+    /// Netty `writeCharSequence(value, US_ASCII)`.
     pub fn write_string(&mut self, value: &str) -> &mut Self {
-        self.data.extend(value.chars().map(|c| if c.is_ascii() { c as u8 } else { b'?' }));
+        self.data.extend(ascii_bytes(value));
         self
     }
 
@@ -455,9 +455,14 @@ impl From<&str> for ByteBuf {
     }
 }
 
-/// Decodes ASCII the way Java does: bytes above 127 become U+FFFD.
+/// Decodes ASCII the way Netty does: a byte above 127 becomes the Latin-1 character with the same number.
 pub fn ascii(bytes: &[u8]) -> String {
-    bytes.iter().map(|&b| if b < 128 { b as char } else { '\u{fffd}' }).collect()
+    bytes.iter().map(|&b| b as char).collect()
+}
+
+/// Encodes ASCII the way Netty does: characters up to U+00FF keep their number, others become `?`.
+fn ascii_bytes(value: &str) -> impl Iterator<Item = u8> + '_ {
+    value.chars().map(|c| u8::try_from(c as u32).unwrap_or(b'?'))
 }
 
 /// Reads and writes values with a bit length that isn't a multiple of 8.

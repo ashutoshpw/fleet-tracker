@@ -150,6 +150,9 @@ impl Pattern {
     }
 }
 
+/// Java's `$` also matches before a line break that ends the text.
+const END_OF_TEXT: &str = "(?=(?:\\r\\n|[\\n\\r\u{85}\u{2028}\u{2029}])?\\z)";
+
 /// Rewrites Java syntax for the Rust engine: ASCII classes and unescaped brackets inside a class.
 fn convert(expression: &str) -> String {
     let mut out = String::with_capacity(expression.len() * 2);
@@ -166,6 +169,11 @@ fn convert(expression: &str) -> String {
                     'D' | 'W' | 'S' => {
                         let negated = ["[^0-9]", "[^0-9A-Za-z_]", "[^ \\t\\n\\x0B\\x0C\\r]"];
                         out.push_str(negated["DWS".find(next).unwrap_or(0)]);
+                        continue;
+                    }
+                    'p' if chars.clone().take(8).eq("{XDigit}".chars()) => {
+                        chars.nth(7);
+                        out.push_str(if class_start.is_some() { "0-9A-Fa-f" } else { "[0-9A-Fa-f]" });
                         continue;
                     }
                     'p' => {
@@ -188,6 +196,7 @@ fn convert(expression: &str) -> String {
                     out.push(']');
                 }
             }
+            '$' if class_start.is_none() => out.push_str(END_OF_TEXT),
             '[' if class_start.is_none() => {
                 out.push('[');
                 if chars.next_if_eq(&'^').is_some() {
