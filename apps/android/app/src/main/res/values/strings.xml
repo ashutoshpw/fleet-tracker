@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fleet</string>
+    <string name="server_url">Server address</string>
+    <string name="server_url_hint">https://fleet-osmand.example.com</string>
+    <string name="device_id">Device ID</string>
+    <string name="interval">Interval (seconds)</string>
+    <string name="distance">Distance (meters, 0 for any)</string>
+    <string name="accuracy">Accuracy</string>
+    <string name="start">Start tracking</string>
+    <string name="stop">Stop tracking</string>
+    <string name="background_permission">Allow location all the time</string>
+    <string name="notification_channel">Tracking</string>
+    <string name="notification_title">Fleet is tracking your location</string>
+    <string name="notification_text">Reporting as device %1$s</string>
+    <string name="invalid_settings">Check the server address, interval and distance.</string>
+    <string name="permission_needed">Fleet needs location permission to track.</string>
+</resources>

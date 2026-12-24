@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A stock Traccar OsmAnd port (5055) speaks plain HTTP, so cleartext is allowed.
+     Use an https server address through the tunnel wherever you can. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
