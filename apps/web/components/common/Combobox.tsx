@@ -20,6 +20,8 @@ export interface ComboboxOption {
   key: string;
   title: string;
   group?: string;
+  /** A short remark at the end of the row. */
+  hint?: string;
 }
 
 interface Props {
@@ -159,6 +161,9 @@ export function Combobox({
                     }}
                   >
                     <span className="min-w-0 flex-1 truncate">{option.title}</span>
+                    {option.hint && (
+                      <span className="shrink-0 text-xs text-muted-foreground">{option.hint}</span>
+                    )}
                     <CheckIcon
                       className={cn(!selected.includes(option.key) && 'invisible')}
                       aria-hidden
@@ -167,6 +172,11 @@ export function Combobox({
                 ))}
               </CommandGroup>
             ))}
+            {matches.length > maxShown && (
+              <p className="px-3 pb-2 text-xs text-muted-foreground">
+                +{matches.length - maxShown}
+              </p>
+            )}
             {canCreate && (
               <CommandGroup>
                 <CommandItem

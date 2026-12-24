@@ -21,6 +21,16 @@ describe('translations', () => {
     expect(dayjsName).toBeTruthy();
   });
 
+  test.each(codes)('%s keeps the placeholders of the texts', async (code) => {
+    const { data } = await loadLocale(code);
+    const placeholders = (text = '') => (text.match(/\{\w+\}/g) ?? []).sort();
+    const wrong = Object.entries(en).filter(
+      ([key, text]) =>
+        key.startsWith('fleet') && placeholders(text).join() !== placeholders(data[key]).join(),
+    );
+    expect(wrong).toEqual([]);
+  });
+
   test('unknown keys fall back to Fleet texts, then to the key', () => {
     const t = createTranslate({ sharedSave: 'Speichern' });
     expect(t('sharedSave')).toBe('Speichern');

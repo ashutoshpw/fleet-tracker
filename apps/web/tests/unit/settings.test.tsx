@@ -31,7 +31,7 @@ test('the list shows items, their actions and removes one after asking', async (
   expect(screen.getByText('Remove item?')).toBeTruthy();
   await actor.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Remove' }));
   await waitFor(() => expect(screen.queryAllByText('South').length).toBe(0));
-  expect(calls[0]?.path).toBe('groups?limit=50&offset=0');
+  expect(calls.map(({ path }) => path)).toContain('groups?limit=50&offset=0');
 });
 
 test('restrictions hide what the user may not do', async () => {

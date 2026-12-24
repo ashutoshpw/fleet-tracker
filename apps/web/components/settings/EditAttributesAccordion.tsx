@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import { PlusIcon, XIcon } from 'lucide-react';
-import { CheckboxField, TextField } from '@/components/common/fields';
+import { CheckboxField, NumberField, TextField } from '@/components/common/fields';
 import { IconButton } from '@/components/common/IconButton';
 import { Button } from '@/components/ui/button';
 import type { AttributeDefinitions, AttributeType } from '@/lib/attributes/types';
@@ -88,24 +88,32 @@ export function EditAttributesAccordion({
     <FormSection title={t('sharedAttributes')} defaultOpen={Boolean(focusAttribute)}>
       {entries
         .filter(({ type }) => type !== 'boolean')
-        .map(({ key, value, type, dataType, label }) => (
-          <TextField
-            key={key}
-            label={label}
-            type={type === 'number' ? 'number' : 'text'}
-            step={type === 'number' ? 'any' : undefined}
-            value={attributeFromRaw(value, dataType, units) as string | number | null}
-            onChange={(text) =>
-              update(key, attributeToRaw(type === 'number' ? Number(text) : text, dataType, units))
-            }
-            autoFocus={focusAttribute === key}
-            endAdornment={
+        .map(({ key, value, type, dataType, label }) => {
+          const common = {
+            label,
+            autoFocus: focusAttribute === key,
+            endAdornment: (
               <IconButton label={t('sharedRemove')} size="icon-xs" onClick={() => remove(key)}>
                 <XIcon />
               </IconButton>
-            }
-          />
-        ))}
+            ),
+          };
+          return type === 'number' ? (
+            <NumberField
+              key={key}
+              {...common}
+              value={attributeFromRaw(value, dataType, units) as number}
+              onChange={(number) => update(key, attributeToRaw(number, dataType, units))}
+            />
+          ) : (
+            <TextField
+              key={key}
+              {...common}
+              value={value as string | null}
+              onChange={(text) => update(key, text)}
+            />
+          );
+        })}
       {entries
         .filter(({ type }) => type === 'boolean')
         .map(({ key, value, label }) => (

@@ -20,15 +20,13 @@ import { reportError } from '@/store';
 import { MapSwitcher } from '../control/MapSwitcher';
 import { controlPosition, getMap, getMapElement, useMapReady, useMapStore } from './map';
 import { addMapImages } from './map-images';
-import { useMapStyles, type MapStyle } from './useMapStyles';
-
-const defaultStyles = 'openFreeMap,openFreeMapDark';
+import { defaultMapStyles, useMapStyles, type MapStyle } from './useMapStyles';
 
 /** The styles to offer, and the one to show. */
 const useSelectedStyle = () => {
   const allStyles = useMapStyles();
   const dark = useDarkMode();
-  const active = useAttributePreference('activeMapStyles', defaultStyles);
+  const active = useAttributePreference('activeMapStyles', defaultMapStyles);
   const preferred = usePreference('map') ?? (dark ? 'openFreeMapDark' : 'openFreeMap');
   const [chosen, setChosen] = usePersistedState<string | null>('selectedMapStyle', null);
 

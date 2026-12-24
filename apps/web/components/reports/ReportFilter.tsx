@@ -11,6 +11,7 @@ import { useTranslation } from '@/lib/i18n/provider';
 import { useQueryParams } from '@/lib/navigation';
 import { useRestriction } from '@/lib/permissions';
 import type { Calendar, ScheduledReport } from '@/lib/types';
+import { replaceParam } from '@/lib/util/report-params';
 import { getPeriodRange, isValidRange } from '@/lib/util/report-period';
 import {
   reportsActions,
@@ -123,13 +124,8 @@ export function ReportFilter({
     }
   }, [deviceIds, groupIds, from, to, onShow]);
 
-  /** Changes the devices or groups. The old result no longer fits, so the range goes too. */
-  const updateParams = (key: 'deviceId' | 'groupId', values: readonly (string | number)[]) => {
-    const next = new URLSearchParams(params);
-    [key, 'from', 'to'].forEach((name) => next.delete(name));
-    values.forEach((value) => next.append(key, String(value)));
-    setParams(next);
-  };
+  const updateParams = (key: 'deviceId' | 'groupId', values: readonly (string | number)[]) =>
+    setParams(replaceParam(params, key, values));
 
   const showReport = () => {
     reportsActions.updatePeriod(period, range);

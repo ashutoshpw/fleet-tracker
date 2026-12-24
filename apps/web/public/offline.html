@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Fleet</title>
+    <style>
+      body {
+        display: grid;
+        min-height: 100dvh;
+        margin: 0;
+        place-content: center;
+        gap: 1rem;
+        padding: 1.5rem;
+        box-sizing: border-box;
+        text-align: center;
+        font: 1rem/1.5 system-ui, sans-serif;
+      }
+      p {
+        margin: 0;
+      }
+      button {
+        justify-self: center;
+        min-height: 2.5rem;
+        padding: 0 1rem;
+        font: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <p>There is no connection to Fleet.</p>
+    <button type="button" onclick="location.reload()">Try again</button>
+    <script>
+      window.addEventListener('online', () => location.reload());
+    </script>
+  </body>
+</html>

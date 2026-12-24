@@ -19,7 +19,7 @@ interface Props {
   open: boolean;
   /** An API path without the ID, such as `groups`. */
   endpoint: string;
-  itemId: number;
+  itemId: number | string;
   /** Shown under the question, so that it is clear what goes away. */
   itemName?: string;
   onResult: (removed: boolean) => void;

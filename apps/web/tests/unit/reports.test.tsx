@@ -39,7 +39,7 @@ test('a report runs when it is asked for and keeps its query in the address', as
   openPage('/reports/trips?deviceId=1');
   renderScreen(<TripReportPage />, { user: { attributes: { language: 'en', speedUnit: 'kmh' } } });
   const actor = userEvent.setup();
-  await screen.findByText('No data');
+  await screen.findByText('Choose what to show above to see the report.');
   expect(calls).toHaveLength(0);
 
   await actor.click(screen.getByRole('button', { name: 'Show' }));

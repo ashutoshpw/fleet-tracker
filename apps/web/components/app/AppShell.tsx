@@ -13,7 +13,9 @@ import { useFeatures } from '@/lib/permissions';
 import { rememberPostLogin } from '@/lib/post-login';
 import { sessionActions, useServer, useSessionStore } from '@/store';
 import { CachingController } from './CachingController';
+import { MotionController } from './MotionController';
 import { SocketController } from './SocketController';
+import { UpdateController } from './UpdateController';
 
 /** The signed-in part of the app. Finds out who is signed in, or goes to the login page. */
 export function AppShell({ children }: { children: ReactNode }) {
@@ -57,6 +59,8 @@ export function AppShell({ children }: { children: ReactNode }) {
     <>
       <SocketController />
       <CachingController />
+      <MotionController />
+      <UpdateController />
       <div className="flex h-full flex-col print:block print:h-auto">
         <main className="min-h-0 flex-1 overflow-auto print:overflow-visible">{children}</main>
         {!desktop && !features.disableTabs && <BottomMenu />}

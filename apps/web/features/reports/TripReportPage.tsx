@@ -1,43 +1,31 @@
 // Ported from Traccar (https://github.com/traccar/traccar-web), Copyright Anton Tananaev and contributors, Apache License 2.0. Modified: rewritten in TypeScript.
 'use client';
 
-import { useState, type ReactNode } from 'react';
-import { HistoryIcon, LocateFixedIcon, LocateIcon } from 'lucide-react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { HistoryIcon } from 'lucide-react';
 import { CheckboxField } from '@/components/common/fields';
 import { IconButton } from '@/components/common/IconButton';
 import { SelectField } from '@/components/common/SelectField';
-import { TableShimmer } from '@/components/common/TableShimmer';
 import { AddressValue } from '@/components/common/values';
 import { MapCamera } from '@/components/map/MapCamera';
 import { MapGeofence } from '@/components/map/MapGeofence';
 import { MapMarkers } from '@/components/map/MapMarkers';
 import { MapRoutePath } from '@/components/map/MapRoutePath';
 import { ColumnSelect, type Column } from '@/components/reports/ColumnSelect';
-import {
-  ReportFilter,
-  type ExportFormat,
-  type ReportSchedule,
-} from '@/components/reports/ReportFilter';
+import { ReportFilter, type ExportFormat } from '@/components/reports/ReportFilter';
 import { ReportLayout } from '@/components/reports/ReportLayout';
+import { MapToggle, ReportTable } from '@/components/reports/ReportTable';
+import { useColumnTitles } from '@/components/reports/useColumnTitles';
 import { useReportExport } from '@/components/reports/useReportExport';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { useReportSchedule } from '@/components/reports/useReportSchedule';
 import { api, buildQuery } from '@/lib/api';
 import { useAsyncTask, useCatch, useCatchCallback } from '@/lib/hooks';
 import { useTranslation } from '@/lib/i18n/provider';
-import type { TranslationKey } from '@/lib/i18n/types';
 import { useNavigate } from '@/lib/navigation';
 import { useRestriction } from '@/lib/permissions';
 import { useAttributeUnits, usePreference } from '@/lib/preferences';
 import type { Position, TripReportItem } from '@/lib/types';
 import { usePersistedState } from '@/lib/use-persisted-state';
-import type { Sheets } from '@/lib/util/export-excel';
 import {
   formatAddress,
   formatDistance,
@@ -46,7 +34,7 @@ import {
   formatTime,
   formatVolume,
 } from '@/lib/util/formatter';
-import { scheduleReport } from '@/lib/util/schedule-report';
+import { toSheets } from '@/lib/util/report-sheets';
 import { useDeviceNames } from '@/store';
 
 type ColumnKey = Exclude<
@@ -62,7 +50,7 @@ type ColumnKey = Exclude<
   | 'endLon'
 >;
 
-const columnsArray = [
+const columnsArray: readonly Column<ColumnKey>[] = [
   ['startTime', 'reportStartTime'],
   ['startOdometer', 'reportStartOdometer'],
   ['startAddress', 'reportStartAddress'],
@@ -76,9 +64,7 @@ const columnsArray = [
   ['spentFuel', 'reportSpentFuel'],
   ['driverName', 'sharedDriver'],
   ['business', 'sharedType'],
-] as const satisfies readonly Column<ColumnKey>[];
-
-const columnTitles = new Map<ColumnKey, TranslationKey>(columnsArray);
+];
 const defaultColumns: ColumnKey[] = ['startTime', 'endTime', 'distance', 'averageSpeed'];
 
 const startPlace = (item: TripReportItem) => ({
@@ -163,7 +149,9 @@ export default function TripReportPage() {
   const readonly = useRestriction('readonly');
   const devices = useDeviceNames();
   const formatValue = useTripFormatter();
+  const titleOf = useColumnTitles(columnsArray);
   const exportReport = useReportExport();
+  const onSchedule = useReportSchedule('trips');
 
   const [columns, setColumns] = usePersistedState<ColumnKey[]>('tripColumns', defaultColumns);
   const [tripType, setTripType] = useState<'business' | 'private' | null>(null);
@@ -171,8 +159,10 @@ export default function TripReportPage() {
   const [loading, setLoading] = useState(false);
   const [selectedItem, setSelectedItem] = useState<TripReportItem | null>(null);
 
-  const filteredItems = items.filter(
-    (item) => !tripType || item.business === (tripType === 'business'),
+  // The table starts from the top when it gets another list, so this one must not change by itself.
+  const filteredItems = useMemo(
+    () => items.filter((item) => !tripType || item.business === (tripType === 'business')),
+    [items, tripType],
   );
   const deviceName = (item: TripReportItem) => devices[item.deviceId]?.name ?? item.deviceName;
 
@@ -188,22 +178,15 @@ export default function TripReportPage() {
   }, []);
 
   const onExport = useCatch(async (options: { format: ExportFormat }) => {
-    const sheets: Sheets = new Map();
-    filteredItems.forEach((item) => {
-      const row = Object.fromEntries(
-        columns.map((key) => [t(columnTitles.get(key) ?? key), formatValue(item, key)]),
-      );
-      sheets.set(deviceName(item), [...(sheets.get(deviceName(item)) ?? []), row]);
+    const sheets = toSheets({
+      items: filteredItems,
+      columns,
+      titleOf,
+      valueOf: formatValue,
+      sheetOf: deviceName,
     });
     await exportReport(t('reportTrips'), 'trips', sheets, options);
   });
-
-  const onSchedule = useCatch(
-    async (deviceIds: number[], groupIds: number[], report: ReportSchedule) => {
-      await scheduleReport(deviceIds, groupIds, { ...report, type: 'trips' });
-      navigate('/reports/scheduled');
-    },
-  );
 
   const onBusinessChange = useCatch(async (item: TripReportItem, business: boolean) => {
     await api.send(`positions/${item.startPositionId}/business`, {
@@ -268,62 +251,31 @@ export default function TripReportPage() {
         </ReportFilter>
       }
     >
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead className="w-px print:hidden" />
-            <TableHead>{t('sharedDevice')}</TableHead>
-            {columns.map((key) => (
-              <TableHead key={key}>{t(columnTitles.get(key) ?? key)}</TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {loading && <TableShimmer columns={columns.length + 2} startAction />}
-          {!loading &&
-            filteredItems.map((item) => {
-              const selected = selectedItem === item;
-              return (
-                <TableRow key={item.startPositionId} data-state={selected ? 'selected' : undefined}>
-                  <TableCell className="print:hidden">
-                    <div className="flex">
-                      <IconButton
-                        label={t(selected ? 'fleetHideMap' : 'fleetShowOnMap')}
-                        className={selected ? 'text-primary' : 'text-muted-foreground'}
-                        onClick={() => setSelectedItem(selected ? null : item)}
-                      >
-                        {selected ? <LocateFixedIcon /> : <LocateIcon />}
-                      </IconButton>
-                      <IconButton
-                        label={t('reportReplay')}
-                        className="text-muted-foreground"
-                        onClick={() => openReplay(item)}
-                      >
-                        <HistoryIcon />
-                      </IconButton>
-                    </div>
-                  </TableCell>
-                  <TableCell>{deviceName(item)}</TableCell>
-                  {columns.map((key) => (
-                    <TableCell key={key} className="tabular-nums">
-                      {renderValue(item, key)}
-                    </TableCell>
-                  ))}
-                </TableRow>
-              );
-            })}
-          {!loading && !filteredItems.length && (
-            <TableRow className="hover:bg-transparent">
-              <TableCell
-                colSpan={columns.length + 2}
-                className="h-24 text-center text-muted-foreground"
-              >
-                {t('sharedNoData')}
-              </TableCell>
-            </TableRow>
-          )}
-        </TableBody>
-      </Table>
+      <ReportTable
+        items={filteredItems}
+        loading={loading}
+        rowKey={(item) => item.startPositionId}
+        renderDevice={deviceName}
+        columns={columns}
+        titleOf={titleOf}
+        renderValue={renderValue}
+        selected={selectedItem}
+        startAction={(item) => (
+          <>
+            <MapToggle
+              selected={selectedItem === item}
+              onChange={(selected) => setSelectedItem(selected ? item : null)}
+            />
+            <IconButton
+              label={t('reportReplay')}
+              className="text-muted-foreground"
+              onClick={() => openReplay(item)}
+            >
+              <HistoryIcon />
+            </IconButton>
+          </>
+        )}
+      />
     </ReportLayout>
   );
 }

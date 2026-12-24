@@ -2,15 +2,12 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { PageLayout } from '@/components/common/PageLayout';
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, type ResourceName, type Resources } from '@/lib/api';
 import { useAsyncTask, useCatch } from '@/lib/hooks';
-import { useTranslation } from '@/lib/i18n/provider';
 import type { TranslationKey } from '@/lib/i18n/types';
 import { useItemId, useNavigate } from '@/lib/navigation';
-import { SettingsMenu } from './SettingsMenu';
+import { FormPage } from './FormPage';
 
 /** An item while it is edited. A new one has no ID and may lack anything that has a default. */
 export type Draft<T> = Partial<T>;
@@ -43,10 +40,9 @@ export function EditItemView<K extends ResourceName>({
   valid,
   onItemSaved,
   breadcrumbs,
-  menu = <SettingsMenu />,
+  menu,
   children,
 }: Props<K>) {
-  const t = useTranslation();
   const navigate = useNavigate();
   const id = useItemId();
   const [saving, setSaving] = useState(false);
@@ -82,33 +78,22 @@ export function EditItemView<K extends ResourceName>({
   });
 
   return (
-    <PageLayout menu={menu} breadcrumbs={breadcrumbs}>
-      <form
-        className="mx-auto flex w-full max-w-lg flex-col gap-3 p-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          handleSave();
-        }}
-      >
-        {item ? (
-          children
-        ) : (
-          <div className="flex flex-col gap-4 rounded-md border bg-card p-4">
-            <Skeleton className="h-4 w-32" />
-            <Skeleton className="h-9" />
-            <Skeleton className="h-9" />
-            <Skeleton className="h-9" />
-          </div>
-        )}
-        <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t bg-background/95 px-4 py-3">
-          <Button variant="outline" onClick={() => navigate(-1)}>
-            {t('sharedCancel')}
-          </Button>
-          <Button type="submit" disabled={saving || !item || !valid}>
-            {t('sharedSave')}
-          </Button>
+    <FormPage
+      menu={menu}
+      breadcrumbs={breadcrumbs}
+      onSubmit={handleSave}
+      valid={Boolean(item) && valid && !saving}
+    >
+      {item ? (
+        children
+      ) : (
+        <div className="flex flex-col gap-4 rounded-md border bg-card p-4">
+          <Skeleton className="h-4 w-32" />
+          <Skeleton className="h-9" />
+          <Skeleton className="h-9" />
+          <Skeleton className="h-9" />
         </div>
-      </form>
-    </PageLayout>
+      )}
+    </FormPage>
   );
 }

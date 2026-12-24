@@ -55,6 +55,9 @@ const rasterStyle = ({
   };
 };
 
+/** The base maps that are offered until the user or the server chooses others. */
+export const defaultMapStyles = 'openFreeMap,openFreeMapDark';
+
 /** Every base map that Fleet knows. Which ones are offered is a setting (`activeMapStyles`). */
 export const useMapStyles = (): MapStyle[] => {
   const t = useTranslation();
