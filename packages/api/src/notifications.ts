@@ -1,9 +1,9 @@
 // Ported from Traccar (https://github.com/traccar/traccar), Copyright 2018 - 2026 Anton Tananaev (anton@traccar.org),
 // Apache License 2.0. Modified: rewritten in TypeScript.
 import { type Config, Keys } from './config/index';
-import { ApiException, RuntimeException, UnavailableException } from './errors';
+import { RuntimeException } from './errors';
 import type { Mailer } from './mail/index';
-import { create, Event, type User } from './model/index';
+import type { User } from './model/index';
 import type { ServerClient } from './server-client';
 import type { Storage } from './storage/index';
 
@@ -52,21 +52,3 @@ export function requireNotificator(config: Config, name: string): Notificator {
   }
   return notificator;
 }
-
-/** The channels that need no other service: mail, browsers and commands. */
-export const sendBasicNotification: NotificationSender = async (request) => {
-  const { notificator, user, message, mailer, server } = request;
-  switch (notificator) {
-    case 'mail':
-      return mailer.send({ to: user.email ?? '', subject: message.subject, html: message.body, text: message.digest });
-    case 'web':
-      // Without a Fleet server no browser is connected, so there is nobody to show it to.
-      return server.configured ? server.pushEvent([user.id], create(Event, {
-        type: 'test', eventTime: new Date(), attributes: { message: message.digest },
-      })) : undefined;
-    case 'command':
-      throw new ApiException('org.traccar.notification.MessageException', 'Saved command not provided');
-    default:
-      throw new UnavailableException(`Notificator ${notificator} is not set up`);
-  }
-};

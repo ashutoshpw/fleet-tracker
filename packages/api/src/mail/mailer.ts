@@ -23,7 +23,11 @@ export interface Mailer {
 }
 
 export class MailException extends ApiException {
-  constructor(message: string) {
+  constructor(
+    message: string,
+    /** HTTP status of the mail service, or null when it did not answer. */
+    readonly answer: number | null = null,
+  ) {
     super('jakarta.mail.MessagingException', message);
   }
 }
@@ -57,7 +61,7 @@ export class ZsendMailer implements Mailer {
       throw new MailException('Could not connect to the mail service');
     }
     if (!response.ok) {
-      throw new MailException(`Mail service answered ${response.status}`);
+      throw new MailException(`Mail service answered ${response.status}`, response.status);
     }
   }
 }
