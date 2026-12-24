@@ -1,0 +1,203 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "ywt",
+  "protocolClass": "YwtProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "YwtProtocolDecoder": [
+      "ywt"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "YwtProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "YwtProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "YwtProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "%RP,1222102985:1,170509033842,E102.146563,N14.582175,,0,320,10,0,00-00-00-00-00-00-00-00-00-00-00-00,,1db2-02b3-52004,3>941.523-32,7>1,19>-16,20>30.9V"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "YwtProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "YwtProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "YwtProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "%SN,0417061042:0,0,140117041203,404"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "YwtProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "YwtProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "YwtProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "%GP,3000012345:0,090723182813,E114.602345,N22.069725,,30,160,4,0,00,,2794-10FF-46000,3>0-0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "YwtProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "YwtProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "YwtProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "%RP,3000012345:0,090807182815,E114.602345,N22.069725,,30,160,4,0,00"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2009-08-07T18:28:15.000Z",
+              "fixTimeMs": 1249669695000,
+              "valid": true,
+              "latitude": 22.06973,
+              "longitude": 114.60235
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "YwtProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "YwtProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "YwtProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "%KP,3000012345:0,090807183115,E114.602345,N22.069725,,30,160,5,0,00;"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/YwtProtocolDecoderTest.java",
+        "line": 28
+      }
+    }
+  ]
+}

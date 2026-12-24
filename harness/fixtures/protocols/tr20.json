@@ -1,0 +1,347 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "tr20",
+  "protocolClass": "Tr20Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Tr20ProtocolDecoder": [
+      "tr20"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "%%0630,A,250523152852,N0951.6838W08357.0221,000,000,T0;F2,00020000,108,CFG:0.00|"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "%%0561,A,241025160359,N0951.6626W08357.0266,000,025,F0.0,00020000,108,CFG:0.12|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "%%m13,L,221221103115,N1237.2271W00801.9500,000,000,B13.1:F0.0,04020000,253,CFG:133.00|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "%%TR20GRANT,L,210602170135,N0951.1733W08356.7672,000,000,C80:F0,00020008,108,CFG:6980.00|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "%%123456789012345,A,120101121800,N6000.0000E13000.0000,0,000,0,01034802,150,[Message]"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "%%TRACKPRO01,1"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "%%868873457748532,A,181109121248,N2237.4181E11403.2857,000,282,NA,47010000,108"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "%%TR-10,A,050916070549,N2240.8887E11359.2994,0,000,NA,D3800000,150,CFG:resend|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2005-09-16T07:05:49.000Z",
+              "fixTimeMs": 1126854349000,
+              "valid": true,
+              "latitude": 22.68148,
+              "longitude": 113.98832
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tr20ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tr20ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tr20ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "%%TR-10,A,050916070549,N2240.8887E11359.2994,0,000,NA,D3800000,150,CFG:resend|"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tr20ProtocolDecoderTest.java",
+        "line": 43
+      }
+    }
+  ]
+}

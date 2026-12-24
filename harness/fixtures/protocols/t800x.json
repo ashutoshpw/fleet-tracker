@@ -1,0 +1,1485 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "t800x",
+  "protocolClass": "T800xProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/T800xProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "T800xProtocolDecoder": [
+      "t800x"
+    ],
+    "T800xProtocolEncoder": [
+      "t800x"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "272702004907050867284063890232000026101005364580cc00100022256f013201920192019200080081008615ff39000002c2b403a002580000a8c00000000030f480000000ffd5"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "network": {
+              "mode": "match",
+              "cells": [
+                {
+                  "mcc": 204,
+                  "mnc": 16,
+                  "lac": 306,
+                  "cid": 2237807
+                }
+              ],
+              "wifi": []
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "272704004901e608672840638902328016261007160350ffffffffffffffffffffffffffffffff00480080908717ff39000002c2b4000402580000a8c00000000030f480000000ff80"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "batteryLevel",
+                "keyRef": "Position.KEY_BATTERY_LEVEL",
+                "value": 87,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "262604005330c40863257069370825001902581e0000003f80c0200505000000041600001b5b2800260908230233ffffffffffffffffffffffffffffffff1212000000000000ffffffffffffffffffffffffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 12.12,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "26260500400406086961606257315205250513182132ffffffffffffffffffffffff0000ffff0000250513182137ffffffffffffffffffffffff0770ffff0aec"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2626050040031208696160625731520525050817271100000000844d74c260f80bc2000000000360250508172716ffffffffffffffffffffffff0270ffff0360"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "26260500400313086961606257315204250508172715ffffffffffffffffffffffff0270ffff036025050817272000000000854d74c260f80bc2000000000360"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "252513005909060867284062764958000a02581900640064480000050700000000000000000000ffffffffffff00d50004cf180026061510121100c03745a8c24d422ae00e420010011203911297ffffff0000280003ffffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 12.97,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "262602005356f408696160608183510032012c140064001f51c000010100004004000000b187660025050814571700000000571b74c2b0fa0bc2000000bc130701500000000700000000035aff00855e0f0e20"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "rpm",
+                "keyRef": "Position.KEY_RPM",
+                "value": 858,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 45
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "25251300594a1b0869738060144917003c0e101e03e85a2dc8c00005070000410000000000000000000000005b000003a5b45e00230919102252e3a5094288fabfc0e98b15420000010403921352ffff0000001cffffffffff25251300594a1c0869738060144917003c0e101e03e85a2ac7c00005070000410000000000000000000000002d000003a5b48b002309191023522d320642abfebfc0e98b15420000010c03921345ffff0000001bffffffffff25251300594a1d0869738060144917003c0e101e03e85a1ac9c000050700004100000000000000000000000024000003a5b4af00230919102452b81ef9410002c0c0ec8b15420108011403911345ffff0000001dffffffffff25251300594a1e0869738060144917003c0e101e03e85a3ec7c00005070000410000000000000000000000000e000003a5b4bd002309191025060ad7ec41da02c0c0058c15420084016303921345ffff0000001cffffffffff25251300594a1f0869738060144917003c0e101e03e85a3ec7c020050700004100000000000000000000000005000003a5b4c2002309191025090e2deb410203c0c0108c15420089014303921338ffff0000001dffffffffff25251300594a200869738060144917003c0e101e03e85a1ec5c000050700004100000000000000000000000020000003a5b4e20023091910260948e1bc412205c0c0458c15420040013603921355ffff0000001bffffffffff25251300594a210869738060144917003c0e101e03e85a00c5c020050700004100000000000000000000000000000003a5b4e20023091910270948e1bc412205c0c0458c15420040013603911332ffff0000001dffffffffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "272704004901380864112055585747c612230321220006000036435fc8acc2ee600f420000000000000000909019003900001356a18000012c0000a8c00000001e20d4800000c00000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2525110055000208677300508924902206262035310c540045004c00430045004c0004454447450847534d20313930300f323134303734323036373835323839143839333430373131373930303936383037363846"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "27271000247bd00860112047066487210407034238000005d7d17365e625ff640a730148"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "27271000277bb30860112047066487210407022840000004e6215130c50fff620a0c1518000156"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 65
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "252514005901c00867730050941347001e46501e03e80064f2c0001401000041000000000000000000ffffffff160000034ec40021100719073800000000c2fb90c21291fd400000000003961237ffff0000002effffffffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 69
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "27270200497d880860112047066487470021040702270500006442d4e2e342f671b441000000008000008080881dff3900000384700640003c0000001e1e00641e30d2800000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "252510003100180865284041080544201221191023000003ffff9702eff820014700000000912a6ac26dff09c200000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 77
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2727020049052e086528404072393849002008060310110000000068b7c8c286eaa441000000008000008100001617410700019ce782b0001e000002581e00000530d4801f00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "batteryLevel",
+                "keyRef": "Position.KEY_BATTERY_LEVEL",
+                "value": 100,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 81
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "262602005308090865284040309670000f000f0f0000005a47c000050100000020000000008bfd0020022505185300004041dcc9d6c243b3c6410000012712400000000009e2ffffffffffffffffffffffff09"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "fuelLevel",
+                "keyRef": "Position.KEY_FUEL_LEVEL",
+                "value": 9,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 85
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2727040049001b0866425039645728c916190604005240000000007739d2c25b681f420000000080000081000020174105000005458216001e000000f01e00001e30d0000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 89
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "binary",
+        "hex": "272705005e000108664250328807851905301107481054002d004d006f00620069006c006500074341542d4e42310a4c54452042414e4420340f333130323430323030303032333030143839303132343032303531303030323330303746"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "operator",
+                "keyRef": "Position.KEY_OPERATOR",
+                "value": "T-Mobile",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 93
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "272702004904a90866425032880785c800190530080350000000000705eec29bf50842000000000008008090502a003700000a9e358002003c000003841900001e3f90000000000000272702004904aa0866425032880785c800190530081851000000000705eec29bf50842000000000008008090602e003700000a9e358002003c000003841900001e3f90000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 97
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2727010017000108806168988888881016010207110111"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "versionFw",
+                "keyRef": "Position.KEY_VERSION_FW",
+                "value": "1101",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 101
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "binary",
+        "hex": "252501001504050880061689888888111111250350"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 105
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2525810128000108664250328959160149004d00450049003a003800360036003400320035003000330032003800390035003900310036002c005300450054002000560045005200530049004f004e0020004f004b002c00560065007200730069006f006e003a00420061007300690063003a00560031002e0030002e0030002c004100500050003a00560034002e0032002e0033002c004200550049004c0044003a0032003000310039002d00300033002d00330030002c00300038003a00300035002c0050004c0054003a0032003500300033004100560045002c00480057003a00560032002e0031002c004d004f00440045004c003a002c004d004f00440045004d003a0042003900470036004d0041005200300032004100300037004d00310047002300"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "IMEI:866425032895916,SET VERSION OK,Version:Basic:V1.0.0,APP:V4.2.3,BUILD:2019-03-30,08:05,PLT:2503AVE,HW:V2.1,MODEL:,MODEM:B9G6MAR02A07M1G#",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 108
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2525020044a66d0862522030401350001403841409c40064edc000051100960000071701370000003ea7ee0019032010581300000000aad3e1bda6f24d42000000001281"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 112
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "binary",
+        "hex": "252502004400010880616898888888000a00ff2001000020409600989910101010055501550000101005050005051010050558866b4276d6e342912ab441111500051010"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 116
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232301001500000880316890202968140197625020"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 120
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232303000f00000880316890202968"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 123
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232302004200000880316890202968001e02582d00000000000000050000320000018901920000001dc1e2001601081154255d0202005a0053875a00a57e5a00af80"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 126
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232301001500020357367031063979150208625010"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 130
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232303000f00000357367031063979"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 133
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232304004200030357367031063979003c03842307d00000c80000050100008000008900890100000017b100151022121648b8ef0c4422969342cec5944100000110"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 136
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232302004200150357367031063979003c03842307d000004a0000050100004001009500940000000285ab001510281350477f710d4452819342d1ba944101160038"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 140
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "binary",
+        "hex": "232302004200000357367031063979003c03842307d000008000000501000000010094009400000002a0b90015102814590694015a00620cf698620cf49e620cf498"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 144
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "T800xProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "T800xProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "config": [
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "string",
+              "value": "TLW2-2BL"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "binary",
+        "hex": "2525140059002d0869084069062093001902581e000000644fc0000500000080010000ffffffffffff000000001300000000160125081006080400000a4317cdf4c20fc73c420000000003630263ffff0000001cffffffffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "power",
+                "keyRef": "Position.KEY_POWER",
+                "value": 2.63,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolDecoderTest.java",
+        "line": 150
+      }
+    },
+    {
+      "index": 35,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "T800xProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "T800xProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "T800xProtocolEncoderTest.testEncode#3",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "T800xProtocolDecoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ],
+          "injected": true
+        },
+        {
+          "class": "T800xProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "RELAY,0000,On#"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "232381001e000101234567890123450152454c41592c303030302c4f6e23"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/T800xProtocolEncoderTest.java",
+        "line": 21
+      }
+    }
+  ]
+}

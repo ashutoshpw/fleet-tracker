@@ -1,0 +1,122 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "dingtek",
+  "protocolClass": "DingtekProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/DingtekFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/DingtekProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "DingtekFrameDecoder": [
+      "dingtek"
+    ],
+    "DingtekProtocolDecoder": [
+      "dingtek"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "DingtekFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "DingtekFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "DingtekFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "383030303031303131453032383830303138303030303030303030313545303038303545433430303031313836383832323034303130343433303831"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "383030303031303131453032383830303138303030303030303030313545303038303545433430303031313836383832323034303130343433303831"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/DingtekFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "DingtekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "DingtekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "DingtekProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "800001011e0692001a00000000016e008027c40000186962703655111781"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/DingtekProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "DingtekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "DingtekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "DingtekProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "8000010333020E180A1E4B1E124801042015693400000000173.249.23.186;6181;159.138.4.6;8888;000000000000000081"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/DingtekProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

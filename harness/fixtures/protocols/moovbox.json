@@ -1,0 +1,59 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "moovbox",
+  "protocolClass": "MoovboxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MoovboxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "MoovboxProtocolDecoder": [
+      "moovbox"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MoovboxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MoovboxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MoovboxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "<gps id=\"911\">\n<coordinates><coordinate>\n<fix>3</fix>\n<time>1597580050</time>\n<latitude>100.726257</latitude>\n<longitude>13.821351</longitude>\n<altitude>9.500000</altitude>\n<climb>0.000000</climb>\n<speed>0.064000</speed>\n<separation>-27.300000</separation>\n<track>0.000000</track>\n<satellites>9</satellites>\n</coordinate></coordinates>\n</gps>",
+          "hex": "3c6770732069643d22393131223e0a3c636f6f7264696e617465733e3c636f6f7264696e6174653e0a3c6669783e333c2f6669783e0a3c74696d653e313539373538303035303c2f74696d653e0a3c6c617469747564653e3130302e3732363235373c2f6c617469747564653e0a3c6c6f6e6769747564653e31332e3832313335313c2f6c6f6e6769747564653e0a3c616c7469747564653e392e3530303030303c2f616c7469747564653e0a3c636c696d623e302e3030303030303c2f636c696d623e0a3c73706565643e302e3036343030303c2f73706565643e0a3c73657061726174696f6e3e2d32372e3330303030303c2f73657061726174696f6e3e0a3c747261636b3e302e3030303030303c2f747261636b3e0a3c736174656c6c697465733e393c2f736174656c6c697465733e0a3c2f636f6f7264696e6174653e3c2f636f6f7264696e617465733e0a3c2f6770733e"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MoovboxProtocolDecoderTest.java",
+        "line": 14
+      }
+    }
+  ]
+}

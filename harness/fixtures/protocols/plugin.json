@@ -1,0 +1,282 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "plugin",
+  "protocolClass": "PluginProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PluginProtocolDecoder": [
+      "plugin"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$$STATUS,000000900005,20210521111252,27.171105,-25.600934,62.0,323,0,-1,2,0.000,2147489155,0.00,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$$STATUS,60925,20190829123115,28.254151,-25.860605,0.0,0,0,-1,2,0.000,13699,0.00,0,0,28.4,23.4,0,0,0,0,0,0,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp1",
+                "keyRef": "Position.PREFIX_TEMP + 1",
+                "value": 28.4,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "$$STATUS,60550,20191014084650,28.254258,-25.860355,0.0,236,0,-1,2,7472.967,13697,0.00,0,0,0.0,0.0,0,0,0,0,0,0,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "$$STATUS,fleet40,20190704122622,26.259431,-29.027889,0,9,0,-1,2,19719,805315969,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "$$ALARM801739,20190612121950,28.254067,-25.860494,0,0,0,-1,2,2,12595331,0,0,0,+,22,0,0,0,0,0,,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "$$STATUS801739,20190528143943,28.254086,-25.860665,0,0,0,-1,2,78,11395,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PluginProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PluginProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PluginProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "50000,20150623184513,113.828759,22.709578,70,190,0,-1,2,155135681,805327235,1.32,-32.1,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PluginProtocolDecoderTest.java",
+        "line": 38
+      }
+    }
+  ]
+}

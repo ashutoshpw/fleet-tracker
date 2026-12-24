@@ -1,0 +1,6 @@
+{
+  "attributes": "object",
+  "groupId": "integer|number",
+  "id": "integer|number",
+  "name": "string"
+}

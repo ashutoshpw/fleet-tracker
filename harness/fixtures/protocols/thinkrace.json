@@ -1,0 +1,85 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "thinkrace",
+  "protocolClass": "ThinkRaceProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ThinkRaceProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ThinkRaceProtocolDecoder": [
+      "thinkrace"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ThinkRaceProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkRaceProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkRaceProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "48415349483031343730303134382c8000100134363030303134363139363239343806ff"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkRaceProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ThinkRaceProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkRaceProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkRaceProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "48415349483031343730303134382c90001755701674d70155466406cbb813003d24a410f5000000770b4c"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkRaceProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

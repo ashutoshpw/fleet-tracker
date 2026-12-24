@@ -1,0 +1,65 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "valtrack",
+  "protocolClass": "ValtrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ValtrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ValtrackProtocolDecoder": [
+      "valtrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "ValtrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ValtrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ValtrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"resource\":[{\"devid\":\"869731054075783\",\"etype\":\"G_PING\",\"lat\":\"0.000000\",\"lon\":\"0.000000\",\"vbat\":\"12.263848\",\"speed\":\"\",\"nlat\":\"4255.364258\",\"nlon\":\"176.867203\",\"ncsq\":\"16,99\"},{\"devid\":\"869731054075783\",\"etype\":\"G_PING\",\"lat\":\"0.000000\",\"lon\":\"0.000000\",\"vbat\":\"12.263848\",\"speed\":\"\",\"nlat\":\"4255.364258\",\"nlon\":\"176.867203\",\"ncsq\":\"16,99\"},{\"devid\":\"869731054075783\",\"etype\":\"G_PING\",\"lat\":\"0.000000\",\"lon\":\"0.000000\",\"vbat\":\"12.263848\",\"speed\":\"\",\"nlat\":\"4255.364258\",\"nlon\":\"176.867203\",\"ncsq\":\"16,99\"}]}",
+          "hex": "7b227265736f75726365223a5b7b226465766964223a22383639373331303534303735373833222c226574797065223a22475f50494e47222c226c6174223a22302e303030303030222c226c6f6e223a22302e303030303030222c2276626174223a2231322e323633383438222c227370656564223a22222c226e6c6174223a22343235352e333634323538222c226e6c6f6e223a223137362e383637323033222c226e637371223a2231362c3939227d2c7b226465766964223a22383639373331303534303735373833222c226574797065223a22475f50494e47222c226c6174223a22302e303030303030222c226c6f6e223a22302e303030303030222c2276626174223a2231322e323633383438222c227370656564223a22222c226e6c6174223a22343235352e333634323538222c226e6c6f6e223a223137362e383637323033222c226e637371223a2231362c3939227d2c7b226465766964223a22383639373331303534303735373833222c226574797065223a22475f50494e47222c226c6174223a22302e303030303030222c226c6f6e223a22302e303030303030222c2276626174223a2231322e323633383438222c227370656564223a22222c226e6c6174223a22343235352e333634323538222c226e6c6f6e223a223137362e383637323033222c226e637371223a2231362c3939227d5d7d"
+        }
+      },
+      "expect": {
+        "count": 3,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ValtrackProtocolDecoderTest.java",
+        "line": 14
+      }
+    }
+  ]
+}

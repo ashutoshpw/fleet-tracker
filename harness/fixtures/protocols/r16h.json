@@ -1,0 +1,122 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "r16h",
+  "protocolClass": "R16hProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/R16hProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "R16hProtocolDecoder": [
+      "r16h"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "R16hProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "R16hProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "R16hProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "@LINK,356823031235028"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/R16hProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "R16hProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "R16hProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "R16hProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "@GPSD,356823031235028,R,20260520,000133,01.34587,N,103.71993,E,0,111,36,72,L,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/R16hProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "R16hProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "R16hProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "R16hProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "@LBSD,356823031235028,R,20260616,092110,302-490-75f8-61c3715:-111,,,21,L,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/R16hProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}

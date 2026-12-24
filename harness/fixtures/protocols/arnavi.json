@@ -1,0 +1,1292 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "arnavi",
+  "protocolClass": "ArnaviProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ArnaviBinaryProtocolDecoder": [
+      "arnavi"
+    ],
+    "ArnaviFrameDecoder": [
+      "arnavi"
+    ],
+    "ArnaviTextProtocolDecoder": [
+      "arnavi"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader1Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader1Decode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff22f30c45f5c90f0300"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader1Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader1Decode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-07-07T05:09:55.000Z",
+              "fixTimeMs": 1499404195000,
+              "valid": true,
+              "latitude": 45.05597,
+              "longitude": 39.03347
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader2Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader2Decode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff23f30c45f5c90f0300"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader2Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader2Decode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff2515a4ba40d0110300"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader2Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader2Decode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa3701000029012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-07-07T05:09:55.000Z",
+              "fixTimeMs": 1499404195000,
+              "valid": true,
+              "latitude": 45.05597,
+              "longitude": 39.03347
+            }
+          },
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-07-07T05:09:55.000Z",
+              "fixTimeMs": 1499404195000,
+              "valid": true,
+              "latitude": 45.05597,
+              "longitude": 39.03347
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader3Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader3Decode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff24f30c45f5c90f03000102030405060708"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testHeader3Decode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testHeader3Decode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa3701000029012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+      },
+      "expect": {
+        "count": 2,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-07-07T05:09:55.000Z",
+              "fixTimeMs": 1499404195000,
+              "valid": true,
+              "latitude": 45.05597,
+              "longitude": 39.03347
+            }
+          },
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-07-07T05:09:55.000Z",
+              "fixTimeMs": 1499404195000,
+              "valid": true,
+              "latitude": 45.05597,
+              "longitude": 39.03347
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff23e9ef782de7120300"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01013c00fd5aaa5a03958b5e42048fd51442050015770097db000000075fd69b130802fa00180900d0c564010f11ea3a5b070009015c00009c005d00008c00fa32010000a65d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2018-03-15T11:37:33.000Z",
+              "fixTimeMs": 1521113853000,
+              "valid": true,
+              "latitude": 55.63631,
+              "longitude": 37.20855
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01013c00fd5aaa5a03958b5e42048fd51442050015770097db000000075fd69b130802fa00180900d0c564010f11ea3a5b070009015c00009c005d00008c00fa32010000a65d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "hdop",
+                "keyRef": "Position.KEY_HDOP",
+                "value": 2.19,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff23ae52a969f30c45f5"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5bae0196008a52a9690373f35c42049746ac420574147529973e00000007ca325cb061ca3200000863fa001e96e553fe006353801a0201b50f5d6c0601010000474e0000005b4e0000005c000017005d000017003203000000330040110034d83b05003579b7200136700e090037c301000039ce0300003a4c0000003b4e0000003c8a0101003db8ab0000404c010000be1e4b00c045002d0000fa3b010000d75d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-03-05T09:53:14.000Z",
+              "fixTimeMs": 1772704394000,
+              "valid": true,
+              "latitude": 55.237743,
+              "longitude": 86.137871
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 72
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5bae0196008a52a9690373f35c42049746ac420574147529973e00000007ca325cb061ca3200000863fa001e96e553fe006353801a0201b50f5d6c0601010000474e0000005b4e0000005c000017005d000017003203000000330040110034d83b05003579b7200136700e090037c301000039ce0300003a4c0000003b4e0000003c8a0101003db8ab0000404c010000be1e4b00c045002d0000fa3b010000d75d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "rpm",
+                "keyRef": "Position.KEY_RPM",
+                "value": 974,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5bae0196008a52a9690373f35c42049746ac420574147529973e00000007ca325cb061ca3200000863fa001e96e553fe006353801a0201b50f5d6c0601010000474e0000005b4e0000005c000017005d000017003203000000330040110034d83b05003579b7200136700e090037c301000039ce0300003a4c0000003b4e0000003c8a0101003db8ab0000404c010000be1e4b00c045002d0000fa3b010000d75d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "hours",
+                "keyRef": "Position.KEY_HOURS",
+                "value": 12348000000,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviBinaryProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviBinaryProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviBinaryProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5bae0196008a52a9690373f35c42049746ac420574147529973e00000007ca325cb061ca3200000863fa001e96e553fe006353801a0201b50f5d6c0601010000474e0000005b4e0000005c000017005d000017003203000000330040110034d83b05003579b7200136700e090037c301000039ce0300003a4c0000003b4e0000003c8a0101003db8ab0000404c010000be1e4b00c045002d0000fa3b010000d75d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "odometer",
+                "keyRef": "Position.KEY_ODOMETER",
+                "value": 189213370,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviBinaryProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 15,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2441562c563344492c38353136342c3231342c2d312c31392c30303030344634462c30303030303935452c30433030303030322c3836333037313031333034313631382c38393939373031353630333832353236363232462c2a30390d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2441562c563344492c38353136342c3231342c2d312c31392c30303030344634462c30303030303935452c30433030303030322c3836333037313031333034313631382c38393939373031353630333832353236363232462c2a3039"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 16,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "ff22f30c45f5c90f0300"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "ff22f30c45f5c90f0300"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 17,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 18,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa3701000029012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa3701000029012800a3175f5903513934420447221c42055402781e0900f0c5215b4e0084005c00007c005d0000a300fa37010000295d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 19,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01030700e3f16b50747261636361721b5d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01030700e3f16b50747261636361721b5d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 20,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01030700e3f16b50747261636361721b030700e3f16b50747261636361721b5d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01030700e3f16b50747261636361721b030700e3f16b50747261636361721b5d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 21,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01061400e3f16b5003298b5e4204cbd514420500191000080400ff021b5d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01061400e3f16b5003298b5e4204cbd514420500191000080400ff021b5d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 22,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01061400e3f16b5003298b5e4204cbd514420500191000080400ff021b061400e3f16b5003298b5e4204cbd514420500191000080400ff021b5d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5b01061400e3f16b5003298b5e4204cbd514420500191000080400ff021b061400e3f16b5003298b5e4204cbd514420500191000080400ff021b5d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 23,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5bfd005d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "5bfd005d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 24,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "ArnaviFrameDecoderTest",
+        "method": "testDecodeValidPackets"
+      },
+      "handler": {
+        "class": "ArnaviFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "ArnaviFrameDecoderTest.testDecodeValidPackets#2",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "5b01012300fc44ee6a031a0e5a4204de72f34105641075160900f0c55d016610093714000000001500000000e60123000d45ee6a038d0c5a4204d770f341055f10650c0900f0c55d016610d436140000000015000000000b0123000e45ee6a037c0c5a4204d170f341055c10660b0900f0c55c0160107b3614000000001500000000920123000f45ee6a036f0c5a4204d570f341055410660b0900f0c55d0161"
+      },
+      "expect": {
+        "count": 0,
+        "frames": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviFrameDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V4,999999,12487,2277,203,65534,0,0,193,65535,65535,65535,65535,1,13,80.0,56.1,200741,5950.6773N,03029.1043E,300.0,360.0,121012,65535,65535,65535,SF*6E",
+        "hex": "2441562c56342c3939393939392c31323438372c323237372c3230332c36353533342c302c302c3139332c36353533352c36353533352c36353533352c36353533352c312c31332c38302e302c35362e312c3230303734312c353935302e363737334e2c30333032392e31303433452c3330302e302c3336302e302c3132313031322c36353533352c36353533352c36353533352c53462a3645"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V3DI,85164,20707,-1,19,0008C56A,000879AC,0C000002,863071013041618,89997077111301204297,*0B",
+        "hex": "2441562c563344492c38353136342c32303730372c2d312c31392c30303038433536412c30303038373941432c30433030303030322c3836333037313031333034313631382c38393939373037373131313330313230343239372c2a3042"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V6SD,85164,20708,-1,3,6,37,33,*52",
+        "hex": "2441562c563653442c38353136342c32303730382c2d312c332c362c33372c33332c2a3532"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V4,85164,20709,1148,418,-1,0,1,192,0,0,0,0,0,0,,,000023,0000.0000N,00000.0000E,0.0,0.0,060180,0,0,32767,*4F",
+        "hex": "2441562c56342c38353136342c32303730392c313134382c3431382c2d312c302c312c3139322c302c302c302c302c302c302c2c2c3030303032332c303030302e303030304e2c30303030302e30303030452c302e302c302e302c3036303138302c302c302c33323736372c2a3446"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V3GSMINFO,85164,-1,20450,KMOBILE,1,2,1,23,0,40101,cc3,1,ce19,401,16,65304,5613,72,,SF*7F",
+        "hex": "2441562c563347534d494e464f2c38353136342c2d312c32303435302c4b4d4f42494c452c312c322c312c32332c302c34303130312c6363332c312c636531392c3430312c31362c36353330342c353631332c37322c2c53462a3746"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V4,85164,20451,1146,418,-1,1,1,192,0,0,0,0,0,0,,,104340,0000.0000N,00000.0000E,0.0,0.0,060219,11,0,32767,,SF*47",
+        "hex": "2441562c56342c38353136342c32303435312c313134362c3431382c2d312c312c312c3139322c302c302c302c302c302c302c2c2c3130343334302c303030302e303030304e2c30303030302e30303030452c302e302c302e302c3036303231392c31312c302c33323736372c2c53462a3437"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V6SD,85164,20452,-1,3,3,5,6769,,SF*5D",
+        "hex": "2441562c563653442c38353136342c32303435322c2d312c332c332c352c363736392c2c53462a3544"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V2,32768,12487,2277,203,-1,0,0,193,0,0,1,13,200741,5950.6773N,03029.1043E,0.0,0.0,121012,*6E",
+        "hex": "2441562c56322c33323736382c31323438372c323237372c3230332c2d312c302c302c3139332c302c302c312c31332c3230303734312c353935302e363737334e2c30333032392e31303433452c302e302c302e302c3132313031322c2a3645"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ArnaviTextProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ArnaviTextProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ArnaviTextProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$AV,V3,999999,12487,2277,203,65534,0,0,193,65535,65535,65535,65535,1,13,200741,5950.6773N,03029.1043E,300.0,360.0,121012,65535,65535,65535,SF*6E",
+        "hex": "2441562c56332c3939393939392c31323438372c323237372c3230332c36353533342c302c302c3139332c36353533352c36353533352c36353533352c36353533352c312c31332c3230303734312c353935302e363737334e2c30333032392e31303433452c3330302e302c3336302e302c3132313031322c36353533352c36353533352c36353533352c53462a3645"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ArnaviTextProtocolDecoderTest.java",
+        "line": 41
+      }
+    }
+  ]
+}

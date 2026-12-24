@@ -1,0 +1,280 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "owntracks",
+  "protocolClass": "OwnTracksProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "OwnTracksProtocolDecoder": [
+      "owntracks"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"_type\":\"location\",\"acc\":15,\"alt\":440,\"batt\":46,\"conn\":\"w\",\"lat\":46.0681247,\"lon\":11.1512805,\"t\":\"u\",\"tid\":\"5t\",\"tst\":1551874878,\"vac\":2,\"vel\":0}",
+          "hex": "7b225f74797065223a226c6f636174696f6e222c22616363223a31352c22616c74223a3434302c2262617474223a34362c22636f6e6e223a2277222c226c6174223a34362e303638313234372c226c6f6e223a31312e313531323830352c2274223a2275222c22746964223a223574222c22747374223a313535313837343837382c22766163223a322c2276656c223a307d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "accuracy": 15
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"lon\":2.29513,\"lat\":48.85833,\"tst\":1497349316,\"_type\":\"location\",\"tid\":\"JJ\"}",
+          "hex": "7b226c6f6e223a322e32393531332c226c6174223a34382e38353833332c22747374223a313439373334393331362c225f74797065223a226c6f636174696f6e222c22746964223a224a4a227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"cog\":271,\"lon\":2.29513,\"acc\":5,\"vel\":61,\"vac\":21,\"lat\":48.85833,\"tst\":1497349316,\"alt\":167,\"_type\":\"location\",\"tid\":\"JJ\",\"t\":\"u\",\"batt\":67}",
+          "hex": "7b22636f67223a3237312c226c6f6e223a322e32393531332c22616363223a352c2276656c223a36312c22766163223a32312c226c6174223a34382e38353833332c22747374223a313439373334393331362c22616c74223a3136372c225f74797065223a226c6f636174696f6e222c22746964223a224a4a222c2274223a2275222c2262617474223a36377d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"lat\":48.85,\"lon\":2.295,\"_type\":\"location\",\"tid\":\"JJ\",\"tst\":1497476456}",
+          "hex": "7b226c6174223a34382e38352c226c6f6e223a322e3239352c225f74797065223a226c6f636174696f6e222c22746964223a224a4a222c22747374223a313439373437363435367d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"lon\":-122,\"acc\":5,\"created_at\":1736161415,\"lat\":37,\"topic\":\"owntracks/ckrey/22A67880-15C3-41A6-9157-25545C7993AC\",\"t\":\"u\",\"m\":1,\"tst\":1736161169,\"conn\":\"w\",\"alt\":0,\"_type\":\"location\",\"tid\":\"AC\"}",
+          "hex": "7b226c6f6e223a2d3132322c22616363223a352c22637265617465645f6174223a313733363136313431352c226c6174223a33372c22746f706963223a226f776e747261636b732f636b7265792f32324136373838302d313543332d343141362d393135372d323535343543373939334143222c2274223a2275222c226d223a312c22747374223a313733363136313136392c22636f6e6e223a2277222c22616c74223a302c225f74797065223a226c6f636174696f6e222c22746964223a224143227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OwnTracksProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OwnTracksProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OwnTracksProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"topic\":\"owntracks/qtripp/865284041968706\",\"lat\":47.420051,\"lon\":13.654704,\"vel\":0,\"cog\":113,\"tst\":1736519167,\"mcc\":232,\"mnc\":1,\"lac\":\"4F4D\",\"cid\":\"673A\",\"_type\":\"location\",\"acc\":10,\"alt\":1113,\"t\":\"I\",\"don\":105,\"tid\":\"CS\"}",
+          "hex": "7b22746f706963223a226f776e747261636b732f7174726970702f383635323834303431393638373036222c226c6174223a34372e3432303035312c226c6f6e223a31332e3635343730342c2276656c223a302c22636f67223a3131332c22747374223a313733363531393136372c226d6363223a3233322c226d6e63223a312c226c6163223a2234463444222c22636964223a2236373341222c225f74797065223a226c6f636174696f6e222c22616363223a31302c22616c74223a313131332c2274223a2249222c22646f6e223a3130352c22746964223a224353227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OwnTracksProtocolDecoderTest.java",
+        "line": 34
+      }
+    }
+  ]
+}

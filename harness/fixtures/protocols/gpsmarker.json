@@ -1,0 +1,203 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gpsmarker",
+  "protocolClass": "GpsMarkerProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "GpsMarkerProtocolDecoder": [
+      "gpsmarker"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GpsMarkerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GpsMarkerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GpsMarkerProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$GM23D863071014445404T260816142611N55441051E037325071033063C0530304#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GpsMarkerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GpsMarkerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GpsMarkerProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$GM300350123456789012T100511123300G25000001772F185200000000000000005230298#"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GpsMarkerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GpsMarkerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GpsMarkerProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "$GM200350123456789012T100511123300N55516789E03756123400000035230298#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2011-05-10T12:33:00.000Z",
+              "fixTimeMs": 1305030780000,
+              "valid": true,
+              "latitude": 55.86132,
+              "longitude": 37.93539
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GpsMarkerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GpsMarkerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GpsMarkerProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "$GM1350123456789012T1005111233N55516789E03756123400000035200298#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GpsMarkerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GpsMarkerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GpsMarkerProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "$GM203863071014445404T150715202258N55481576E03729275300000040530301#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GpsMarkerProtocolDecoderTest.java",
+        "line": 28
+      }
+    }
+  ]
+}

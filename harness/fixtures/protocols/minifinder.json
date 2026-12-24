@@ -1,0 +1,924 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "minifinder",
+  "protocolClass": "MiniFinderProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/MiniFinderProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "MiniFinderProtocolDecoder": [
+      "minifinder"
+    ],
+    "MiniFinderProtocolEncoder": [
+      "minifinder"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "!1,867273023933661,V07S.5701.1621,100"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "!3,ok"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "!1,123456789012345"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "!4,10,040123,,,1.0,110,0,0S,33"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "phone1",
+                "value": "040123",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "!5,17,V,50"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "batteryLevel",
+                "keyRef": "Position.KEY_BATTERY_LEVEL",
+                "value": 50,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "!5,17,V"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "!1,860719027585011"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,02/05/17,19:56:17,47.083542,15.482373,0,0,100001,479.3,100,4,9,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,15/04/17,13:58:53,51.483067,-0.452548,60,180,140001,28.7,47,4,13,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,07/04/17,05:42:26,-37.588970,145.121231,0,0,0c0001,185.2,92,7,14,1.2"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,28/11/16,00:04:09,42.926067,-85.747589,124,236,140001,179.8,60,11,16,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 51
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "text",
+        "text": "!C,30/1/16,1:1:6,31.259157,30.020910,0,0,100001,25.32,100,0.03,0.01,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 55
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "text",
+        "text": "!A,26/10/12,00:28:41,7.770385,-72.215706,0.0,25101,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 59
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "text",
+        "text": "!A,01/12/10,13:25:35,22.641724,114.023666,000.1,281.6,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 63
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,08/07/15,04:01:32,40.428257,-3.704808,0,0,170001,701.7,22,5,14,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 67
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,08/07/15,04:55:13,40.428257,-3.704932,0,0,180001,680.0,8,8,13,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 71
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,08/07/15,02:01:32,40.428230,-3.704950,4,170,170001,682.7,43,6,13,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 75
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "text",
+        "text": "!1,860719020212696"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 79
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,22/2/14,13:40:58,56.899601,14.811541,0,0,1,176.0,98,5,16,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-02-22T13:40:58.000Z",
+              "fixTimeMs": 1393076458000,
+              "valid": true,
+              "latitude": 56.8996,
+              "longitude": 14.81154
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 82
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,22/2/14,13:47:51,56.899517,14.811665,0,0,b0001,179.3,97,5,16,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 86
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MiniFinderProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "text",
+        "text": "!D,3/7/13,6:35:30,22.645952,114.040436,0.0,225.8,1f0001,12.11,98,0,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolDecoderTest.java",
+        "line": 90
+      }
+    },
+    {
+      "index": 21,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MiniFinderProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setTimezone"
+          },
+          "attributes": [
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+1"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "123456L+01"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolEncoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 22,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MiniFinderProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MiniFinderProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MiniFinderProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "sosNumber"
+          },
+          "attributes": [
+            {
+              "key": "index",
+              "keyRef": "Command.KEY_INDEX",
+              "value": {
+                "type": "int",
+                "value": 2
+              }
+            },
+            {
+              "key": "phone",
+              "keyRef": "Command.KEY_PHONE",
+              "value": {
+                "type": "string",
+                "value": "1111111111"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "123456C1,1111111111"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MiniFinderProtocolEncoderTest.java",
+        "line": 28
+      }
+    }
+  ]
+}
