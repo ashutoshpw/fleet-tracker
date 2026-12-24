@@ -1,0 +1,20 @@
+# Opt-in: put the traffic recorder in front of Traccar, so real device
+# conversations are saved for replaying against Fleet later.
+# Use with:  docker compose -f compose.yaml -f compose.recorder.yaml --profile tunnel up -d
+# Then point the tunnel's OsmAnd hostname at http://recorder:5055 instead of http://traccar:5055.
+# Recordings hold real locations: they stay on the VM in the recordings volume.
+services:
+  recorder:
+    build: ../../harness/recorder
+    restart: unless-stopped
+    depends_on:
+      - traccar
+    environment:
+      # Add a tcp: or udp: route for each hardware tracker protocol you want recorded,
+      # for example gt06=tcp:5023->traccar:5023, and publish that port on the recorder.
+      RECORDER_ROUTES: ${RECORDER_ROUTES:-osmand=http:5055->traccar:5055}
+    volumes:
+      - recordings:/recordings
+
+volumes:
+  recordings:

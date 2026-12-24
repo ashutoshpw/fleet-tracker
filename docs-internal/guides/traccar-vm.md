@@ -41,3 +41,13 @@ These names are suggestions. Socket trackers need a DNS-only record that points 
 ## Configuration
 
 Traccar reads settings from environment variables because `CONFIG_USE_ENVIRONMENT_VARIABLES` is set: a key such as `database.url` becomes `DATABASE_URL`. Add other Traccar keys to the `traccar` service the same way.
+
+## Recording real traffic
+
+To keep real device conversations for replaying against Fleet, add the recorder:
+
+```sh
+docker compose -f compose.yaml -f compose.recorder.yaml --profile tunnel up -d
+```
+
+Then point the tunnel's OsmAnd hostname at `http://recorder:5055`. See `harness/recorder/README.md` for adding hardware tracker routes and for replaying.
