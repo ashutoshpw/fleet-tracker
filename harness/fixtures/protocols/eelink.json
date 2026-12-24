@@ -1,0 +1,2096 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "eelink",
+  "protocolClass": "EelinkProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "EelinkProtocolDecoder": [
+      "eelink"
+    ],
+    "EelinkProtocolEncoder": [
+      "eelink"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28280100180002035532209441038701f402101213000109b0008833b5"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2828030004005f046b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": false,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "282815003200406af517fb03fd47cdb2fab8958c03d60000007b0d02d400052739000051572102066b000000240000ec67104504aa0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "odometer",
+                "keyRef": "Position.KEY_ODOMETER",
+                "value": 36,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "282812004700416af517fb03fd47cdb2fab8958c03d60000007b0d02d4000527390000515721066b104504aa000000000024082e082d000000000000000000000000000000000000ec670000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": false,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "28283b002b001d63e5387003fd09ff75fac8a87c0000000000360502d4000604180000cfc83e047f11a205080000001e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "idleTime",
+                "value": 30,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "282880001400010100000006534c4545503a302c302c313830"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "index",
+                "keyRef": "Position.KEY_INDEX",
+                "value": 6,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "282880000f0001010000000752656c6179204f4b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "Relay OK",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454c029249a50354679090044671676712004321315f3cf43503fc94d3760c79328a0129000000000a01f9000190330905580d2e046f118a04ec00000000ccc7086c02fe000000000000000000000000000000000000676712004321325f3cf43e03fc94d3760c79328a0129000000000901f9000190330905580d2e046f117b04ec00000000ccc7086d02ff000000000000000000000000000000000000676712004321335f3cf44703fc94d3760c79328a0129000000000901f9000190330905580d2e046f117f04ec00000000ccc7086d02ff000000000000000000000000000000000000676712004321345f3cf45303fc94d3760c79328a0129000000000901f9000190330905580d2e046f119d04ec00000000ccc7086d02ff000000000000000000000000000000000000676712004321355f3cf45c03fc94d3760c79328a0129000000000801f9000190330905580d2e046f11a304ec00000000ccc7086d02ff000000000000000000000000000000000000676712004321365f3cf46603fc94d3760c79328a0129000000000801f9000190330905580d2e046f118804df00000000ccc7086d02ff000000000000000000000000000000000000676712004321375f3cf47103fc94d3760c79328a0129000000000901f9000190330905580d2e046f119704ec00000000ccc7086d02ff000000000000000000000000000000000000676712004321385f3cf47a03fc94d3760c79328a0129000000000901f9000190330905580d2e046f118204ec00000000ccc7086e0300000000000000000000000000000000000000676712004321395f3cf48303fc94d3760c79328a0129000000000901f9000190330905580d2e046f117604df00000000ccc7086e0300000000000000000000000000000000000000"
+      },
+      "expect": {
+        "count": 9,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676714006d00046a957abe810494e677028025930230000000000b0749011c0001044d044d007bf2f1000000840b86ba6c4cbcbe56e5c51062eb445737c2f068e364459cc118a6f767de30c07054f57e0690bccebabd26f96ebc50a9dea1e391bacebabd271d3eb47c7d21cb5297b8250409"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 45
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767120056096661d38e0091fbf0aa3a0f8fa08500060051015f09002542e50e7ea6080101f90001304e304e0818390d000000c524c2ae0699102b00000000000115b0040504050000000014000000000000000000000000000002"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676714001500035f74a2940201360104591100a7160122250400"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "removing",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454c0027e753035254407167747167670100180002035254407167747100200205020500010432000086bd"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454c03ea2b040865284045749185676712013b001e5e8ed5a60000880ed8000000000000000000030003000000000000000000005c550000000000001102f1a00220f0fea700b10c0be91510001828d97ecc95d1c400b1030bfd16c00015b3b0fe237ec7c00001040bd816200019bdc691c032e6c000b1020c2015d00003c67480a034f7a30001040bdc1310001ce52429096fdcba00b1020c1c15f0001f9aeb3cc9c8d49f0001040b7316200014c0a26b6495efab0001040acc1a400013d6313e4ce3eed700b1030bf516800016be49bd3e05edb00001040bf01620001ddb15bde209e4a800b10c0be515300014ba13142cb0c7aa0001040bd815d00019d39722bb52dba30001040bf317500011020c850118efc50001020a8115f000188b659fd04cd1ad0001040be816000014ac91f5c96bdbac0001040bf214b0001495cdfa62b6d2ab00b10c0bdb15c00013676712014b001f5e8ed5ac0000880ed8000000000000000000030003000000000000000000005f8d0000000000001202b3b0fe237ec7c00001040bd816200019bdc691c032e6c000b1020c2015d00003c67480a034f7a30001040bdc1310001ce52429096fdcba00b1020c1c15f0001fbe49bd3e05edb00001040bf01620001ddb15bde209e4a800b10c0be515300014ba13142cb0c7aa0001040bd815d00019d39722bb52dba30001040bf317500011020c850118efc50001020a8115f000188b659fd04cd1ad0001040be816000014ac91f5c96bdbac0001040bf214b0001495cdfa62b6d2ab00b10c0bdb15c00013f1a00220f0fea700b10c0be9152000189aeb3cc9c8d4a30001040b731620001428d97ecc95d1c200b1030c0016c00015372cfb9e84c3a00029020f5100000000d6313e4ce3eed700b1030bf716800016c0a26b6495efb10001040acc1a400013676712014b00205e8ed5b10000880ed8000000000000000000030003000000000000000000005c550000000000001202b3b0fe237ec7c00001040bd816200019bdc691c032e6c000b1020c2015d00003db15bde209e4a800b10c0be515300014ba13142cb0c7aa0001040bd815d00019d39722bb52dba30001040bf317500011020c850118efc50001020a8115f000188b659fd04cd1ad0001040be81600001495cdfa62b6d2ab00b10c0bdb15c000139aeb3cc9c8d4a30001040b731620001428d97ecc95d1c200b1030c0016c00015372cfb9e84c3a00029020f5100000000c0a26b6495efb10001040acc1a400013be49bd3e05eda90001040bf01620001dac91f5c96bdba50001040bf014b00014f1a00220f0fe9f00b10c0be915200018e52429096fdcc200b1020c1b15f0001fd6313e4ce3eed200b1030bf716800016c67480a034f7a40001040bdc1300001c"
+      },
+      "expect": {
+        "count": 3,
+        "positions": [
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          },
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767070006000e0077035d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": true,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676707006502df5c89fde800bc3fa8030302005555045b555555057a5555550b225555550c105c55550d115555550e7e5555550f4555555510017b5555112b5555551f01ed5555208005b0012100005555407ad000004237f5555589000000498a0000aef78b00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676712003400e45c5b0ade02012e03702d87064546aa24066a1086018a0000002dc1a0ffffffff0afd074d000000000000000000000000fce0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp2",
+                "keyRef": "Position.PREFIX_TEMP + 2",
+                "value": -50,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767120043000e5c37387c0304e4e1b4f8194fa800160013009408012e03702d8706453c6e5b066f115f05710000001b067f8d248d240313020500000000000000000000000001cc"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "temp2",
+                "keyRef": "Position.PREFIX_TEMP + 2",
+                "value": 28.75,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676714002414b05ad43a7d03026b92b10c395499ffd7000000000701cc00002495000014203604067b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 82
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676780005a000001000000004c61743a4e33312e38333935352c4c6f6e3a5738322e36313334362c436f757273653a302e30302c53706565643a302e30306b6d2f682c4461746554696d653a323031372d31322d30322031313a32393a3433"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 86
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676780005e5788014c754c754c61743a4e32332e3131313734330a4c6f6e3a453131342e3430393233380a436f757273653a302e30300a53706565643a302e31374b4d2f480a446174652054696d653a323031352d30392d31332032303a32313a3230"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 90
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "454c0050eae2035254407167747167671200410021590bd93803026b940d0c3952ad0021000000000501cc0001a53f0170f0ab1305890f11000000000000c2d0001c001600000000000000000000000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 94
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676701000c007b03525440717505180104"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 98
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767120048000559c1829213059a7400008e277d000c000000000800cc00080d2a000034df3cf0b429dd82cad3048910320000000000007b7320d005ba0000000019a000000000000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 101
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767050020213b59c6aecdff41dce70b8b977d00000001fe000a36e30078fe010159c6aecd"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 105
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676705002102b459ae7388fcd360d7034332b1000000028f000a4f64002eb101010159ae7388"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 109
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676702001c02b259ae7387fcd360d6034332b2000000028f000a4f64002eb10101"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 113
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767050022001f59643640000000000000000000000001cc0000249500142000015964a6c0006e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 117
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "binary",
+        "hex": "67670300040021006e"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 121
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676705002200255964369d000000000000000000000001cc0000249500142000025964a71d006a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 125
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "binary",
+        "hex": "67670300040028006a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 129
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676712002d066c592cca6803002631a60b22127700240046005c08020d000301af000da0fd12007f11ce05820000001899c0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 133
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676702002509f65868507603a1e92e03cf90fe000000019f000117ee00111e0120631145003101510000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 137
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676712001e0092579714d60201f90001785003a301cd1a006a118504f2000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 141
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676712003400505784cc0b130246479b07d05a06001800000000070195039f046100002cc52e6466b391604a4900890e7c00000000000006ca"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 145
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676714002b00515784cc24130246479b07d05a06001800010000060195039f046100002cc52f6466b391604a49020089"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 149
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676701000c002603541880486128290120"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 153
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676704001c01a4569ff2dd0517a0f7020b0d9a06011000d8001e005b0004450183"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 156
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676705002200ba569fc3520517a0d8020b0f740f007100d8001e005b0004460101569fd162001f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 160
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676702002500bb569fc3610517a091020b116000001900d8001e005b00044601001f1170003200000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 164
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676704001c00b7569fc3020517a2d7020b08e100000000d8001e005b0004460004"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 168
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676701000b001b035418804661834901"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 172
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767030004001a0001"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 175
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6767070088001050e2281400ffffffff02334455660333445566043344556605aa00000007334455660a334455660b334455660c4e2000000daa0000000e334455660f3344556610aaaa000011334455661c334455661f334455662133445566423344556646334455664d334455665c334455665e33445566880000000089000000008a000000008b00000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 179
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "EelinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "EelinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "binary",
+        "hex": "676702001b03c5538086df0190c1790b3482df0f0157020800013beb00342401"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolDecoderTest.java",
+        "line": 183
+      }
+    },
+    {
+      "index": 44,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "EelinkProtocolEncoderTest",
+        "method": "testEncodeTcp"
+      },
+      "handler": {
+        "class": "EelinkProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolEncoderTest.testEncodeTcp#2",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "EelinkProtocolDecoder",
+          "args": [],
+          "injected": false,
+          "mock": true
+        },
+        {
+          "class": "EelinkProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            },
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "stubs": [
+        {
+          "target": "mock:EelinkProtocolDecoder",
+          "method": "getHeader",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "value": 26471
+          }
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "676780000f0000010000000052454c41592c3123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 45,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "EelinkProtocolEncoderTest",
+        "method": "testEncodeUdp"
+      },
+      "handler": {
+        "class": "EelinkProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolEncoderTest.testEncodeUdp#2",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "EelinkProtocolDecoder",
+          "args": [],
+          "injected": false,
+          "mock": true
+        },
+        {
+          "class": "EelinkProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            },
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "stubs": [
+        {
+          "target": "mock:EelinkProtocolDecoder",
+          "method": "getHeader",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "value": 26471
+          }
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "454c001eb41a0123456789012345676780000f0000010000000052454c41592c3123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 46,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "EelinkProtocolEncoderTest",
+        "method": "testEncodeIterTcp"
+      },
+      "handler": {
+        "class": "EelinkProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": false
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolEncoderTest.testEncodeIterTcp#2",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "EelinkProtocolDecoder",
+          "args": [],
+          "injected": false,
+          "mock": true
+        },
+        {
+          "class": "EelinkProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            },
+            {
+              "type": "boolean",
+              "value": false
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "stubs": [
+        {
+          "target": "mock:EelinkProtocolDecoder",
+          "method": "getHeader",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "value": 10280
+          }
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "282880000f0001010000000152454c41592c3123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 47,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "EelinkProtocolEncoderTest",
+        "method": "testEncodeIterUdp"
+      },
+      "handler": {
+        "class": "EelinkProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": true,
+        "session": "EelinkProtocolEncoderTest.testEncodeIterUdp#2",
+        "step": 1
+      },
+      "pipeline": [
+        {
+          "class": "EelinkProtocolDecoder",
+          "args": [],
+          "injected": false,
+          "mock": true
+        },
+        {
+          "class": "EelinkProtocolEncoder",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            },
+            {
+              "type": "boolean",
+              "value": true
+            }
+          ],
+          "injected": true
+        }
+      ],
+      "stubs": [
+        {
+          "target": "mock:EelinkProtocolDecoder",
+          "method": "getHeader",
+          "args": [
+            {
+              "type": "int",
+              "value": 1
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "value": 10280
+          }
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "454c001ed2260123456789012345282880000f0001010000000152454c41592c3123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/EelinkProtocolEncoderTest.java",
+        "line": 79
+      }
+    }
+  ]
+}

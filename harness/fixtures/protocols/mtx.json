@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "mtx",
+  "protocolClass": "MtxProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MtxProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "MtxProtocolDecoder": [
+      "mtx"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MtxProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MtxProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MtxProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "#MTX,353815011138124,20101226,195550,41.6296399,002.3611174,000,035,000000.00,X,X,1111,000,0,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MtxProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

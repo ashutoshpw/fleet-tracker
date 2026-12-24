@@ -1,0 +1,21 @@
+{
+  "name": "fleet-contract-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Traccar REST and WebSocket contract tests, run against stock Traccar and Fleet",
+  "scripts": {
+    "test": "bun test --timeout 30000",
+    "test:record": "CONTRACT_UPDATE_SNAPSHOTS=1 bun test --timeout 30000",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "ajv": "8.17.1",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.8.1"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "5.9.3"
+  }
+}

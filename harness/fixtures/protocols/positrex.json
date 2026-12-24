@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "positrex",
+  "protocolClass": "PositrexProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PositrexProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PositrexProtocolDecoder": [
+      "positrex"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PositrexProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PositrexProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PositrexProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "8280902e002b81c99fd607033905008b1c000003ae00003c9c000054ee00000079000000000d34d43f0fffffffda0000000000104fb80000204086464717807f8931082622128190980fffff862261047296590fffff"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PositrexProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

@@ -1,0 +1,2148 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "meiligao",
+  "protocolClass": "MeiligaoProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/MeiligaoFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "MeiligaoFrameDecoder": [
+      "meiligao"
+    ],
+    "MeiligaoProtocolDecoder": [
+      "meiligao"
+    ],
+    "MeiligaoProtocolEncoder": [
+      "meiligao"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "MeiligaoFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "MeiligaoFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00"
+      },
+      "expect": {
+        "count": 0,
+        "frames": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "MeiligaoFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "MeiligaoFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007b8621700151517899553233323835372e3030302c562c333632372e313835342c4e2c30313034352e323130392c452c302e30302c372c3239303131332c2c2a31347c302e307c347c303030307c303030382c303030357c303235443030303230303541374432327c30367c303030314530353527f40d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2424007b8621700151517899553233323835372e3030302c562c333632372e313835342c4e2c30313034352e323130392c452c302e30302c372c3239303131332c2c2a31347c302e307c347c303030307c303030382c303030357c303235443030303230303541374432327c30367c303030314530353527f40d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoFrameDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "MeiligaoFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "MeiligaoFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "002424007b8621700151517899553233323835372e3030302c562c333632372e313835342c4e2c30313034352e323130392c452c302e30302c372c3239303131332c2c2a31347c302e307c347c303030307c303030382c303030357c303235443030303230303541374432327c30367c303030314530353527f40d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2424007b8621700151517899553233323835372e3030302c562c333632372e313835342c4e2c30313034352e323130392c452c302e30302c372c3239303131332c2c2a31347c302e307c347c303030307c303030382c303030357c303235443030303230303541374432327c30367c303030314530353527f40d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoFrameDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400166578902354329399034331453838d2c40d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "dtcs",
+                "keyRef": "Position.KEY_DTCS",
+                "value": "C1E88",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424008f142180340967ff99553033333233302e3030302c412c313531362e383039392c4e2c31303435322e383835352c452c302e30302c33332c3038313232302c2c2a33367c302e387c3132337c323130307c303030302c303030302c303230452c303241417c30323038303030353038394530304531434638347c31437c31373243353832437c3042a8060d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "sat",
+                "keyRef": "Position.KEY_SATELLITES",
+                "value": 11,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424011e143190975469ff99993130343634382e3030302c562c303735332e353338332c4e2c30393832322e313737382c452c302e30302c302c3230303132302c2c2a31417c302e307c307c363430307c303030302c303030302c303130312c303238467c30323038303030353137444630304633363838467c30387c30303030314242367c30307c2520205e59454e53414241494348414924534f4e474b52414e244d522e5e5e3f3b363030373634333130303530303337333835333d3135303531393637303631343d3f2b2020202020202020202020202032342020202020202020202020203120202020202020202020202030303034313131202030303130302020202020202020202020202020202020202020203f7b850d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424008d143190975469ff99993130343634312e3030302c562c303735332e353338332c4e2c30393832322e313737382c452c302e30302c302c3230303132302c2c2a31337c302e307c307c323430307c303030302c303030302c303130302c303238397c30323038303030353137444630304633363838467c30387c30303030314242367c3030be980d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240012254748594772ff080002ffff0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242403fe254748594772ff99880242681100ffd8ffe000104a46494600010101000000000000ffdb004300080606070605080707070909080a0c140d0c0b0b0c1912130f141d1a1f1e1d1a1c1c20242e2720222c231c1c2837292c30313434341f27393d38323c2e333432ffdb0043010909090c0b0c180d0d1832211c213232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232323232ffc4001f0000010501010101010100000000000000000102030405060708090a0bffc400b5100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9faffc4001f0100030101010101010101010000000000000102030405060708090a0bffc400b51100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffc000110801e0028003012100021101031101ffda000c03010002110311003f00f0cc679a5a977d84b517d69474a98f615930e3a52edabea50b8a5c54c9e84c9f4178a5c7b50ad617bbd45a5c00287b16d681f852f5eb44aefde32e5bbb0ec0a38eb4d36d9a48753f150f4d5916f74318a70ad5dd8dc75168ed53ccadee8e239452f434afd10921719a7639aad56854ac3c0a5a98cfc8971d6c85a7f6a65ad07e29f8a1b10fc52ff153f405a6e48053f145f4b31abc5928e9cd4cabd3152f4d01ab6a4ca2a50a33509d9d809d56a50b56a7a87c24cbd6a655a2510ea4aa2a555a953b30255a92a80945498a435b8f1520a3d043b14e02974d40752d37a20490b4b40076a2a760129298094949e8030d368527b8c6530d4ddc84861a6353b8119a69e94b402334ca6e5a0861eb4c22b3d876184530d56e85623c506b27cd719e494bdabadab6a2d43e945227588a7d29739e69d92dc7d4703476cd569612d472b6452d4fbb61d828c734d6eac263fb52d539caf7634c55f6a2a1b8885a78e949db94528bd90539714dbea69bea2e7d29d9c51b19db4b053c75abffff0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400716578902405843299553136323533332e3937382c412c343632332e313137392c4e2c30373932342e323437312c572c303030302c3030302c3139313231372c2c2a31437c31312e357c3139347c303030307c313139322c303030307c3835383030307c30303331343809540d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400716578902405843299553136323533332e3937382c412c343632332e313137392c4e2c30373932342e323437312c572c303030302c3030302c3139313231372c2c2a31437c31312e357c3139347c303030307c313139322c303030307c3835383030307c30303331343809540d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424010a142170525979ff9999753137353830322e3030302c412c313330362e303639342c4e2c31303035342e323439302c452c302e30302c3331332c3234313031372c2c2a30457c302e397c377c323530307c303030302c303030302c303130312c303241447c30323038303030353043313330313638353333427c30427c30303032313034357c30417c2520205e59454e53414241494348414924534f4e474b52414e244d522e5e5e3f3b363030373634333130303530303337333835333d3135303531393637303631343d3f2b202020202020202020202020203234202020202020202020202020312020202020202020202020203030303431313120203030313030545c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424006661172036237118668801003039333630342e3030302c562c303330332e333231352c4e2c31303134372e313530302c452c302e30302c2c3235313031377c302e307c302e307c303030307c303030302c303030307c30303030303230343259ca0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "positions",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242401d961172036237118668805003039353830332e3030302c412c303330332e333431392c4e2c31303134372e343130342c452c372e30342c3230362e36312c3235313031377c302e307c302e307c303230307c303030302c303030307c3030303031313532325c003039353833332e3030302c412c303330332e323630302c4e2c31303134372e333734342c452c31302e33382c3236332e31342c3235313031377c302e307c302e307c303230307c303030302c303030307c3030303031313734355c003039353930332e3030302c412c303330332e313833382c4e2c31303134372e333735362c452c382e34392c3232332e37372c3235313031377c302e307c302e307c303230307c303030302c303030307c3030303031313839375c003039353933332e3030302c412c303330332e313033312c4e2c31303134372e333435332c452c382e37312c3139312e35302c3235313031377c302e307c302e307c303230307c303030302c303030307c3030303031323130325c003130303030302e3030302c412c303330332e313032332c4e2c31303134372e333338372c452c302e30302c3231332e36392c3235313031377c302e307c302e307c303030307c303030312c303030307c3030303031323131380d110d0a"
+      },
+      "expect": {
+        "count": 5,
+        "positions": [
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          },
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007f1092ffffffffff9999523232303534392e3030302c412c333533372e313231372c4e2c30313130302e303633332c452c362e34382c3139332c3238303631372c2c2a30357c302e387c32347c323030307c303030432c303030417c303235443030303230303833354437427c31357c3037303636424142f7310d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400561001ffffffffff99553030303030302e3030302c562c303030302e303030302c532c30303030302e303030302c572c302e30302c302e30302c3232303839392c2c2c412a37457c7c307c3030303059ae0d0a0000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400706573402852404799553130313932372e3030302c412c313732362e38323739332c4e2c30373832382e31393637312c452c312e382c362e342c3137313131362c2c2a32427c312e36387c3534342e327c313030307c303030302c303030307c3030303032383638373a1a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007d0000000000000099553231303333302e3030302c562c343533342e333832342c532c30373230332e303630302c572c302e30302c302c3231313031362c2c2a31327c302e307c3332397c323030307c303030452c303030437c303244413030303145413634393541417c31307c30303030303030306e540d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 68
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "4040005066104020094432990131302e312c302c3135362c302e30302c31392e36312c2d33342c33342e32362c32312e38332c372e39312c313033332c322e36392c362e35352c302c302c309dbf0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 72
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400736610402421174399553130353033342e3937382c412c333933352e333638392c4e2c30303233382e313638342c452c303034382c3034322c3038313231362c2c2a31437c31312e357c3139347c313030317c303341362c303030307c30303130343030307c3030303030303cd00d0a2424004e66104024211743990131342e312c323638372c39302c32312e35372c342e37312c38352c372e31302c382e31362c342e32372c3130342c302e33342c392e33342c302c312c30b7160d0a2424003266104024211743990232352c322e34302c302e37392c32322c34332c3131392c333735362c37352c3132e4c90d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400746251103044ffff99553033353033392e3939392c412c323832332e373632312c4e2c31303635322e303730342c572c3030302e302c3030302e302c3136303631362c2c2c412a37357c302e397c323038332e327c303030307c303030302c303030307c31303034333736333265780d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240072190820157fffff99553039343335342e3030302c412c313930372e303631392c4e2c30373235312e333235312c452c3031302e312c3138382e352c3234303231362c2c2c412a36427c302e387c36352e327c303830307c303030302c303030307c303336343838373532c73f0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400680790209818ffff99553038333235382e3030302c412c303131352e393338302c532c30333634382e313430392c452c302e30302c3331352e35352c3132303131367c302e37347c313930322e337c303430307c303030302c303030307c302e30f41b0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240011671440258855405000b24d0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400706796502079108999553131333131382e3030302c412c313033372e393637382c4e2c30363132312e353637392c572c302e35342c322e34322c3330303931352c2c2c412a37307c302e37377c392e397c303030307c303030302c303161327c3030313138373132374cae0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-09-30T11:31:18.000Z",
+              "fixTimeMs": 1443612678000,
+              "valid": true,
+              "latitude": 10.6328,
+              "longitude": -61.35947
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 95
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240074630700194707719966009e1f7f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c3132303334302c3238303630362c323430302e303030302c4e2c31323130302e303030302c458f7e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2006-06-28T12:03:40.000Z",
+              "fixTimeMs": 1151496220000,
+              "valid": true,
+              "latitude": 24,
+              "longitude": 121
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 99
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240076220720151fffff99660012b3ab00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007c3135303634382c3233303731352c313931352e37323835362c4e2c30373235322e35333034342c456dd00d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 103
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240000123456ffffffff50008b9b0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 107
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400722015032700004299553134313131352e3030302c412c353031312e343335342c4e2c30303834332e373039322c452c3030302e302c3034342e362c3134303431352c2c2c412a36437c322e317c39392e347c303030307c303030302c303030307c3030303032343730350e480d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 110
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424006e241120141fffff99553039333931302e30302c412c313931342e37373736352c4e2c30373235302e36383037322c452c302e3035312c2c3230313231342c2c2c442a37357c302e38327c322e387c303030307c303030302c303030307c3031303833373433311d170d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 114
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 28
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240000123456ffffffff99553033353634342e3030302c412c323233322e363038332c4e2c31313430342e383133372c452c302e30302c2c3031303830392c2c2a31437c31312e357c3139347c303030307c303030302c3030303069620d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 118
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 29
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400003358019703581f99553133343335312e3030302c412c303932352e353032352c4e2c30363931342e383130372c572c302e30302c32332c3330313031322c2c2a32437c302e387c3138367c323030307c303132362c303046467c303244453030303244384344423431357c30367c303046443642373995820d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 122
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 30
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400001691000484124f99553134303630332e3030302c412c303933342e323535342c4e2c30363931332e303936362c572c302e30302c2c3330313031322c2c2a30327c302e387c3230377c30303030fa420d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 126
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 31
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424000045124220306fff9999143135353432322e3030302c562c323233302e373632332c4e2c31313430332e343231382c452c302e30302c302c3036303231312c2c2a31417c302e307c32367c303030307c303030302c303030307c303030303030303030303030303030307c36337c3030303030303030bac10d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 130
+      }
+    },
+    {
+      "index": 34,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 32
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400008621700142458f9999503139323935382e3030302c412c333632372e313639392c4e2c30313034332e353632372c452c302e30302c3233392c3039313231322c2c2a30467c312e307c377c303030307c303141392c303139377c303235443030303230303541383639467c31327c3030303333424233e2480d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 134
+      }
+    },
+    {
+      "index": 35,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 33
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24240000123456789fffff99553032303630302e3933302c412c323330392e323035312c4e2c31313331382e383434392c452c302e30302c302e30302c3039303731302c2c2c412a36417c322e367c39362e377c303030307c303030302c334646467c303030303030303030c4520d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 138
+      }
+    },
+    {
+      "index": 36,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 34
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400005977203744058499553032303131372e3030302c412c343131372e393231322c4e2c30383133302e323039362c572c302e30302c3330332e38352c3236303231337c312e367c30307c303030307c303030302c3030303071cd0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 142
+      }
+    },
+    {
+      "index": 37,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 35
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400003511111111111199553133343734332e3030332c412c303634382e393836362c532c31303730372e353739352c452c3030302e302c3030302e302c323630333133f3150d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 146
+      }
+    },
+    {
+      "index": 38,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 36
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400000091800369764199553038353133302e3030302c412c333035332e313634352c4e2c30373535352e373437362c452c302e30302c32372c3136303431332c2c2a33467c302e387c3234357c323030307c303346372c303030302c303030302c303031422c303030302c303030302c303030302c303030307c303139343030303230314343363237437c31417c3031313630383439e6a70d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 150
+      }
+    },
+    {
+      "index": 39,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 37
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424000026016100901fff99553136353835332c412c343130392e36303231322c4e2c3833382e35393131392c572c332e3838332c31322e30302c3034303731332c2c2a34467c322e357c3131307c000600007c0000010f7c303242302c3042333697740d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 154
+      }
+    },
+    {
+      "index": 40,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 38
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424000067622010053562aa0000010001ae4f00000007800000003039353135362e3030302c412c323632332e383936362c4e2c30353030352e303638302c452c32342e352c3234312e302c323231303133599c0d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 158
+      }
+    },
+    {
+      "index": 41,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 39
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400001007ffffffffff99553136323330392e3035342c562c303933312e393136332c4e2c30363931312e383233332c572c2c2c3235313131332c2c2c4e2a36437c7c3135387c303030309cc60d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 161
+      }
+    },
+    {
+      "index": 42,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 40
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242400003563070435652099553035323034322e3030302c412c343435382e333536352c4e2c30343130342e343831332c452c302e30302c302e30302c3139303131342c2c2a39437c302e3730303030307c2d3835393131373337367c303130307c307c7c7c4f2a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 165
+      }
+    },
+    {
+      "index": 43,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 41
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424005035784251ffffff99553030303033362e3938312c562c303933312e333437312c4e2c30363931312e383431322c572c2c2c3238303131342c2c2c4e2a36357c7c3136387c323030305e420d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 169
+      }
+    },
+    {
+      "index": 44,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 42
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007811223344ffffff99553031303735372e3030302c412c323935392e313337342c4e2c30393534302e333238342c572c3030302e302c3038382e372c3234303631342c2c2c412a37397c312e347c33352e317c303030307c303030312c303030307c3030303030333732337c3030303030e39f0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 173
+      }
+    },
+    {
+      "index": 45,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 43
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007f3568960306760199553131303932342e3030302c412c343533342e323538352c4e2c30313933382e363531342c452c302e30302c2c3237303731342c2c2c412a37317c312e377c3130307c383030307c303737422c303030302c303030302c303030302c303030302c303030302c303030302c303030305dfc0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 177
+      }
+    },
+    {
+      "index": 46,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "MeiligaoProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolDecoderTest.testDecode#1",
+        "step": 44
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424007f2015603256ffff99553230303230392e30302c412c313734342e36393434382c4e2c30383331392e30353537302c452c31302e3236322c3234382e35352c3236303631352c2c2c442a35437c302e39397c33312e397c303830317c303030302c303030637c3030303933303131367c3030376165313035d5550d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolDecoderTest.java",
+        "line": 181
+      }
+    },
+    {
+      "index": 47,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionSingle"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "404000111234567890123441016cf70d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 48,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 100
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "40400013123456789012344102000a2f4f0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 49,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setTimezone"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 100
+              }
+            },
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+8"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "4040001412345678901234413234383030ad0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 50,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "rebootDevice"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 100
+              }
+            },
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+8"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "40400011123456789012344902d53d0d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 51,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmGeofence"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 100
+              }
+            },
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+8"
+              }
+            },
+            {
+              "key": "radius",
+              "keyRef": "Command.KEY_RADIUS",
+              "value": {
+                "type": "int",
+                "value": 1000
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "4040001312345678901234410603e87bb00d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 52,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "MeiligaoProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "MeiligaoProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "MeiligaoProtocolEncoderTest.testEncode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "engineStop"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 100
+              }
+            },
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+8"
+              }
+            },
+            {
+              "key": "radius",
+              "keyRef": "Command.KEY_RADIUS",
+              "value": {
+                "type": "int",
+                "value": 1000
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "4040001212345678901234411501fd460d0a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/MeiligaoProtocolEncoderTest.java",
+        "line": 46
+      }
+    }
+  ]
+}

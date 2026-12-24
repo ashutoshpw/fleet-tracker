@@ -1,0 +1,147 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "outsafe",
+  "protocolClass": "OutsafeProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/OutsafeProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "OutsafeProtocolDecoder": [
+      "outsafe"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OutsafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OutsafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OutsafeProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"device\":\"865303040103725\",\"owner\":\"\",\"data\":{\"cmd\":\"\",\"ms1\":-1,\"ms2\":-1,\"ms3\":0,\"ms4\":0,\"observation\":\"\",\"content\":null},\"time\":1589277568,\"origin\":\"mqgatte\",\"latitude\":19.346855,\"longitude\":-99.29587,\"altitude\":2757,\"heading\":0,\"rssi\":0}",
+          "hex": "7b22646576696365223a22383635333033303430313033373235222c226f776e6572223a22222c2264617461223a7b22636d64223a22222c226d7331223a2d312c226d7332223a2d312c226d7333223a302c226d7334223a302c226f62736572766174696f6e223a22222c22636f6e74656e74223a6e756c6c7d2c2274696d65223a313538393237373536382c226f726967696e223a226d716761747465222c226c61746974756465223a31392e3334363835352c226c6f6e676974756465223a2d39392e32393538372c22616c746974756465223a323735372c2268656164696e67223a302c2272737369223a307d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OutsafeProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OutsafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OutsafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OutsafeProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"device\":\"862061044762093\",\"owner\":\"\",\"data\":{\"cmd\":\"GEO\",\"ms1\":82,\"ms2\":80,\"ms3\":5266,\"ms4\":-68,\"observation\":\"$NMEA 323455\",\"content\":null},\"time\":null,\"origin\":\"TCP\",\"latitude\":19.334734,\"longitude\":-99.307236,\"altitude\":2000,\"heading\":0,\"rssi\":123}",
+          "hex": "7b22646576696365223a22383632303631303434373632303933222c226f776e6572223a22222c2264617461223a7b22636d64223a2247454f222c226d7331223a38322c226d7332223a38302c226d7333223a353236362c226d7334223a2d36382c226f62736572766174696f6e223a22244e4d454120333233343535222c22636f6e74656e74223a6e756c6c7d2c2274696d65223a6e756c6c2c226f726967696e223a22544350222c226c61746974756465223a31392e3333343733342c226c6f6e676974756465223a2d39392e3330373233362c22616c746974756465223a323030302c2268656164696e67223a302c2272737369223a3132337d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OutsafeProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OutsafeProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "OutsafeProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OutsafeProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "{\"device\":\"1e09d88a-fe8e-4dee-90b9-6297088ff3de\",\"owner\":\"\",\"data\":{\"cmd\":\"GEO\",\"ms1\":82,\"ms2\":80,\"ms3\":5266,\"ms4\":-68,\"observation\":\"$NMEA 323455\",\"content\":null},\"time\":null,\"origin\":\"TCP\",\"latitude\":19.334734,\"longitude\":-99.307236,\"altitude\":2000,\"heading\":0,\"rssi\":123}",
+          "hex": "7b22646576696365223a2231653039643838612d666538652d346465652d393062392d363239373038386666336465222c226f776e6572223a22222c2264617461223a7b22636d64223a2247454f222c226d7331223a38322c226d7332223a38302c226d7333223a353236362c226d7334223a2d36382c226f62736572766174696f6e223a22244e4d454120333233343535222c22636f6e74656e74223a6e756c6c7d2c2274696d65223a6e756c6c2c226f726967696e223a22544350222c226c61746974756465223a31392e3333343733342c226c6f6e676974756465223a2d39392e3330373233362c22616c746974756465223a323030302c2268656164696e67223a302c2272737369223a3132337d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OutsafeProtocolDecoderTest.java",
+        "line": 22
+      }
+    }
+  ]
+}
