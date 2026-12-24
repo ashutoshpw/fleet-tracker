@@ -1,0 +1,200 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gt30",
+  "protocolClass": "Gt30Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Gt30ProtocolDecoder": [
+      "gt30"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gt30ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gt30ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gt30ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$$005D3037811014    9955102834.000,A,3802.8629,N,02349.7163,E,0.00,,060117,,*13|1.3|26225BD"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gt30ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gt30ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gt30ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "$$005E3037811014    9999\u0003121909.000,A,3802.9133,N,02349.9354,E,0.00,,060117,,*18|1.8|264518B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gt30ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gt30ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gt30ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "$$00633037811014    9999\u0002121901.000,A,3802.9137,N,02349.9334,E,2.86,18.16,060117,,*3E|1.8|262D752"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gt30ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gt30ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gt30ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "$$005E3037811014    9999\u0001121849.000,A,3802.9094,N,02349.9384,E,0.00,,060117,,*1C|1.2|2683812"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Gt30ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Gt30ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Gt30ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "$$005B3037811124    9955161049.000,A,3802.9474,N,02241.1897,E,0.00,,021115,,*15|2.9|5A639"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Gt30ProtocolDecoderTest.java",
+        "line": 29
+      }
+    }
+  ]
+}

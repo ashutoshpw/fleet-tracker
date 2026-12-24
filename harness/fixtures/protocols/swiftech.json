@@ -1,0 +1,89 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "swiftech",
+  "protocolClass": "SwiftechProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SwiftechProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SwiftechProtocolDecoder": [
+      "swiftech"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SwiftechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SwiftechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SwiftechProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "@@861551041946971,,0,102040,1023.9670,N,07606.8160,E,2.26,151220,A,0127,1,1,03962,00000,#"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SwiftechProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "SwiftechProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SwiftechProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SwiftechProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "@@864502036102531,,,070739,1100.7798,N,07657.7126,E,0.43,210813,A,1100,1,0,02700,05800,"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SwiftechProtocolDecoderTest.java",
+        "line": 17
+      }
+    }
+  ]
+}

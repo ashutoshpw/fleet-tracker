@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "raveon",
+  "protocolClass": "RaveonProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RaveonProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RaveonProtocolDecoder": [
+      "raveon"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "RaveonProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RaveonProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RaveonProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "$PRAVE,0001,0001,3308.9051,-11713.1164,195348,1,10,168,31,13.3,3,-83,0,0,,1003.4*66"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RaveonProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "anytrek",
+  "protocolClass": "AnytrekProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/AnytrekProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Hyn600FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/RadshidFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Xexun3FrameDecoderTest.java"
+  ],
+  "handlers": {
+    "AnytrekProtocolDecoder": [
+      "anytrek"
+    ],
+    "LengthFieldBasedFrameDecoder": [
+      "anytrek",
+      "apel",
+      "astra",
+      "autotrack",
+      "avl301",
+      "blue",
+      "castel",
+      "cityeasy",
+      "continental",
+      "dmt",
+      "dolphin",
+      "eelink",
+      "enfora",
+      "gator",
+      "gl601",
+      "gt02",
+      "hyn600",
+      "khd",
+      "mavlink2",
+      "niot",
+      "nyitech",
+      "obddongle",
+      "progress",
+      "pt215",
+      "radar",
+      "radshid",
+      "recoda",
+      "riti",
+      "ruptela",
+      "sanul",
+      "satsol",
+      "t622iridium",
+      "t800x",
+      "teltonikairidium",
+      "thinkpower",
+      "thinkrace",
+      "thuraya",
+      "tk102",
+      "tzone",
+      "uux",
+      "vnet",
+      "wristband",
+      "xexun3"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AnytrekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AnytrekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AnytrekProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "78783500300086428703204121160085015111050c0a0d20c6fd24a102ff8eac0c01001404000000ffffffff131702210000000000000000000d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AnytrekProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "AnytrekProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "AnytrekProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "AnytrekProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "787835003000867279033457792c009801001209080a3408c81b2a7d0305b88b0c00001ccb0000000f00000002b90174f30b000000000000000d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/AnytrekProtocolDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Hyn600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "LengthFieldBasedFrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 1024
+          },
+          {
+            "type": "int",
+            "value": 5
+          },
+          {
+            "type": "int",
+            "value": 2
+          },
+          {
+            "type": "int",
+            "value": -7
+          },
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": false,
+        "session": "Hyn600FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b5250543a0025560a4c081634280222030200020000000400000007ea05060e2919046123"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b5250543a0025560a4c081634280222030200020000000400000007ea05060e2919046123"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Hyn600FrameDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Hyn600FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "LengthFieldBasedFrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 1024
+          },
+          {
+            "type": "int",
+            "value": 5
+          },
+          {
+            "type": "int",
+            "value": 2
+          },
+          {
+            "type": "int",
+            "value": -7
+          },
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": false,
+        "session": "Hyn600FrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2b5250543a0068560a4c08163428022203020e020000011e0800000001ff0100000000000000000000000000000000000000000000000d0000000000000000000000000000000004a504d12200000000000000000000000000000000000007ea05060e2919046223"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "2b5250543a0068560a4c08163428022203020e020000011e0800000001ff0100000000000000000000000000000000000000000000000d0000000000000000000000000000000004a504d12200000000000000000000000000000000000007ea05060e2919046223"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Hyn600FrameDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "RadshidFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "LengthFieldBasedFrameDecoder",
+        "args": [
+          {
+            "constant": "ByteOrder.LITTLE_ENDIAN"
+          },
+          {
+            "type": "int",
+            "value": 4096
+          },
+          {
+            "type": "int",
+            "value": 0
+          },
+          {
+            "type": "int",
+            "value": 4
+          },
+          {
+            "type": "int",
+            "value": 0
+          },
+          {
+            "type": "int",
+            "value": 0
+          },
+          {
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "injected": false,
+        "session": "RadshidFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "600000000114fcfb160201e0000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a010001f3000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a0100657a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "600000000114fcfb160201e0000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a010001f3000000000000005777ab640000000000000000000000000000a000137ee8441ecb3f96063b00000a0100657a"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RadshidFrameDecoderTest.java",
+        "line": 17
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Xexun3FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "LengthFieldBasedFrameDecoder",
+        "args": [
+          {
+            "type": "int",
+            "value": 1024
+          },
+          {
+            "type": "int",
+            "value": 1
+          },
+          {
+            "type": "int",
+            "value": 2
+          },
+          {
+            "type": "int",
+            "value": 3
+          },
+          {
+            "type": "int",
+            "value": 0
+          }
+        ],
+        "injected": false,
+        "session": "Xexun3FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc0040032006086104508038701564216913f223403693012f635344405c829142b302f7427f33331a2e000000a40011046a1055ffff1f0000000000ffffff04ff09ff1a30cf"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "fc0040032006086104508038701564216913f223403693012f635344405c829142b302f7427f33331a2e000000a40011046a1055ffff1f0000000000ffffff04ff09ff1a30cf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3FrameDecoderTest.java",
+        "line": 14
+      }
+    }
+  ]
+}

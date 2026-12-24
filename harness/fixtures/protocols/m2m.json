@@ -1,0 +1,85 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "m2m",
+  "protocolClass": "M2mProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/M2mProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "M2mProtocolDecoder": [
+      "m2m"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "M2mProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "M2mProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "M2mProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "235a3c2a2624215c287d70212a21254c7c6421220b0b0b"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/M2mProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "M2mProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "M2mProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "M2mProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "a6e12c2aaada4628326b2059576e30202a2fe85d20200b"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/M2mProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

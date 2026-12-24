@@ -1,0 +1,1906 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "starlink",
+  "protocolClass": "StarLinkProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "StarLinkProtocolDecoder": [
+      "starlink"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU354338101064638,06,13875,250301003539,01,250228235002,+1436.0590,-09030.6841,000.0,232,048789,1401,6,64,0,13.071,04.198,,0,,0,,0,,0,,0,2*2A "
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU0AF334,06,14260,352353088342073,210322083942,210322083940,+0937.2191,+04151.8206,000.0,0,006782,,30707,14010,11685,12.994,04.159,01,Location,0,20,64,0,0,12,0,2*7F"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "fuel",
+                "keyRef": "Position.KEY_FUEL",
+                "value": 12,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU862549048423605,06,22597,862549048423605,201102121748,Location,01,201102121744,+4133.1223,+00205.8716,54,1,174,007572,2,7712,13.094,00.039,,11,75,1,29.0,0,0,0,0,1,4*6D"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU351580050543640,06,101,351580050543640,200927184734,200927184724,+4222.4186,+00153.1426,000.0,0,000008,,582,21269,214241628,00.213,03.407,09,Lost Power,0,5,96,0,0,0,1,,,,,,,,,,,,*10"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "rssi",
+                "keyRef": "Position.KEY_RSSI",
+                "value": 96,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU351580050356894,06,1192,200811104100,01,200811104058,+4121.8168,+00205.1158,000.0,069,000069,2080,15139043,12.221,03.533,D469062D44D6,1,29.7,56.9,CAEaBtRpBi1E1jhLSJoYKLkEINIEWABgAmgAcAJ4AIABAIgBAA==,Location,D2567108639E,1,30.2,55.3,CAIaBtJWcQhjnjhPSPIXKKkEINwEWEpgA2gAcAJ4AIABAIgBAA==,1,99*5A"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "sensor2Voltage",
+                "value": 3.058,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU862549048472545,06,25,862549048472545,200304085936,200304085937,+4126.1828,+00209.8472,013.9,0,000000,,1,2120,6306,14.452,03.980,33,External Device,0,9,67,0,0,7,0,137,13,2,5625,-11,-20,99*1F"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "ignition",
+                "keyRef": "Position.KEY_IGNITION",
+                "value": false,
+                "type": "boolean"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU068328,06,55,170518122023,16,,,,,,000000,1,1,0,0,0,0,0,0,10443,32722,12.664,03.910,,0,0,,01000001FDB3A9*BF"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU068328,06,56,170518122023,20,,,,,,000000,1,1,0,0,0,0,0,0,10443,32722,12.664,03.910,,0,0,2,01000001FDB3A9,00000000000000000000*D9"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU068328,06,57,170518122038,01,,,,,,000000,1,1,0,0,1,0,0,0,10443,32722,12.669,03.910,,0,0,0,99*6E"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU068328,06,58,170518122045,19,,,,,,000000,1,1,0,0,1,0,0,0,10443,32722,12.678,03.910,,0,0*7C"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU068328,06,59,170518122054,16,,,,,,000000,1,1,0,0,0,0,0,0,10443,32723,12.678,03.910,,0,0,01000001FDB3A9,01000001ACE0A6*BF"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 68
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU031B2B,06,622,170329035057,01,170329035057,+3158.0018,+03446.6968,004.9,007,000099,1,1,0,0,0,0,0,0,,,14.176,03.826,,1,1,1,4*B0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 72
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU031B2B,06,624,170329035143,01,170329035143,+3158.0171,+03446.6742,006.8,326,000099,1,1,0,0,0,0,0,0,10452,8723,14.212,03.827,,1,1,1,4*6D"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU0330D5,06,3556,170314063523,19,170314061634,+3211.7187,+03452.8106,000.0,332,015074,1,1,0,0,0,0,0,0,10443,32722,12.870,03.790,,0,0*FC"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU0330D5,06,3555,170314063453,20,170314061634,+3211.7187,+03452.8106,000.0,332,015074,1,1,0,0,0,0,0,0,10443,32722,12.838,03.790,,0,0,1,,1122*74"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU006968,06,375153,170117051824,01,170117051823,+3203.2073,+03448.1360,000.0,300,085725,1,1,0,0,0,0,0,0,10422,36201,12.655,04.085,,0,0,0,99*45"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU006968,06,375155,170117052615,24,170117052613,+3203.2079,+03448.1369,000.0,300,085725,1,1,0,0,0,0,0,0,10422,36201,14.290,04.083,,1,1*5B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU006968,06,375156,170117052616,34,170117052614,+3203.2079,+03448.1369,000.0,300,085725,1,1,0,0,0,0,0,0,10422,36201,14.277,04.084,1,1,1,1*F3"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU006968,06,375154,170117052613,04,170117052612,+3203.2079,+03448.1369,000.0,300,085725,1,1,0,0,0,0,0,0,10422,36201,14.287,04.084,,1,0*5B"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 100
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "StarLinkProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "StarLinkProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "StarLinkProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "config": [
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#ALT#,#SATU#,#CSS#,#IGN#,#VIN#,#VBAT#,#TV1#,#TS1#,#TV2#,#TS2#,#TV3#,#TS3#,#TV4#,#TS4#,#V4#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#CFL#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#EDSC#,#EID#,#PDT#,#LAT#,#LONG#,#SPDK#,#IGNL#,#HEAD#,#ODO#,#DUR#,#TDUR#,#VIN#,#VBAT#,#BATC#,#SATU#,#CSS#,#IN2#,#TVI#,#OUT1#,#OUT2#,#OUT3#,#OUTC#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#,#IN2#,#IND#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#,#TI1#,#TS1#,#TV1#,#TH1#,#TD1#,#EDSC#,#TI2#,#TS2#,#TV2#,#TH2#,#TD2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#IMEI#,#EDT#,#PDT#,#LAT#,#LONG#,#SPD#,#IGN#,#ODO#,#DUR#,#TDUR#,#LAC#,#CID#,#VIN#,#VBAT#,#EID#,#EDSC#,#DRV#,#SATU#,#CSS#,#OUT1#,#OUT2#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#IN1#,#IN2#,#IN3#,#IN4#,#OUT1#,#OUT2#,#OUT3#,#OUT4#,#LAC#,#CID#,#VIN#,#VBAT#,#DEST#,#IGN#,#ENG#"
+            }
+          ]
+        },
+        {
+          "method": "setFormat",
+          "args": [
+            {
+              "type": "string",
+              "value": "#EDT#,#EID#,#PDT#,#LAT#,#LONG#,#SPD#,#HEAD#,#ODO#,#LAC#,#CID#,#VIN#,#VBAT#"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "text",
+        "text": "$SLU352353083185436,06,85,190527214903,01,190527214903,+0614.1883,-07535.5033,000.0,000,000082.505,5070,50473,0,12.148,03.507,,100,0.02,35.0,1,1513,60,1,99*30"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/StarLinkProtocolDecoderTest.java",
+        "line": 106
+      }
+    }
+  ]
+}

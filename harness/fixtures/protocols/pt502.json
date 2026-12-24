@@ -1,0 +1,1433 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pt502",
+  "protocolClass": "Pt502Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "Pt502FrameDecoder": [
+      "pt502"
+    ],
+    "Pt502ProtocolDecoder": [
+      "pt502"
+    ],
+    "Pt502ProtocolEncoder": [
+      "pt502"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "bffbf6d10324504844302c3936302cffd8ffdb008400140e0f120f0d14121012171514181e32211e1c1c1e3d2c2e243249404c4b47404645505a736250556d5645466488656d777b8182814e608d978c7d96737e817c011517171e1a1e3b21213b7c5346537c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7cffc000110800f0014003012100021101031101ffdd0004000affc401a20000010501010101010100000000000000000102030405060708090a0b100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9fa0100030101010101010101010000000000000102030405060708090a0b1100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00e5292800ef450020a2800a2801d49400b450014b40052e2800a69340094a05007fffd0e5d14b10055b51b00c76a00527273494005250014500251400525001450015347c25003a928010d25007ffd1e52909a00290d0014b40052d0014500145002e297b50018a280109a6d002d2e2803fffd2e7a04da3777a94fbd0025140052500145002514005250014940054e381400b494008690d007fffd3e4f345001486800a5a005a2800a2801680280168a002909e280100cd028016a48937bfb5007fffd4c5038a42280128a004a280128a003ad2500251400945002a8cb0a9a80133450026692803ffd5e4e8a004a2801694500145002d18a005c5140052e280109a69a0029680140abb147b139eb401ffd6c62290d00251400949400114940052500252d002525003e31c93525002521a004a4a00ffd7e4a8a00281400a29d40094b40053ba500252d0018a31400d3cd250018cd2d005ab58777ccdd074ab645007ffd0c72290d00348a28012800d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24504844302c3936302cffd8ffdb008400140e0f120f0d14121012171514181e32211e1c1c1e3d2c2e243249404c4b47404645505a736250556d5645466488656d777b8182814e608d978c7d96737e817c011517171e1a1e3b21213b7c5346537c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7cffc000110800f0014003012100021101031101ffdd0004000affc401a20000010501010101010100000000000000000102030405060708090a0b100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9fa0100030101010101010101010000000000000102030405060708090a0b1100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00e5292800ef450020a2800a2801d49400b450014b40052e2800a69340094a05007fffd0e5d14b10055b51b00c76a00527273494005250014500251400525001450015347c25003a928010d25007ffd1e52909a00290d0014b40052d0014500145002e297b50018a280109a6d002d2e2803fffd2e7a04da3777a94fbd0025140052500145002514005250014940054e381400b494008690d007fffd3e4f345001486800a5a005a2800a2801680280168a002909e280100cd028016a48937bfb5007fffd4c5038a42280128a004a280128a003ad2500251400945002a8cb0a9a80133450026692803ffd5e4e8a004a2801694500145002d18a005c5140052e280109a69a0029680140abb147b139eb401ffd6c62290d00251400949400114940052500252d002525003e31c93525002521a004a4a00ffd7e4a8a00281400a29d40094b40053ba500252d0018a31400d3cd250018cd2d005ab58777ccdd074ab645007ffd0c72290d00348a2801280"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "bffb192d00244655533836353332383032363234333836342c3531302d56312e31322c4131312d56332e300d0d"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "244655533836353332383032363234333836342c3531302d56312e31322c4131312d56332e30"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "bffb57d50124504f532c313336303030303237372c3138323234312e3030302c412c303834362e303839362c4e2c30373535322e313733382c572c31332e35382c32362e38382c3239313031372c2c2c412f30303030302c30303030302f3134322c302c302c302f36323739323930302f2f6636352f2f230a24504f532c313336303030303237372c3138323235312e3030302c412c303834362e313234382c4e2c30373535322e313534352c572c31352e35322c33362e39332c3239313031372c2c2c412f30303030302c30303030302f3134312c302c302c302f36323739333030302f2f6636382f2f230a24504f532c313336303030303237372c3138323332342e3030302c412c303834362e323633362c4e2c30373535322e303630352c572c31382e39342c32392e39302c3239313031372c2c2c412f30303030302c30303030302f3133652c302c302c302f36323739333330302f2f6639372f2f230a24504f532c313336303030303237372c3138323332362e3030302c412c303834362e323733302c4e2c30373535322e303535342c572c31392e31322c33302e34322c3239313031372c2c2c412f30303030302c30303030302f3134302c302c302c302f36323739333330302f2f6639382f2f230a"
+      },
+      "expect": {
+        "count": 4,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24504f532c313336303030303237372c3138323234312e3030302c412c303834362e303839362c4e2c30373535322e313733382c572c31332e35382c32362e38382c3239313031372c2c2c412f30303030302c30303030302f3134322c302c302c302f36323739323930302f2f6636352f2f23"
+          },
+          {
+            "type": "binary",
+            "hex": "24504f532c313336303030303237372c3138323235312e3030302c412c303834362e313234382c4e2c30373535322e313534352c572c31352e35322c33362e39332c3239313031372c2c2c412f30303030302c30303030302f3134312c302c302c302f36323739333030302f2f6636382f2f23"
+          },
+          {
+            "type": "binary",
+            "hex": "24504f532c313336303030303237372c3138323332342e3030302c412c303834362e323633362c4e2c30373535322e303630352c572c31382e39342c32392e39302c3239313031372c2c2c412f30303030302c30303030302f3133652c302c302c302f36323739333330302f2f6639372f2f23"
+          },
+          {
+            "type": "binary",
+            "hex": "24504f532c313336303030303237372c3138323332362e3030302c412c303834362e323733302c4e2c30373535322e303535342c572c31392e31322c33302e34322c3239313031372c2c2c412f30303030302c30303030302f3134302c302c302c302f36323739333330302f2f6639382f2f23"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24504f532c3836353332383032363234333836342c3134343733352e3030302c412c313333322e373038332c4e2c3230342e363833312c452c302e302c3233302e30302c3032303531372c2c2c412f30303030302c31302f312c302f3233342f2f4646392f0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24504f532c3836353332383032363234333836342c3134343733352e3030302c412c313333322e373038332c4e2c3230342e363833312c452c302e302c3233302e30302c3032303531372c2c2c412f30303030302c31302f312c302f3233342f2f4646392f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24504f532c3335333435313030303136342c3038323430352e3030302c412c313235342e383530312c4e2c31303035312e363735322c452c302e30302c3233372e39392c3136303531332c2c2c412f303030302c302f302f35353030302f2f6137312f0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24504f532c3335333435313030303136342c3038323430352e3030302c412c313235342e383530312c4e2c31303035312e363735322c452c302e30302c3233372e39392c3136303531332c2c2c412f303030302c302f302f35353030302f2f6137312f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "Pt502FrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502FrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "Pt502FrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "bffb1b6a0024504f532c3335333435313030303136342c3038323430352e3030302c412c313235342e383530312c4e2c31303035312e363735322c452c302e30302c3233372e39392c3136303531332c2c2c412f303030302c302f302f35353030302f2f6137312f0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "24504f532c3335333435313030303136342c3038323430352e3030302c412c313235342e383530312c4e2c31303035312e363735322c452c302e30302c3233372e39392c3136303531332c2c2c412f303030302c302f302f35353030302f2f6137312f"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502FrameDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,0000001,112742.000,A,0900.9050,N,03845.0609,E,13.12,212.34,290421,,,A/00010,00000/0,0,0,0/250161300//fd7//",
+        "hex": "24504f532c303030303030312c3131323734322e3030302c412c303930302e393035302c4e2c30333834352e303630392c452c31332e31322c3231322e33342c3239303432312c2c2c412f30303031302c30303030302f302c302c302c302f3235303136313330302f2f6664372f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "input",
+                "keyRef": "Position.KEY_INPUT",
+                "value": 2,
+                "type": "int"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24504844302c3936302cffd8ffdb008400140e0f120f0d14121012171514181e32211e1c1c1e3d2c2e243249404c4b47404645505a736250556d5645466488656d777b8182814e608d978c7d96737e817c011517171e1a1e3b21213b7c5346537c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7c7cffc000110800f0014003012100021101031101ffdd0004000affc401a20000010501010101010100000000000000000102030405060708090a0b100002010303020403050504040000017d01020300041105122131410613516107227114328191a1082342b1c11552d1f02433627282090a161718191a25262728292a3435363738393a434445464748494a535455565758595a636465666768696a737475767778797a838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae1e2e3e4e5e6e7e8e9eaf1f2f3f4f5f6f7f8f9fa0100030101010101010101010000000000000102030405060708090a0b1100020102040403040705040400010277000102031104052131061241510761711322328108144291a1b1c109233352f0156272d10a162434e125f11718191a262728292a35363738393a434445464748494a535455565758595a636465666768696a737475767778797a82838485868788898a92939495969798999aa2a3a4a5a6a7a8a9aab2b3b4b5b6b7b8b9bac2c3c4c5c6c7c8c9cad2d3d4d5d6d7d8d9dae2e3e4e5e6e7e8e9eaf2f3f4f5f6f7f8f9faffda000c03010002110311003f00e5292800ef450020a2800a2801d49400b450014b40052e2800a69340094a05007fffd0e5d14b10055b51b00c76a00527273494005250014500251400525001450015347c25003a928010d25007ffd1e52909a00290d0014b40052d0014500145002e297b50018a280109a6d002d2e2803fffd2e7a04da3777a94fbd0025140052500145002514005250014940054e381400b494008690d007fffd3e4f345001486800a5a005a2800a2801680280168a002909e280100cd028016a48937bfb5007fffd4c5038a42280128a004a280128a003ad2500251400945002a8cb0a9a80133450026692803ffd5e4e8a004a2801694500145002d18a005c5140052e280109a69a0029680140abb147b139eb401ffd6c62290d00251400949400114940052500252d002525003e31c93525002521a004a4a00ffd7e4a8a00281400a29d40094b40053ba500252d0018a31400d3cd250018cd2d005ab58777ccdd074ab645007ffd0c72290d00348a2801280"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,718005258,121930.000,V,0514.0960,S,14547.3245,E,0.0,0.0,151020,,/00000,00000/0,0,0,0/106945600//f00//",
+        "hex": "24504f532c3731383030353235382c3132313933302e3030302c562c303531342e303936302c532c31343534372e333234352c452c302e302c302e302c3135313032302c2c2f30303030302c30303030302f302c302c302c302f3130363934353630302f2f6630302f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$PHO3821-1,1156802639,022125.000,A,0707.0014,N,07307.3725,W,0.0,0.1,110418,,,A/00000,00000/0,0,0,0/500//fd4//",
+        "hex": "2450484f333832312d312c313135363830323633392c3032323132352e3030302c412c303730372e303031342c4e2c30373330372e333732352c572c302e302c302e312c3131303431382c2c2c412f30303030302c30303030302f302c302c302c302f3530302f2f6664342f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,1360000277,182241.000,A,0846.0896,N,07552.1738,W,13.58,26.88,291017,,,A/00000,00000/142,0,0,0/62792900//f65//#",
+        "hex": "24504f532c313336303030303237372c3138323234312e3030302c412c303834362e303839362c4e2c30373535322e313733382c572c31332e35382c32362e38382c3239313031372c2c2c412f30303030302c30303030302f3134322c302c302c302f36323739323930302f2f6636352f2f23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$PHO0-1,1360000260,123012.000,A,0913.9644,N,07548.8345,W,0.0,309.8,111017,,,A/00000,10000/0,0,0,0/64551600//f98//",
+        "hex": "2450484f302d312c313336303030303236302c3132333031322e3030302c412c303931332e393634342c4e2c30373534382e383334352c572c302e302c3330392e382c3131313031372c2c2c412f30303030302c31303030302f302c302c302c302f36343535313630302f2f6639382f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,865328026243864,151105.000,A,1332.7096,N,204.6787,E,0.0,10.00,050517,,,A/00000,10/1,0/234//FD9/",
+        "hex": "24504f532c3836353332383032363234333836342c3135313130352e3030302c412c313333322e373039362c4e2c3230342e363738372c452c302e302c31302e30302c3035303531372c2c2c412f30303030302c31302f312c302f3233342f2f4644392f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 37
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$FUS865328026243864,510-V1.12,A11-V3.0",
+        "hex": "244655533836353332383032363234333836342c3531302d56312e31322c4131312d56332e30"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 41
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$HDA,20007,134657.000,A,0626.1607,N,00330.2245,E,33.38,81.79,041016,,,A/00010,00000/270,0,0,0/19948900//fa4//",
+        "hex": "244844412c32303030372c3133343635372e3030302c412c303632362e313630372c4e2c30303333302e323234352c452c33332e33382c38312e37392c3034313031362c2c2c412f30303031302c30303030302f3237302c302c302c302f31393934383930302f2f6661342f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$HDB,20007,134708.000,A,0626.1759,N,00330.3192,E,26.55,80.37,041016,,,A/00010,00000/23b,0,0,0/19949100//fa4//",
+        "hex": "244844422c32303030372c3133343730382e3030302c412c303632362e313735392c4e2c30303333302e333139322c452c32362e35352c38302e33372c3034313031362c2c2c412f30303031302c30303030302f3233622c302c302c302f31393934393130302f2f6661342f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,20007,134704.000,A,0626.1698,N,00330.2870,E,31.23,79.58,041016,,,A/00010,00000/26c,0,0,0/19949100//fa4//#",
+        "hex": "24504f532c32303030372c3133343730342e3030302c412c303632362e313639382c4e2c30303333302e323837302c452c33312e32332c37392e35382c3034313031362c2c2c412f30303031302c30303030302f3236632c302c302c302f31393934393130302f2f6661342f2f23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$PHO6608,115099,133140.000,A,1307.1238,N,05936.4194,W,0.00,21.50,290816,,,A/00010,00000/0,0,0,0/185100//f59/",
+        "hex": "2450484f363630382c3131353039392c3133333134302e3030302c412c313330372e313233382c4e2c30353933362e343139342c572c302e30302c32312e35302c3239303831362c2c2c412f30303031302c30303030302f302c302c302c302f3138353130302f2f6635392f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$DFR,40456789,083125.000,A,2232.0971,N,11400.9504,E,0.0,5.00,090714,,,A/00000,00/0,0/200076//FE7/",
+        "hex": "244446522c34303435363738392c3038333132352e3030302c412c323233322e303937312c4e2c31313430302e393530342c452c302e302c352e30302c3039303731342c2c2c412f30303030302c30302f302c302f3230303037362f2f4645372f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 60
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$FDA,40456789,083125.000,A,2232.0971,N,11400.9504,E,0.0,5.00,090714,,,A/00000,00/0,0/200076//FE7/",
+        "hex": "244644412c34303435363738392c3038333132352e3030302c412c323233322e303937312c4e2c31313430302e393530342c452c302e302c352e30302c3039303731342c2c2c412f30303030302c30302f302c302f3230303037362f2f4645372f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 64
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$CPA,40456789,083125.000,A,2232.0971,N,11400.9504,E,7.62,265.24,291117,,,A/00000,00000/0/1200//#",
+        "hex": "244350412c34303435363738392c3038333132352e3030302c412c323233322e303937312c4e2c31313430302e393530342c452c372e36322c3236352e32342c3239313131372c2c2c412f30303030302c30303030302f302f313230302f2f23"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "powerCut",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 68
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,216769295715,163237.000,A,3258.1738,S,02755.4350,E,0.00,215.88,100915,,,A/0000,0//232300//5b3/",
+        "hex": "24504f532c3231363736393239353731352c3136333233372e3030302c412c333235382e313733382c532c30323735352e343335302c452c302e30302c3231352e38382c3130303931352c2c2c412f303030302c302f2f3233323330302f2f3562332f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-09-10T16:32:37.000Z",
+              "fixTimeMs": 1441902757000,
+              "valid": true,
+              "latitude": -32.96956,
+              "longitude": 27.92392
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 72
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,11023456,033731.000,A,0335.2617,N,09841.1587,E,0.00,88.12,210615,,,A/0000,0/1f8/388900//f33//",
+        "hex": "24504f532c31313032333435362c3033333733312e3030302c412c303333352e323631372c4e2c30393834312e313538372c452c302e30302c38382e31322c3231303631352c2c2c412f303030302c302f3166382f3338383930302f2f6633332f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,6094,205523.000,A,1013.6223,N,06728.4248,W,0.0,99.3,011112,,,A/00000,00000/0/23895000//",
+        "hex": "24504f532c363039342c3230353532332e3030302c412c313031332e363232332c4e2c30363732382e343234382c572c302e302c39392e332c3031313131322c2c2c412f30303030302c30303030302f302f32333839353030302f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,6120,233326.000,V,0935.1201,N,06914.6933,W,0.00,,151112,,,A/00000,00000/0/0/",
+        "hex": "24504f532c363132302c3233333332362e3030302c562c303933352e313230312c4e2c30363931342e363933332c572c302e30302c2c3135313131322c2c2c412f30303030302c30303030302f302f302f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,6002,233257.000,A,0931.0430,N,06912.8707,W,0.05,146.98,141112,,,A/00010,00000/0/5360872",
+        "hex": "24504f532c363030322c3233333235372e3030302c412c303933312e303433302c4e2c30363931322e383730372c572c302e30352c3134362e39382c3134313131322c2c2c412f30303031302c30303030302f302f35333630383732"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,6095,233344.000,V,0933.0451,N,06912.3360,W,,,151112,,,N/00000,00000/0/1677600/",
+        "hex": "24504f532c363039352c3233333334342e3030302c562c303933332e303435312c4e2c30363931322e333336302c572c2c2c3135313131322c2c2c4e2f30303030302c30303030302f302f313637373630302f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$PHO0,6091,233606.000,A,0902.9855,N,06944.3654,W,0.0,43.8,141112,,,A/00010,00000/0/224000//",
+        "hex": "2450484f302c363039312c3233333630362e3030302c412c303930322e393835352c4e2c30363934342e333635342c572c302e302c34332e382c3134313131322c2c2c412f30303031302c30303030302f302f3232343030302f2f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,353451000164,082405.000,A,1254.8501,N,10051.6752,E,0.00,237.99,160513,,,A/0000,0/0/55000//a71/",
+        "hex": "24504f532c3335333435313030303136342c3038323430352e3030302c412c313235342e383530312c4e2c31303035312e363735322c452c302e30302c3233372e39392c3136303531332c2c2c412f303030302c302f302f35353030302f2f6137312f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 100
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,012896008586486,154215.000,A,0118.0143,S,03646.9144,E,0.00,83.29,180714,,,A/0000,0/0/29200//644/",
+        "hex": "24504f532c3031323839363030383538363438362c3135343231352e3030302c412c303131382e303134332c532c30333634362e393134342c452c302e30302c38332e32392c3138303731342c2c2c412f303030302c302f302f32393230302f2f3634342f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 104
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Pt502ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt502ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "buffer",
+        "text": "$POS,1151000,205326.000,A,0901.3037,N,07928.2751,W,48.79,30.55,170814,,,A/00010,10000/0,0,0,0/15986500//fb8/",
+        "hex": "24504f532c313135313030302c3230353332362e3030302c412c303930312e333033372c4e2c30373932382e323735312c572c34382e37392c33302e35352c3137303831342c2c2c412f30303031302c31303030302f302c302c302c302f31353938363530302f2f6662382f"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolDecoderTest.java",
+        "line": 108
+      }
+    },
+    {
+      "index": 31,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Pt502ProtocolEncoderTest",
+        "method": "testEncodeCustom"
+      },
+      "handler": {
+        "class": "Pt502ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolEncoderTest.testEncodeCustom#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "#PTI300"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "#PTI300\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 32,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Pt502ProtocolEncoderTest",
+        "method": "testEncodeOutputControl"
+      },
+      "handler": {
+        "class": "Pt502ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolEncoderTest.testEncodeOutputControl#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "outputControl"
+          },
+          "attributes": [
+            {
+              "key": "index",
+              "keyRef": "Command.KEY_INDEX",
+              "value": {
+                "type": "int",
+                "value": 2
+              }
+            },
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "1"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "#OPC2,1\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 33,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Pt502ProtocolEncoderTest",
+        "method": "testEncodeTimezone"
+      },
+      "handler": {
+        "class": "Pt502ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolEncoderTest.testEncodeTimezone#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "setTimezone"
+          },
+          "attributes": [
+            {
+              "key": "timezone",
+              "keyRef": "Command.KEY_TIMEZONE",
+              "value": {
+                "type": "string",
+                "value": "GMT+8"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "#TMZ8\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 34,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Pt502ProtocolEncoderTest",
+        "method": "testEncodeAlarmSpeed"
+      },
+      "handler": {
+        "class": "Pt502ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt502ProtocolEncoderTest.testEncodeAlarmSpeed#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "alarmSpeed"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "int",
+                "value": 120
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "text",
+            "text": "#SPD120\r\n"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt502ProtocolEncoderTest.java",
+        "line": 65
+      }
+    }
+  ]
+}

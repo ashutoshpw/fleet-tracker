@@ -1,0 +1,34 @@
+name: Traffic recorder
+
+on:
+  pull_request:
+    paths:
+      - harness/recorder/**
+      - deploy/traccar/compose.recorder.yaml
+      - .github/workflows/recorder.yml
+  push:
+    branches: [main]
+    paths:
+      - harness/recorder/**
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Record and replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: harness/recorder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun run test
+      - name: Container builds
+        run: docker build -t fleet-recorder .

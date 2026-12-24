@@ -1,0 +1,114 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "recoda",
+  "protocolClass": "RecodaProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/RecodaProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "RecodaProtocolDecoder": [
+      "recoda"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RecodaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RecodaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RecodaProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01100020480000000300000030393535360000000000000001000000303030303000000000000000000000000000000000000000006100004531313037353500ffffffffffff0000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RecodaProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RecodaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RecodaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RecodaProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "01200020100000000300000002000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RecodaProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "RecodaProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "RecodaProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "RecodaProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0110000008000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/RecodaProtocolDecoderTest.java",
+        "line": 19
+      }
+    }
+  ]
+}

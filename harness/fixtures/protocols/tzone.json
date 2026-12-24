@@ -1,0 +1,719 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "tzone",
+  "protocolClass": "TzoneProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TzoneProtocolDecoder": [
+      "tzone"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a006c2424040a010100000190023000000002170801093709001305170801093908015976ca06cb9e5a00000001001401d204600000279e3b4f4d6e00650005144f0d2c000eaa101f3700640142028b088c0000001588259344518b51001f7aa412115ad8d86629c74f560010afd50d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none",
+            "attributes": [
+              {
+                "key": "battery",
+                "keyRef": "Position.KEY_BATTERY",
+                "value": 1,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00d424240153011300000863835029944118170316023b180016040485c73d2479187e170316023b1800000000060c000000000d1cc0406303019904aa00000000008a012520205e544f4e474c4f4d245049544f4f4e244d522e5e5e3f3b363030373634333132303130303134323234323d3139303631393538313032363d3f2b2020202020202020202020202032322020202020202020202020203120202020202020202020202030303234363238202031303730302020202020202020202020202020202020202020203f00030080000006e80e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "card",
+                "keyRef": "Position.KEY_CARD",
+                "value": "%  ^TONGLOM$PITOON$MR.^^?;6007643120100142242=190619581026=?+             22            1            0024628  10700                     ?",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a003724240407020200000180322000001610160b151019100000000c010a07320101088600007dca000baa102837016a0114025500000169e80d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a004d24240407010d0000018032100000031515090c052c2100000022030a033400201347000056860a03340020134700002feb0a03340020134700007d96000baa10211f01810127022d000001ebe00d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a004b2424041302000000086706003324776413030c0a1a2900180513030c0a1a25080f7e1028cac830000a000f0000000005000aa53201633d05046000010009aa201737019408973b0032b0260d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a005b24240406010800000866050033819630120911071824000472bd8e5b0008aac01b07019b04bb002f00040b06161154000e100132ff2006161152000e080096ff4606161151000e1e0101ff1406161156000db6405bff490024469e0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a006624240406010800000866050033819630120911070e1d000472bd8e5b0008aac01b17019b04bc003a00050b06161151000e1e00ffff1406161152000e08008aff4706161154000e100134ff1f06161156000db0406cff4906161155000df44011ff4e0023811a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a005624240111010e0000086169303626931411091b151d2600160801de26ec002f633411091b151d2500000000160c0000040d2a34df000eaa4000001b37016000000000319c0000000000000000000000000000003a84240d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a005024240153011000000863835025559464110103080a22001609011bed79245964a9110103080a22000a0000550c00000604396f04222c000daac000151701a204870000000000000003000959000546190d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a005224240153010e000008638350256668551008130616090016050079f63d2527faf710081306160900a000002f0d33000803015b07013d7976000daae0400537016c049e000000000000000300800002b65eea0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00582424010b022000000860041028904798100803030c2700160a007da96203356669100803030c2700000000000e000004002813730010aa4000000617017100000000000080000000000000000000000000000000007701fe0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00582424010b022000000860041028904798100803030d1a001609007da9620335666a100803030d1900000000000e000004002813730010aa400000063701720000000000008000000000000000000000000000000000787f0c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00582424010b021e000008637710239476270f080b0a3228001600000000000000000000000000000000000000000000000401a00822001088c00020183701a6053800000000800000000000000000000000000000000077c9860d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "1999-11-30T00:00:00.000Z",
+              "fixTimeMs": 943920000000,
+              "valid": false,
+              "latitude": 0,
+              "longitude": 0
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00912424010b021e000008661040203754350f061807083800160400ce5adc041447620f0618070838000a0000060c7c0004253378370010aac000000c37018504e500000000800000000000000000390b0a0014061113000000051200140610600014061220001000133800140610070010001473001000151100101500640010000920001000148400000000000000f2ef570d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2015-06-24T07:08:56.000Z",
+              "fixTimeMs": 1435129736000,
+              "valid": true,
+              "latitude": 22.53946,
+              "longitude": 114.0631
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a009e2424010a0205000008637710225481290f010f081e33000000000010a0c000310e35000005840000000000000000000000000066140a00140612200010001511001406101000140612490014061308001015006400051400170014061012000000050200140612470000000504001406100700140612510014061260001015012000000005080014061252001406130900101501410000000506000853a40d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00992424010a0205000008637710225481290f010f082634000000000010a0c000311035000005870000000000000000000000000061130a000000050800101500640014061251001406130800051400170010150141001406101000140612200014061309000000050200140610070014061260001406124900140612470014061012001406125200100015110010150120000000050400183e8a0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a00942424010a0205000008637710225481290f010f091c1f000000000010a1c000310f3500000586000000000000000000000000005c120a001406101000140612490014061012001406125200000005040000000502001015012000000005080010001511001406122000140612600014061247001406130900140610070010150141000514001700140612510010150064007a907c0d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TzoneProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TzoneProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TzoneProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "binary",
+        "hex": "545a006c2424040a010100000190023000000002170801093709001305170801093908015976ca06cb9e5a00000001001401d204600000279e3b4f4d6e00650005144f0d2c000eaa101f3700640142028b088c0000001588259344518b51001f7aa412115ad8d86629c74f560010afd50d0a"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "none",
+            "attributes": [
+              {
+                "key": "battery",
+                "keyRef": "Position.KEY_BATTERY",
+                "value": 1,
+                "type": "double"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TzoneProtocolDecoderTest.java",
+        "line": 82
+      }
+    }
+  ]
+}

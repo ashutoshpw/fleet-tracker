@@ -1,0 +1,52 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "g1rus",
+  "protocolClass": "G1rusProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/G1rusProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "G1rusProtocolDecoder": [
+      "g1rus"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "G1rusProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "G1rusProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "G1rusProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "f84604000d85f5e55298004b012ad7d524003d1d0f50726f6d61205361742031303030201556312e31302656312e312e340a03120fa0142b8475a157050401846dfc060175120a29a10d02440111002100310041005107d10ef8"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/G1rusProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "attributes": "object",
+  "description": "string",
+  "deviceId": "integer|number",
+  "id": "integer|number",
+  "textChannel": "boolean",
+  "type": "string"
+}

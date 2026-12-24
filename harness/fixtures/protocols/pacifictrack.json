@@ -1,0 +1,163 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pacifictrack",
+  "protocolClass": "PacificTrackProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PacificTrackProtocolDecoder": [
+      "pacifictrack"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PacificTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PacificTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PacificTrackProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fb80019702808835275309000091108181b2c08f0143000e10000000010000001400010192df0143288063810a8202835584d285b486e68780882d89c38a788bce8c3a8d3c8e418f809073a008aca16600a225a0c0000f4240c10003df2cc200004e20c3004428c0c4000008c6c5000316a4e011314334424a57464758444c35333137373302a086ab569dfe110e02a8811203ff81000190820100"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java",
+        "line": 26
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PacificTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PacificTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PacificTrackProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fb80c88181b00280883592151012618820b18b1f123340f004c90001300301928a0080008100c00000000091971c0b0417020d074df0ec03c242550b20081d0c009a0601a1855571a30000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PacificTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PacificTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PacificTrackProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fb82e80280883527530900009110818202c0909308990b122519076138fc03b3480205a3e80003a0834dd19fb08112c08f0143000e020000000100000014000101929f806328c0000f4240810a858ce011314334424a57464758444c3533313737330190868102100828cf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PacificTrackProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PacificTrackProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PacificTrackProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fb80b48181b20192ae86e68780882d89bb8a648bcea008aca16600a20380c10003df2cc200004e20c3004428c0c4000008c6c5000316a4"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PacificTrackProtocolDecoderTest.java",
+        "line": 38
+      }
+    }
+  ]
+}

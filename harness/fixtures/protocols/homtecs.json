@@ -1,0 +1,122 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "homtecs",
+  "protocolClass": "HomtecsProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/HomtecsProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "HomtecsProtocolDecoder": [
+      "homtecs"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "HomtecsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "HomtecsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "HomtecsProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "MDS0001_R6d1821f7,170323,143601.00,04,,,,,,,,,"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/HomtecsProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "HomtecsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "HomtecsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "HomtecsProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "MDS0001_R6d1821f7,170323,143621.00,06,5105.29914,N,11400.52675,W,0.223,198.41,1,2.12,1042.3"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/HomtecsProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "HomtecsProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "HomtecsProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "HomtecsProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "strommabus939_R01272028,160217,191003.00,06,5540.12292,N,01237.49814,E,0.391,,1,1.27,1.2"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/HomtecsProtocolDecoderTest.java",
+        "line": 20
+      }
+    }
+  ]
+}
