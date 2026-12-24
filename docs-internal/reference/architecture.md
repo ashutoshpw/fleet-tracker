@@ -29,7 +29,7 @@ Fleet reproduces Traccar 6.18.1 feature for feature. Its REST and WebSocket cont
 - `fleet.w3dev.app` is the Vercel project: web app, `/api/*` and `/api/inngest`.
 - `fleet-api.w3dev.app` is the Cloudflare Tunnel to the Rust server's HTTP port (8082). It serves `/api/socket`, `/api/media/*` and `/internal/*`, and passes every other request on to `fleet.w3dev.app`. This host carries the complete Traccar contract, so point Traccar clients at it.
 - `fleet-track.w3dev.app` is the tunnel to port 5055 (OsmAnd), used by the phone apps. Any other HTTP-based protocol can get a hostname in the same way.
-- Raw TCP and UDP trackers cannot use the tunnel. Their listeners are built and tested, and only start with the `devices` compose profile, on a machine with a public IP.
+- Raw TCP and UDP trackers cannot use the tunnel. Their listeners are built and tested. `deploy/fleet/compose.devices.yaml` opens them, on a machine with a public IP.
 
 ## Database
 
@@ -58,6 +58,7 @@ Endpoints that Traccar does not have live under `/api/fleet/`.
 
 - Password hashes, session tokens and TOTP use Traccar's formats, so accounts and tokens carry over. The signing key is in `tc_keystore`.
 - Sessions are rows in `fleet_sessions`; the cookie keeps Traccar's name, `JSESSIONID`. The table stores a SHA-256 of the cookie value.
+- Registration doesn't check the email. An identity provider therefore can't take over an account that has a password until a password reset has proved the address (`tc_users.emailverified`).
 - The web app signs in email-first: email, then password or registration. `auth.w3dev.app` is an extra way in, enabled by `W3DEV_AUTH_CLIENT_ID`.
 - The browser opens the WebSocket on `fleet-api.w3dev.app` with a short-lived token from `POST /api/session/token`, because its cookie belongs to another host.
 
@@ -86,6 +87,8 @@ The API calls the Rust server at `FLEET_SERVER_URL` with `Authorization: Bearer 
 | `GET /internal/geocode?latitude=&longitude=` | `{"address": "..."}` |
 | `POST /internal/devices/{id}/accumulators` with `{"deviceId","totalDistance","hours"}` | 204 |
 | `PUT /internal/media/{uniqueId}/{file}` with bytes | 204 |
+| `GET /internal/media/{uniqueId}/{file}` | the file |
+| `GET /internal/stream/{deviceId}/{channel}/{live.m3u8 or N.ts}` | live video |
 | `POST /internal/socket/events` with `{"userIds":[],"event":{...}}` | 204, shown in those users' browsers |
 | `POST /internal/users/{id}/disconnect` | 204, closes that user's sockets |
 | `GET /internal/statistics` | live counters since the last call for `tc_statistics` |
