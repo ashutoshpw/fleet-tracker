@@ -1,0 +1,155 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "thinkpower",
+  "protocolClass": "ThinkPowerProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "ThinkPowerProtocolDecoder": [
+      "thinkpower"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ThinkPowerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkPowerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkPowerProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "0103002c01020f38363737333030353038323030343606544c3930344111522d312e302e31372e32303231303431300011c3"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ThinkPowerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkPowerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkPowerProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "05300012016099e995010d743cc943eb481500000000eed4"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "ThinkPowerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkPowerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkPowerProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "05000007016099e768020162d8"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "ThinkPowerProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "ThinkPowerProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "ThinkPowerProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "03040000c3dc"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/ThinkPowerProtocolDecoderTest.java",
+        "line": 24
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pui",
+  "protocolClass": "PuiProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/PuiProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "PuiProtocolDecoder": [
+      "pui"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "PuiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PuiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PuiProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "mqtt",
+        "message": "connect",
+        "fields": {
+          "clientId": {
+            "type": "string",
+            "value": "123456789012345"
+          }
+        }
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PuiProtocolDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "PuiProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "PuiProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "PuiProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "mqtt",
+        "message": "publish",
+        "fields": {
+          "payload": {
+            "type": "buffer",
+            "text": "{ \"id\": \"015262001044848\", \"ts\": \"2023-06-01T03:09:51.362Z\", \"rpt\": \"hf\", \"location\": { \"lat\": 33.91233, \"lon\": -84.20784 }, \"bear\": 70, \"spd\": 2482, \"ign\": \"on\" }",
+            "hex": "7b20226964223a2022303135323632303031303434383438222c20227473223a2022323032332d30362d30315430333a30393a35312e3336325a222c2022727074223a20226866222c20226c6f636174696f6e223a207b20226c6174223a2033332e39313233332c20226c6f6e223a202d38342e3230373834207d2c202262656172223a2037302c2022737064223a20323438322c202269676e223a20226f6e22207d"
+          },
+          "qos": {
+            "type": "string",
+            "value": "EXACTLY_ONCE"
+          },
+          "messageId": {
+            "type": "int",
+            "value": 1
+          }
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/PuiProtocolDecoderTest.java",
+        "line": 18
+      }
+    }
+  ]
+}

@@ -1,0 +1,1239 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "telic",
+  "protocolClass": "TelicProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+    "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "TelicFrameDecoder": [
+      "telic"
+    ],
+    "TelicProtocolDecoder": [
+      "telic"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "303032363230333339337c3232367c31307c30303230303430313000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "303032363230333339337c3232367c31307c303032303034303130"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "630000003030333032303333393332352c3139303331373038333035322c302c3138303331373130333132372c3235393932342c3434353133332c332c302c302c392c2c2c39332c31323231303134312c2c303031302c30302c34302c3234302c302c3034303600"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "3030333032303333393332352c3139303331373038333035322c302c3138303331373130333132372c3235393932342c3434353133332c332c302c302c392c2c2c39332c31323231303134312c2c303031302c30302c34302c3234302c302c30343036"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "303032363239363231385343434530315f534343457c3232367c31307c3032363700"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "303032363239363231385343434530315f534343457c3232367c31307c30323637"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "6400000030303434323936323138544c4f43303236372c30302c3031313030393030303239363231382c3139303331373038333033362c3235353137382c3434353037322c332c302c38322c2c2c2c3136382c31343734313239362c2c30302c30302c302c32313700"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "30303434323936323138544c4f43303236372c30302c3031313030393030303239363231382c3139303331373038333033362c3235353137382c3434353037322c332c302c38322c2c2c2c3136382c31343734313239362c2c30302c30302c302c323137"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 22
+      }
+    },
+    {
+      "index": 4,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "00303032363937393238317c3233327c30337c30303230303430313000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "303032363937393238317c3233327c30337c303032303034303130"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 5,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "303032363937393238317c3233327c30337c30303230303430313000"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "303032363937393238317c3233327c30337c303032303034303130"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 6,
+      "kind": "frame",
+      "verify": "frame",
+      "test": {
+        "class": "TelicFrameDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicFrameDecoder",
+        "args": [],
+        "injected": true,
+        "session": "TelicFrameDecoderTest.testDecode#2",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "650000003030323039373932383139392c3231303231363038313930302c302c3231303231363038313835392c3031333839333338352c34363635383639352c332c302c302c382c2c2c3534312c36313239382c2c303030302c30302c302c3139362c302c3034303700"
+      },
+      "expect": {
+        "count": 1,
+        "frames": [
+          {
+            "type": "binary",
+            "hex": "3030323039373932383139392c3231303231363038313930302c302c3231303231363038313835392c3031333839333338352c34363635383639352c332c302c302c382c2c2c3534312c36313239382c2c303030302c30302c302c3139362c302c30343037"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicFrameDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "text",
+        "text": "0026355565071347499|206|01|001002008"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "text",
+        "text": "023035467909228696525,280220174140,0,280220174135,-80333933,25796530,3,1,0,5,3,3,-21,319064,26202,0000,00,0,206,0,0407,0,0,18,0,3,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "text",
+        "text": "052028495198,160917073641,0,160917073642,43879,511958,3,24,223,17,,,-3,142379,,0010,00,64,205,0,0499"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "text",
+        "text": "01302849516,160917073503,0,160917073504,43907,512006,3,11,160,14,,,-7,141811,,0010,00,64,206,0,0499"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 24
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "text",
+        "text": "002135556507134749999,010817171138,0,010817171138,004560973,50667173,3,0,0,11,1,1,100,958071,20601,000000,00,4142,0000,0000,0208,10395,0"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 28
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "text",
+        "text": "442045993198,290317131935,0,290317131935,269158,465748,3,26,183,,,,184,85316567,226,01,00,68,218"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-03-29T13:19:35.000Z",
+              "fixTimeMs": 1490793575000,
+              "valid": true,
+              "latitude": 46.5748,
+              "longitude": 26.9158
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 32
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "text",
+        "text": "673091036017,290317131801,0,290317131801,262214,450536,3,40,199,8,,,154,19969553,,0011,00,59,240,0,0406"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "text",
+        "text": "092020621198,280317084155,0,280317084156,259762,444356,3,42,278,9,,,89,56793311,,0110,00,67,0,,0400"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 40
+      }
+    },
+    {
+      "index": 15,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "text",
+        "text": "502091227598,280317084149,0,280317084149,261756,444358,3,33,286,9,,,77,3143031,,0010,00,171,240,0,0406"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 44
+      }
+    },
+    {
+      "index": 16,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "text",
+        "text": "232027997498,230317083900,0,230317083900,260105,444112,3,22,259,,,,111,61110817,226,01,00,255,218,00000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 48
+      }
+    },
+    {
+      "index": 17,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "text",
+        "text": "072027997498,230317082635,0,230317082635,260332,444265,3,28,165,,,,124,61107582,226,01,00,255,219,00000000000000"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 52
+      }
+    },
+    {
+      "index": 18,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "text",
+        "text": "0026203393|226|10|002004010"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 56
+      }
+    },
+    {
+      "index": 19,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 13
+      },
+      "input": {
+        "type": "text",
+        "text": "003020339325,190317083052,0,180317103127,259924,445133,3,0,0,9,,,93,12210141,,0010,00,40,240,0,0406"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 59
+      }
+    },
+    {
+      "index": 20,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 14
+      },
+      "input": {
+        "type": "text",
+        "text": "0026296218SCCE01_SCCE|226|10|0267"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 63
+      }
+    },
+    {
+      "index": 21,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 15
+      },
+      "input": {
+        "type": "text",
+        "text": "1242022592TTUV0100,0201,351266000022592,170403114305,0115859,480323,3,30,5,9,3,4,650,250000000,26202,1001,0001,211,233,111,0"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 22,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 16
+      },
+      "input": {
+        "type": "text",
+        "text": "123002259213,170403114305,1234,170403114305,0115859,480323,3,30,5,9,3,4,650,250000000,26202,1001,0001,211,233,111,0,600"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 69
+      }
+    },
+    {
+      "index": 23,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 17
+      },
+      "input": {
+        "type": "text",
+        "text": "0044296218TLOC0267,00,011009000296218,190317083036,255178,445072,3,0,82,,,,168,14741296,,00,00,0,217"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 73
+      }
+    },
+    {
+      "index": 24,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 18
+      },
+      "input": {
+        "type": "text",
+        "text": "003097061325,220616044200,0,220616044200,247169,593911,3,48,248,8,,,50,1024846,,1111,00,48,0,51,0406"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 76
+      }
+    },
+    {
+      "index": 25,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 19
+      },
+      "input": {
+        "type": "text",
+        "text": "003097061325,210216112630,0,210216001405,246985,594078,3,0,283,12,,,23,4418669,,0010,00,117,0,0,0108"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 80
+      }
+    },
+    {
+      "index": 26,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 20
+      },
+      "input": {
+        "type": "text",
+        "text": "592078222222,010100030200,0,240516133500,222222,222222,3,0,0,5,,,37,324,,1010,00,48,0,0,0406"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 84
+      }
+    },
+    {
+      "index": 27,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 21
+      },
+      "input": {
+        "type": "text",
+        "text": "002017297899,220216111100,0,220216111059,014306446,46626713,3,7,137,7,,,448,266643,,0000,00,0,206,0,0407"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 88
+      }
+    },
+    {
+      "index": 28,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 22
+      },
+      "input": {
+        "type": "text",
+        "text": "003097061325,210216112630,0,210216001405,246985,594078,3,0,283,12,,,23,4418669,,0010,00,117,0,0,0108"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 92
+      }
+    },
+    {
+      "index": 29,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 23
+      },
+      "input": {
+        "type": "text",
+        "text": "0026970613|248|01|004006011"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 96
+      }
+    },
+    {
+      "index": 30,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 24
+      },
+      "input": {
+        "type": "text",
+        "text": "032097061399,210216112800,0,210216112759,246912,594076,3,47,291,10,,,46,4419290,,0010,00,100,0,0,0108"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 99
+      }
+    },
+    {
+      "index": 31,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 25
+      },
+      "input": {
+        "type": "text",
+        "text": "002017297899,190216202500,0,190216202459,014221890,46492170,3,0,0,6,,,1034,43841,,0000,00,0,209,0,0407"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 103
+      }
+    },
+    {
+      "index": 32,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 26
+      },
+      "input": {
+        "type": "text",
+        "text": "182043672999,010100001301,0,270613041652,166653,475341,3,0,355,6,2,1,231,8112432,23201,01,00,217,0,0,0,0,7"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2013-06-27T04:16:52.000Z",
+              "fixTimeMs": 1372306612000,
+              "valid": true,
+              "latitude": 47.5341,
+              "longitude": 16.6653
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 107
+      }
+    },
+    {
+      "index": 33,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "TelicProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "TelicProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "TelicProtocolDecoderTest.testDecode#1",
+        "step": 27
+      },
+      "input": {
+        "type": "text",
+        "text": "182043672999,010100001301,0,270613041652,166653,475341,3,0,355,6,2,1,231,8112432,23201,01,00,217,0,0,0,0,7"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/TelicProtocolDecoderTest.java",
+        "line": 111
+      }
+    }
+  ]
+}

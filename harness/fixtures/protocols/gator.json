@@ -1,0 +1,499 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "gator",
+  "protocolClass": "GatorProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/GatorProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "GatorProtocolDecoder": [
+      "gator"
+    ],
+    "GatorProtocolEncoder": [
+      "gator"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24248000278632210440910210250107210008006368860032001400000057c047000000185c050da7f9960d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24248000278632210440910210250107210008006368860032001400000057c047000000185c050da7f90000000001960d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "alarm",
+                "keyRef": "Position.KEY_ALARM",
+                "value": "hardAcceleration",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242480002600341cad190917022021812497260280594200000000c047010000135400009bb600ff00b90d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 31
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424800026364101b31608041108380273453415301532000000008000010000122800000124000000c40d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 35
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242421000658e3d851150d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242480002658e3d851a60101c662bc00000000000000000000000000470007a30b0c00b10fc900ff00460d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 42
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "binary",
+        "hex": "242421000643e30282070d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 46
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24248000260009632d141121072702059226180104367500000000c04700079c0c34000ad80b00ff000a0d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2014-11-21T07:27:02.000Z",
+              "fixTimeMs": 1416554822000,
+              "valid": true,
+              "latitude": 59.37697,
+              "longitude": 10.72792
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 49
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24248100230ca23285100306145907022346901135294700000000c04001012c0e1100000021cb0d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 53
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "binary",
+        "hex": "2424800023c2631e00111220104909833268648703804100000000c0470000000b4e00000000550d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2011-12-20T10:49:09.000Z",
+              "fixTimeMs": 1324378149000,
+              "valid": true,
+              "latitude": -33.44773,
+              "longitude": -70.63402
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 57
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GatorProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GatorProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "binary",
+        "hex": "24248000260009632d141121072702059226180104367500000000c04700079c0c34000ad80b00ff000a0d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolDecoderTest.java",
+        "line": 61
+      }
+    },
+    {
+      "index": 11,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "GatorProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "GatorProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GatorProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "stubs": [
+        {
+          "target": "device",
+          "method": "getUniqueId",
+          "args": [],
+          "returns": {
+            "type": "string",
+            "value": "13332082112"
+          }
+        }
+      ],
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionSingle"
+          },
+          "attributes": []
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "24243000062008958c070d"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GatorProtocolEncoderTest.java",
+        "line": 22
+      }
+    }
+  ]
+}

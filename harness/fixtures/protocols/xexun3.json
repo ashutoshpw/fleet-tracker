@@ -1,0 +1,340 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "xexun3",
+  "protocolClass": "Xexun3Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+    "src/test/java/org/traccar/protocol/Xexun3ProtocolEncoderTest.java"
+  ],
+  "handlers": {
+    "Xexun3ProtocolDecoder": [
+      "xexun3"
+    ],
+    "Xexun3ProtocolEncoder": [
+      "xexun3"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun3ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc005c032014086259608092620164226aa8261dffffffffffffffffffffffffffffffff00000637004b000641000006913c66116aa8261d01060003000091c400ce5421ff6a1863000116061d000008ffffffffffffff6aa8261d01010000bbfccf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-09-14T16:51:41.000Z",
+              "fixTimeMs": 1789404701000,
+              "valid": false,
+              "latitude": 0,
+              "longitude": 0
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "line": 14
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Xexun3ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc000b03200108610450803870158318cf"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "line": 18
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun3ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc00490320e8086259608092620164226aa92f624049b01fff79c842401c97788f16414443084ccd400e19001c009f000e006a18630000173a2f0001a3ffffffffffffff6aa92f622101000030f4cf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2026-09-15T11:43:30.000Z",
+              "fixTimeMs": 1789472610000,
+              "valid": true,
+              "latitude": 51.37597,
+              "longitude": 7.14792
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun3ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc00d003200108625960809262016a1863001120ff000006daffffff020000ff6abeacda000000006ea91341414132363039323330337c41414132363039323330327c5030320000000000898830300001364674357d4141412c4137363730452d4c4153435f4131323442303241373637304d362c415436353538522d354e2d33322d31433538303930315f5552414e5553352056352e332e322e302c747261636361722e63727970746f6e6f64652e64653a3532363440322c2c3239353035303930383031313338392c2c302c3236323033795acf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "deviceTime": {
+              "time": "2026-10-01T18:56:26.000Z",
+              "timeMs": 1790880986000
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "line": 25
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Xexun3ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "binary",
+        "hex": "fc001b0321010862596080911005746b3d332c36302c302c333630302c319e50cf"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "attributes",
+            "attributes": [
+              {
+                "key": "result",
+                "keyRef": "Position.KEY_RESULT",
+                "value": "tk=3,60,0,3600,1",
+                "type": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolDecoderTest.java",
+        "line": 29
+      }
+    },
+    {
+      "index": 5,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xexun3ProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolEncoderTest.testEncode#2",
+        "step": 1
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "custom"
+          },
+          "attributes": [
+            {
+              "key": "data",
+              "keyRef": "Command.KEY_DATA",
+              "value": {
+                "type": "string",
+                "value": "tk=2,20,0,600,1"
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "fc001a0321010123456789012345746b3d322c32302c302c3630302c31e4ffcf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolEncoderTest.java",
+        "line": 20
+      }
+    },
+    {
+      "index": 6,
+      "kind": "encoder",
+      "verify": "encode",
+      "test": {
+        "class": "Xexun3ProtocolEncoderTest",
+        "method": "testEncode"
+      },
+      "handler": {
+        "class": "Xexun3ProtocolEncoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Xexun3ProtocolEncoderTest.testEncode#2",
+        "step": 2
+      },
+      "input": {
+        "type": "command",
+        "command": {
+          "deviceId": {
+            "type": "int",
+            "value": 1
+          },
+          "type": {
+            "type": "string",
+            "value": "positionPeriodic"
+          },
+          "attributes": [
+            {
+              "key": "frequency",
+              "keyRef": "Command.KEY_FREQUENCY",
+              "value": {
+                "type": "int",
+                "value": 150
+              }
+            }
+          ]
+        }
+      },
+      "expect": {
+        "count": 1,
+        "messages": [
+          {
+            "type": "binary",
+            "hex": "fc001b0321010123456789012345746b3d322c3135302c302c3135302c31b810cf"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Xexun3ProtocolEncoderTest.java",
+        "line": 27
+      }
+    }
+  ]
+}

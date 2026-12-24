@@ -1,0 +1,48 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "sanul",
+  "protocolClass": "SanulProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/SanulProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "SanulProtocolDecoder": [
+      "sanul"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "SanulProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "SanulProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "SanulProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "aa007020000100000000000033353333353830313831353431313700000000000000000000"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/SanulProtocolDecoderTest.java",
+        "line": 13
+      }
+    }
+  ]
+}

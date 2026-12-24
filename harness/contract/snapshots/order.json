@@ -1,0 +1,8 @@
+{
+  "attributes": "object",
+  "description": "string",
+  "fromAddress": "string",
+  "id": "integer|number",
+  "toAddress": "string",
+  "uniqueId": "string"
+}

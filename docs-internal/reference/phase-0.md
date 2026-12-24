@@ -20,7 +20,7 @@ status: draft
 
 - Keep Traccar's REST API and WebSocket contract exactly. Stock Traccar is the reference that later phases are tested against.
 - Both phone apps speak Traccar's OsmAnd protocol over HTTP, so they work with stock Traccar now and with Fleet later.
-- Cloudflare free plan only. Device sockets reach the VM's public IP directly; web traffic and the phone apps can go through Cloudflare Tunnel.
+- Cloudflare free plan only, and Cloudflare Tunnel only by default. The phone apps and the web UI go through the tunnel. Hardware trackers that need raw TCP or UDP are opt-in, on a public IP.
 - Sized for 1,000 devices reporting every 30 seconds.
 - Package manager is bun. Docs follow the team layout (`docs-internal`, later `docs-public`).
 

@@ -1,0 +1,243 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "globalstar",
+  "protocolClass": "GlobalstarProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "GlobalstarProtocolDecoder": [
+      "globalstar"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GlobalstarProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GlobalstarProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GlobalstarProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "{\"version\": 1,\"entity\": \"Mayacom\",\"resource\": \"GPS Device\",\"entry\": {\"devices\": [{\"gpsCoordinate\": {\"latitude\": \"\",\"longitude\": \"\"},\"deviceIdentify\": {\"esn\": \"0-99990\",\"unixTime\": 1034268516},\"deviceInfo\": {\"messageType\": 3,\"batteryStatus\": \"Good\",\"gpsDataValid\": \"Invalid\",\"missedEventInput1\": \"No\",\"missedEventInput2\": \"No\",\"gpsFailCounter\": 1,\"diagnosticMessage\": \"Replace Battery\",\"numberOfTransmissions\": 3,\"gpsSystemOk\": \"OK\",\"transmitterOk\": \"OK\",\"schedulerSubsystemOk\": \"OK\",\"minTransmissionInterval\": \"300 seconds\",\"maxTransmissionInterval\": \"600 seconds\",\"meanGpsSearchTime\": \"79 seconds\",\"failedGpsAttempts\": 0,\"transmissionsSinceLastDiagnostic\": 9,\"input1Triggered\": \"Yes\",\"input1State\": \"Closed\",\"input2Triggered\": \"No\",\"input2State\": \"Open\",\"messageSubType\": \"Location Message\",\"vibrationTriggered\": \"Yes\",\"unitInVibration\": \"No\",\"gps3DFix\": \"No\",\"deviceAtRest\": \"Yes\",\"highGpsFixAccuracy\": \"No\"}}]}}",
+          "hex": "7b2276657273696f6e223a20312c22656e74697479223a20224d617961636f6d222c227265736f75726365223a202247505320446576696365222c22656e747279223a207b2264657669636573223a205b7b22677073436f6f7264696e617465223a207b226c61746974756465223a2022222c226c6f6e676974756465223a2022227d2c226465766963654964656e74696679223a207b2265736e223a2022302d3939393930222c22756e697854696d65223a20313033343236383531367d2c22646576696365496e666f223a207b226d65737361676554797065223a20332c2262617474657279537461747573223a2022476f6f64222c226770734461746156616c6964223a2022496e76616c6964222c226d69737365644576656e74496e70757431223a20224e6f222c226d69737365644576656e74496e70757432223a20224e6f222c226770734661696c436f756e746572223a20312c22646961676e6f737469634d657373616765223a20225265706c6163652042617474657279222c226e756d6265724f665472616e736d697373696f6e73223a20332c2267707353797374656d4f6b223a20224f4b222c227472616e736d69747465724f6b223a20224f4b222c227363686564756c657253756273797374656d4f6b223a20224f4b222c226d696e5472616e736d697373696f6e496e74657276616c223a2022333030207365636f6e6473222c226d61785472616e736d697373696f6e496e74657276616c223a2022363030207365636f6e6473222c226d65616e47707353656172636854696d65223a20223739207365636f6e6473222c226661696c6564477073417474656d707473223a20302c227472616e736d697373696f6e7353696e63654c617374446961676e6f73746963223a20392c22696e70757431547269676765726564223a2022596573222c22696e707574315374617465223a2022436c6f736564222c22696e70757432547269676765726564223a20224e6f222c22696e707574325374617465223a20224f70656e222c226d65737361676553756254797065223a20224c6f636174696f6e204d657373616765222c22766962726174696f6e547269676765726564223a2022596573222c22756e6974496e566962726174696f6e223a20224e6f222c226770733344466978223a20224e6f222c22646576696365417452657374223a2022596573222c22686967684770734669784163637572616379223a20224e6f227d7d5d7d7d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "GlobalstarProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GlobalstarProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GlobalstarProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "config": [
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "string",
+              "value": "AtlasTrax"
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<stuMessages xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"http://cody.glpconnect.com/XSD/StuMessage_Rev1_0_1.xsd\" timeStamp=\"16/09/2020 01:33:07 GMT\" messageID=\"567207180ae9100687cef8c81978371a\">\n<stuMessage>\n<esn>0-4325340</esn>\n<unixTime>1600220003</unixTime>\n<gps>N</gps>\n<payload length=\"9\" source=\"pc\" encoding=\"hex\">0x63FFFF1BB4FFFFFFFF</payload>\n</stuMessage>\n</stuMessages>",
+          "hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e0a3c7374754d6573736167657320786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e636522207873693a6e6f4e616d657370616365536368656d614c6f636174696f6e3d22687474703a2f2f636f64792e676c70636f6e6e6563742e636f6d2f5853442f5374754d6573736167655f526576315f305f312e787364222074696d655374616d703d2231362f30392f323032302030313a33333a303720474d5422206d65737361676549443d223536373230373138306165393130303638376365663863383139373833373161223e0a3c7374754d6573736167653e0a3c65736e3e302d343332353334303c2f65736e3e0a3c756e697854696d653e313630303232303030333c2f756e697854696d653e0a3c6770733e4e3c2f6770733e0a3c7061796c6f6164206c656e6774683d22392220736f757263653d2270632220656e636f64696e673d22686578223e30783633464646463142423446464646464646463c2f7061796c6f61643e0a3c2f7374754d6573736167653e0a3c2f7374754d657373616765733e"
+        }
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java",
+        "line": 21
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GlobalstarProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GlobalstarProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GlobalstarProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "config": [
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "string",
+              "value": "AtlasTrax"
+            }
+          ]
+        },
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><stuMessages xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"http://cody.glpconnect.com/XSD/StuMessage_Rev1_0_1.xsd\" timeStamp=\"25/03/2020 03:02:32 GMT\" messageID=\"300421a0fd2a100585bdde409d6f601a\"><stuMessage><esn>0-2682225</esn><unixTime>1585105370</unixTime><gps>N</gps><payload length=\"9\" source=\"pc\" encoding=\"hex\">0x00C583EACD37210A00</payload></stuMessage></stuMessages>",
+          "hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c7374754d6573736167657320786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e636522207873693a6e6f4e616d657370616365536368656d614c6f636174696f6e3d22687474703a2f2f636f64792e676c70636f6e6e6563742e636f6d2f5853442f5374754d6573736167655f526576315f305f312e787364222074696d655374616d703d2232352f30332f323032302030333a30323a333220474d5422206d65737361676549443d223330303432316130666432613130303538356264646534303964366636303161223e3c7374754d6573736167653e3c65736e3e302d323638323232353c2f65736e3e3c756e697854696d653e313538353130353337303c2f756e697854696d653e3c6770733e4e3c2f6770733e3c7061796c6f6164206c656e6774683d22392220736f757263653d2270632220656e636f64696e673d22686578223e30783030433538334541434433373231304130303c2f7061796c6f61643e3c2f7374754d6573736167653e3c2f7374754d657373616765733e"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java",
+        "line": 34
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "GlobalstarProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "GlobalstarProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "GlobalstarProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "config": [
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "string",
+              "value": "AtlasTrax"
+            }
+          ]
+        },
+        {
+          "method": "setModelOverride",
+          "args": [
+            {
+              "type": "null",
+              "value": null
+            }
+          ]
+        }
+      ],
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [],
+        "body": {
+          "type": "buffer",
+          "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><stuMessages xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:noNamespaceSchemaLocation=\"http://cody.glpconnect.com/XSD/StuMessage_Rev1_0_1.xsd\" timeStamp=\"17/02/2019 21:56:15 GMT\" messageID=\"2a471778dda31005850dc52bb93ae81a\"><stuMessage><esn>0-2654816</esn><unixTime>1550440592</unixTime><gps>N</gps><payload length=\"9\" source=\"pc\" encoding=\"hex\">0x00337BA619B7250A00</payload></stuMessage></stuMessages>",
+          "hex": "3c3f786d6c2076657273696f6e3d22312e302220656e636f64696e673d225554462d38223f3e3c7374754d6573736167657320786d6c6e733a7873693d22687474703a2f2f7777772e77332e6f72672f323030312f584d4c536368656d612d696e7374616e636522207873693a6e6f4e616d657370616365536368656d614c6f636174696f6e3d22687474703a2f2f636f64792e676c70636f6e6e6563742e636f6d2f5853442f5374754d6573736167655f526576315f305f312e787364222074696d655374616d703d2231372f30322f323031392032313a35363a313520474d5422206d65737361676549443d223261343731373738646461333130303538353064633532626239336165383161223e3c7374754d6573736167653e3c65736e3e302d323635343831363c2f65736e3e3c756e697854696d653e313535303434303539323c2f756e697854696d653e3c6770733e4e3c2f6770733e3c7061796c6f6164206c656e6774683d22392220736f757263653d2270632220656e636f64696e673d22686578223e30783030333337424136313942373235304130303c2f7061796c6f61643e3c2f7374754d6573736167653e3c2f7374754d657373616765733e"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/GlobalstarProtocolDecoderTest.java",
+        "line": 46
+      }
+    }
+  ]
+}
