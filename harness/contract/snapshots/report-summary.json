@@ -6,12 +6,12 @@
     "distance": "number",
     "endHours": "integer|number",
     "endOdometer": "number",
-    "endTime": "string",
+    "endTime": "string:datetime",
     "engineHours": "integer|number",
     "maxSpeed": "number",
     "spentFuel": "integer|number",
     "startHours": "integer|number",
     "startOdometer": "integer|number",
-    "startTime": "string"
+    "startTime": "string:datetime"
   }
 ]

@@ -12,15 +12,15 @@
     },
     "course": "integer|number",
     "deviceId": "integer|number",
-    "deviceTime": "string",
-    "fixTime": "string",
+    "deviceTime": "string:datetime",
+    "fixTime": "string:datetime",
     "geofenceIds": "null",
     "id": "integer|number",
     "latitude": "number",
     "longitude": "number",
     "network": "null",
     "protocol": "string",
-    "serverTime": "string",
+    "serverTime": "string:datetime",
     "speed": "integer|number",
     "valid": "boolean"
   }

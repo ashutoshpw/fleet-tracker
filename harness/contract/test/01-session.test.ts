@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { Client } from "../src/client";
+import { runId } from "../src/config";
 import { expectContract, expectOk, getAdmin } from "../src/session";
 
 describe("session and server", () => {
@@ -21,20 +22,32 @@ describe("session and server", () => {
   });
 
   test("POST /session signs in and returns the user", async () => {
-    const { email, password } = await getAdmin();
-    const client = new Client();
-    const res = await client.post("/session", { form: { email, password } });
-    expectOk(res);
-    expectContract("session-user", res.json, "User", res);
-    expect(client.cookie).toBeDefined();
+    // A user made for this check, so the recorded shape doesn't depend on how
+    // the server's admin account happens to be set up.
+    const { client: admin } = await getAdmin();
+    const email = `${runId}-session@example.test`;
+    const password = crypto.randomUUID();
+    const created = await admin.post("/users", { json: { name: `${runId} session`, email, password } });
+    expectOk(created);
+    const userId = (created.json as { id: number }).id;
+    try {
+      const client = new Client();
+      const res = await client.post("/session", { form: { email, password } });
+      expectOk(res);
+      expectContract("session-user", res.json, "User", res);
+      expect((res.json as { id: number }).id).toBe(userId);
+      expect(client.cookie).toBeDefined();
 
-    const again = await client.get("/session");
-    expectOk(again);
-    expect((again.json as { email: string }).email).toBe(email);
+      const again = await client.get("/session");
+      expectOk(again);
+      expect((again.json as { email: string }).email).toBe(email);
 
-    const out = await client.delete("/session");
-    expect(out.status).toBe(204);
-    expect((await client.get("/session")).status).toBe(404);
+      const out = await client.delete("/session");
+      expect(out.status).toBe(204);
+      expect((await client.get("/session")).status).toBe(404);
+    } finally {
+      await admin.delete(`/users/${userId}`);
+    }
   });
 
   test("protected resources refuse anonymous callers", async () => {

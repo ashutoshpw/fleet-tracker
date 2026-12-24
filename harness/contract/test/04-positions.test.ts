@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { runId } from "../src/config";
 import { expectContract, expectOk, getAdmin, sendOsmAnd, waitFor } from "../src/session";
 
@@ -32,6 +32,12 @@ beforeAll(async () => {
     const res = await client.get("/positions", { query: { deviceId, ...range() } });
     return (res.json as unknown[] | undefined)?.length === readings.length ? true : undefined;
   });
+});
+
+afterAll(async () => {
+  if (!deviceId) return;
+  const { client } = await getAdmin();
+  await client.delete(`/devices/${deviceId}`);
 });
 
 describe("positions and reports", () => {

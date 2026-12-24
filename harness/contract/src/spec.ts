@@ -1,4 +1,4 @@
-import Ajv2020, { type ValidateFunction } from "ajv/dist/2020";
+import Ajv2020, { type ErrorObject, type ValidateFunction } from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -45,10 +45,33 @@ export function componentNames(): string[] {
   return Object.keys(components ?? {}).sort();
 }
 
+/** The value at a JSON pointer such as /0/address, or undefined. */
+function valueAt(data: unknown, pointer: string): unknown {
+  let value = data;
+  for (const raw of pointer.split("/").slice(1)) {
+    if (value === null || typeof value !== "object") return undefined;
+    const key = raw.replace(/~1/g, "/").replace(/~0/g, "~");
+    value = (value as Record<string, unknown>)[key];
+  }
+  return value;
+}
+
+/**
+ * Turns schema errors into messages. A null where the schema wants another
+ * type is not reported: Traccar's spec doesn't mark nullable fields, and
+ * whether a field is null depends on the data, not on the server. The shape
+ * check still requires the key.
+ */
+function describeErrors(errors: ErrorObject[] | null | undefined, data: unknown): string[] {
+  return (errors ?? [])
+    .filter((e) => !(e.keyword === "type" && valueAt(data, e.instancePath) === null))
+    .map((e) => `${e.instancePath || "/"} ${e.message ?? ""}`);
+}
+
 /** Validates a value against a named component schema, such as Device. */
 export function validateComponent(name: string, value: unknown): string[] {
   const fn = compileRef(`/components/schemas/${name}`);
-  return fn(value) ? [] : (fn.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message ?? ""}`);
+  return fn(value) ? [] : describeErrors(fn.errors, value);
 }
 
 export function operations(): Operation[] {
@@ -101,5 +124,5 @@ export function validateResponse(op: Operation, status: number, body: unknown): 
     fn = compileRef(pointer);
     cache.set(key, fn);
   }
-  return fn(body) ? [] : (fn.errors ?? []).map((e) => `${e.instancePath || "/"} ${e.message ?? ""}`);
+  return fn(body) ? [] : describeErrors(fn.errors, body);
 }

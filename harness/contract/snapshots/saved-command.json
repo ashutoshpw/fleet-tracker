@@ -1,7 +1,5 @@
 {
-  "attributes": {
-    "data": "string"
-  },
+  "attributes": "object",
   "description": "string",
   "deviceId": "integer|number",
   "id": "integer|number",

@@ -2,6 +2,11 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { operations, type Operation } from "./spec";
 
+/** Keeps a free-form label (CONTRACT_TARGET) safe to use in a file name. */
+export function safeLabel(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "") || "target";
+}
+
 /** Tracks which spec operations a run exercised, and with which statuses. */
 class Coverage {
   private hits = new Map<string, Set<number>>();
@@ -32,7 +37,7 @@ class Coverage {
   write(dir: string, target: string) {
     mkdirSync(dir, { recursive: true });
     const report = this.report();
-    writeFileSync(join(dir, `coverage-${target}.json`), `${JSON.stringify(report, null, 2)}\n`);
+    writeFileSync(join(dir, `coverage-${safeLabel(target)}.json`), `${JSON.stringify(report, null, 2)}\n`);
     return report;
   }
 }

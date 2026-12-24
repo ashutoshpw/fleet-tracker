@@ -7,7 +7,7 @@
     "distance": "integer|number",
     "duration": "integer|number",
     "endOdometer": "number",
-    "endTime": "string",
+    "endTime": "string:datetime",
     "engineHours": "integer|number",
     "latitude": "number",
     "longitude": "number",
@@ -15,6 +15,6 @@
     "positionId": "integer|number",
     "spentFuel": "integer|number",
     "startOdometer": "integer|number",
-    "startTime": "string"
+    "startTime": "string:datetime"
   }
 ]

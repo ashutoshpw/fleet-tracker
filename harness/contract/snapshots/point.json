@@ -1,5 +1,5 @@
 {
-  "attributes": {},
+  "attributes": "object",
   "description": "null",
   "id": "integer|number",
   "latitude": "number",

@@ -41,8 +41,27 @@ jobs:
     env:
       POSTGRES_PASSWORD: ci-only-not-a-secret
       DEVICE_PORTS: 5055-5056
+      COMPOSE_PROJECT_NAME: fleet-contract
     steps:
+      # The admin login goes to api_url, so only send it over HTTPS, and only
+      # when the OsmAnd endpoint is given too (the default points at the job itself).
+      - name: Check the target
+        if: ${{ inputs.api_url }}
+        env:
+          API_URL: ${{ inputs.api_url }}
+          OSMAND_URL: ${{ inputs.osmand_url }}
+        run: |
+          case "$API_URL" in
+            https://*) ;;
+            *) echo "::error::api_url must start with https://"; exit 1 ;;
+          esac
+          if [ -z "$OSMAND_URL" ]; then
+            echo "::error::osmand_url is required when api_url is set"
+            exit 1
+          fi
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Start stock Traccar
         if: ${{ !inputs.api_url }}
         working-directory: deploy/traccar

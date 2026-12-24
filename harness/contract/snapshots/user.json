@@ -1,6 +1,6 @@
 {
   "administrator": "boolean",
-  "attributes": {},
+  "attributes": "object",
   "coordinateFormat": "null",
   "deviceLimit": "integer|number",
   "deviceReadonly": "boolean",

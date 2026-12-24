@@ -21,9 +21,35 @@ export interface RequestOptions {
   anonymous?: boolean;
 }
 
-/** A Traccar API client that keeps the session cookie and checks every response against the spec. */
+/** A Traccar API client that keeps its cookies and checks every response against the spec. */
 export class Client {
-  cookie: string | undefined;
+  /** Cookies the server has set, by name. */
+  readonly cookies = new Map<string, string>();
+
+  /** The Cookie header this client sends, or undefined before the server has set any. */
+  get cookie(): string | undefined {
+    if (this.cookies.size === 0) return undefined;
+    return [...this.cookies].map(([name, value]) => `${name}=${value}`).join("; ");
+  }
+
+  /** Stores each Set-Cookie of a response; an expired or emptied cookie is dropped. */
+  private keepCookies(headers: Headers) {
+    for (const header of headers.getSetCookie()) {
+      const [pair = "", ...attributes] = header.split(";");
+      const eq = pair.indexOf("=");
+      if (eq <= 0) continue;
+      const name = pair.slice(0, eq).trim();
+      const value = pair.slice(eq + 1).trim();
+      const expired = attributes.some((a) => {
+        const [key = "", val = ""] = a.split("=").map((x) => x.trim());
+        if (key.toLowerCase() === "max-age") return Number(val) <= 0;
+        if (key.toLowerCase() === "expires") return Date.parse(val) <= Date.now();
+        return false;
+      });
+      if (expired || value === "") this.cookies.delete(name);
+      else this.cookies.set(name, value);
+    }
+  }
 
   constructor(readonly baseUrl: string = config.apiUrl) {}
 
@@ -48,8 +74,7 @@ export class Client {
     if (this.cookie && !options.anonymous) headers.Cookie = this.cookie;
 
     const res = await fetch(this.url(apiPath, options.query), { method, headers, body, redirect: "manual" });
-    const setCookie = res.headers.get("set-cookie");
-    if (setCookie && !options.anonymous) this.cookie = setCookie.split(";")[0];
+    if (!options.anonymous) this.keepCookies(res.headers);
 
     const text = await res.text();
     let json: unknown;

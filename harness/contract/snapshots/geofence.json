@@ -1,6 +1,6 @@
 {
   "area": "string",
-  "attributes": {},
+  "attributes": "object",
   "calendarId": "integer|number",
   "description": "null",
   "id": "integer|number",

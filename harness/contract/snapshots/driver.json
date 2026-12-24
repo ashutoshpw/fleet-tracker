@@ -1,5 +1,5 @@
 {
-  "attributes": {},
+  "attributes": "object",
   "id": "integer|number",
   "name": "string",
   "uniqueId": "string"

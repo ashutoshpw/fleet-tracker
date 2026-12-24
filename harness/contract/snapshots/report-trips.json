@@ -13,7 +13,7 @@
     "endLon": "number",
     "endOdometer": "number",
     "endPositionId": "integer|number",
-    "endTime": "string",
+    "endTime": "string:datetime",
     "maxSpeed": "number",
     "spentFuel": "integer|number",
     "startAddress": "null",
@@ -21,6 +21,6 @@
     "startLon": "number",
     "startOdometer": "number",
     "startPositionId": "integer|number",
-    "startTime": "string"
+    "startTime": "string:datetime"
   }
 ]

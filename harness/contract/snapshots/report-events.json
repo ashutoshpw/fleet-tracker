@@ -1,8 +1,8 @@
 [
   {
-    "attributes": {},
+    "attributes": "object",
     "deviceId": "integer|number",
-    "eventTime": "string",
+    "eventTime": "string:datetime",
     "geofenceId": "integer|number",
     "id": "integer|number",
     "maintenanceId": "integer|number",

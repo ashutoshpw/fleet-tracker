@@ -1,6 +1,6 @@
 {
   "announcement": "null",
-  "attributes": {},
+  "attributes": "object",
   "bingKey": "null",
   "coordinateFormat": "null",
   "deviceReadonly": "boolean",

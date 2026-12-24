@@ -1,6 +1,6 @@
 {
   "always": "boolean",
-  "attributes": {},
+  "attributes": "object",
   "calendarId": "integer|number",
   "commandId": "integer|number",
   "description": "null",

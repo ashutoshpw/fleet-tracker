@@ -1,5 +1,5 @@
 {
-  "attributes": {},
+  "attributes": "object",
   "calendarId": "integer|number",
   "category": "null",
   "contact": "null",
@@ -7,7 +7,7 @@
   "expirationTime": "null",
   "groupId": "integer|number",
   "id": "integer|number",
-  "lastUpdate": "string",
+  "lastUpdate": "string:datetime",
   "model": "null",
   "name": "string",
   "phone": "null",
