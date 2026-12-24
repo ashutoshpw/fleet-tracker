@@ -1,0 +1,81 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "pt215",
+  "protocolClass": "Pt215Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Pt215ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Pt215ProtocolDecoder": [
+      "pt215"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Pt215ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt215ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt215ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "binary",
+        "hex": "58580d010359339075435451010d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt215ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Pt215ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Pt215ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Pt215ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "binary",
+        "hex": "585801080d0a"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Pt215ProtocolDecoderTest.java",
+        "line": 16
+      }
+    }
+  ]
+}

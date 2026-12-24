@@ -1,0 +1,447 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "tk102",
+  "protocolClass": "Tk102Protocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "Tk102ProtocolDecoder": [
+      "tk102"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 1
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[0000000000\b21315452]",
+        "hex": "5b80303030303030303030300832313331353435325d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 13
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 2
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[ð0000000000\b21315452]",
+        "hex": "5bf0303030303030303030300832313331353435325d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 16
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 3
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[01001000016(ONE025857A2232.0729N11356.0030E000.02109110100000000)]",
+        "hex": "5b903031303031303030303136284f4e4530323538353741323233322e303732394e31313335362e30303330453030302e3032313039313130313030303030303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 4
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[01001000016(ITV025857A2232.0729N11356.0030E000.02109110100000000)]",
+        "hex": "5b9030313030313030303031362849545630323538353741323233322e303732394e31313335362e30303330453030302e3032313039313130313030303030303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 5
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[!0000000081r(353327023367238,TK102-W998_01_V1.1.001_130219,255,001,255,001,0,100,100,0,internet,0000,0000,0,0,255,0,4,1,11,00)]",
+        "hex": "5b213030303030303030383172283335333332373032333336373233382c544b3130322d573939385f30315f56312e312e3030315f3133303231392c3235352c3030312c3235352c3030312c302c3130302c3130302c302c696e7465726e65742c303030302c303030302c302c302c3235352c302c342c312c31312c3030295d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 6
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[L0000001323N(GSM,0,0,07410001,20120101162600,404,010,9261,130,0,2353,130,35,9263,130,33,1)]",
+        "hex": "5b4c303030303030313332334e2847534d2c302c302c30373431303030312c32303132303130313136323630302c3430342c3031302c393236312c3133302c302c323335332c3133302c33352c393236332c3133302c33332c31295d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 30
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 7
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[%0000000082\u001d(100100000000000600-30-65535)]",
+        "hex": "5b25303030303030303038321d283130303130303030303030303030303630302d33302d3635353335295d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 33
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 8
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[#0000000004\u0018(062100000000000600-0-0)]",
+        "hex": "5b233030303030303030303418283036323130303030303030303030303630302d302d30295d"
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 36
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 9
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[=00000000836(ITV013939A4913.8317N02824.9241E000.90018031310010000)]",
+        "hex": "5b3d30303030303030303833362849545630313339333941343931332e383331374e30323832342e39323431453030302e3930303138303331333130303130303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 39
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 10
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[=00000000366(ITV012209A4913.8281N02824.9258E000.32018031310010000)]",
+        "hex": "5b3d30303030303030303336362849545630313232303941343931332e383238314e30323832342e39323538453030302e3332303138303331333130303130303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 43
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 11
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[;00000000106(ONE200834A5952.8114N01046.0832E003.93212071305010000)]",
+        "hex": "5b3b3030303030303030313036284f4e4532303038333441353935322e383131344e30313034362e30383332453030332e3933323132303731333035303130303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "Tk102ProtocolDecoderTest",
+        "method": "testDecode"
+      },
+      "handler": {
+        "class": "Tk102ProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "Tk102ProtocolDecoderTest.testDecode#1",
+        "step": 12
+      },
+      "input": {
+        "type": "buffer",
+        "text": "[0000000000F(ITV153047A1534.0805N03233.0888E000.00029041500000400&Wsz-wl001&B0000)]",
+        "hex": "5b9330303030303030303030462849545631353330343741313533342e303830354e30333233332e30383838453030302e30303032393034313530303030303430302657737a2d776c303031264230303030295d"
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/Tk102ProtocolDecoderTest.java",
+        "line": 51
+      }
+    }
+  ]
+}

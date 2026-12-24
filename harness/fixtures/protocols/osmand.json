@@ -1,0 +1,696 @@
+{
+  "source": "traccar v6.18.1, Apache-2.0",
+  "protocol": "osmand",
+  "protocolClass": "OsmAndProtocol",
+  "testFiles": [
+    "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java"
+  ],
+  "handlers": {
+    "OsmAndProtocolDecoder": [
+      "osmand"
+    ]
+  },
+  "cases": [
+    {
+      "index": 0,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeJson"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeJson#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "{\"location\":{\"timestamp\":\"2025-06-15T13:45:12.862Z\",\"coords\":{\"latitude\":37.4219983,\"longitude\":-122.084,\"accuracy\":5,\"speed\":0,\"heading\":-1,\"altitude\":5},\"is_moving\":false,\"odometer\":0,\"event\":\"motionchange\",\"battery\":{\"level\":1,\"is_charging\":false},\"activity\":{\"type\":\"still\"},\"extras\":{},\"_\":\"&id=48241179&lat=37.4219983&lon=-122.084&timestamp=2025-06-15T13:45:12.862Z&\"},\"device_id\":\"48241179\"}",
+          "hex": "7b226c6f636174696f6e223a7b2274696d657374616d70223a22323032352d30362d31355431333a34353a31322e3836325a222c22636f6f726473223a7b226c61746974756465223a33372e343231393938332c226c6f6e676974756465223a2d3132322e3038342c226163637572616379223a352c227370656564223a302c2268656164696e67223a2d312c22616c746974756465223a357d2c2269735f6d6f76696e67223a66616c73652c226f646f6d65746572223a302c226576656e74223a226d6f74696f6e6368616e6765222c2262617474657279223a7b226c6576656c223a312c2269735f6368617267696e67223a66616c73657d2c226163746976697479223a7b2274797065223a227374696c6c227d2c22657874726173223a7b7d2c225f223a222669643d3438323431313739266c61743d33372e34323139393833266c6f6e3d2d3132322e3038342674696d657374616d703d323032352d30362d31355431333a34353a31322e3836325a26227d2c226465766963655f6964223a223438323431313739227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 15
+      }
+    },
+    {
+      "index": 1,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeJson"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeJson#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "{\"location\":{\"timestamp\":\"2025-06-15T13:45:12.862Z\",\"coords\":{\"latitude\":37.4219983,\"longitude\":-122.084,\"accuracy\":5,\"speed\":0,\"heading\":-1,\"altitude\":5},\"is_moving\":false,\"odometer\":0,\"event\":\"motionchange\",\"battery\":{\"level\":1,\"is_charging\":false},\"activity\":{\"type\":\"still\"},\"extras\":{\"device_string_test\":\"long_device_id\",\"device_bool_test\":true,\"device_bool_false_test\":false,\"device_integer_test\":1,\"device_integer_twelve_test\":12,\"device_double_test\":1.345,\"device_very_long_double_test\":1763636.3442},\"_\":\"&id=48241179&lat=37.4219983&lon=-122.084&timestamp=2025-06-15T13:45:12.862Z&\"},\"device_id\":\"48241179\"}",
+          "hex": "7b226c6f636174696f6e223a7b2274696d657374616d70223a22323032352d30362d31355431333a34353a31322e3836325a222c22636f6f726473223a7b226c61746974756465223a33372e343231393938332c226c6f6e676974756465223a2d3132322e3038342c226163637572616379223a352c227370656564223a302c2268656164696e67223a2d312c22616c746974756465223a357d2c2269735f6d6f76696e67223a66616c73652c226f646f6d65746572223a302c226576656e74223a226d6f74696f6e6368616e6765222c2262617474657279223a7b226c6576656c223a312c2269735f6368617267696e67223a66616c73657d2c226163746976697479223a7b2274797065223a227374696c6c227d2c22657874726173223a7b226465766963655f737472696e675f74657374223a226c6f6e675f6465766963655f6964222c226465766963655f626f6f6c5f74657374223a747275652c226465766963655f626f6f6c5f66616c73655f74657374223a66616c73652c226465766963655f696e74656765725f74657374223a312c226465766963655f696e74656765725f7477656c76655f74657374223a31322c226465766963655f646f75626c655f74657374223a312e3334352c226465766963655f766572795f6c6f6e675f646f75626c655f74657374223a313736333633362e333434327d2c225f223a222669643d3438323431313739266c61743d33372e34323139393833266c6f6e3d2d3132322e3038342674696d657374616d703d323032352d30362d31355431333a34353a31322e3836325a26227d2c226465766963655f6964223a223438323431313739227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "attributes": [
+              {
+                "key": "device_integer_twelve_test",
+                "value": 12,
+                "type": "long"
+              }
+            ]
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 19
+      }
+    },
+    {
+      "index": 2,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeJson"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeJson#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "{\"location\":{\"extras\":{},\"mock\":true,\"coords\":{\"speed_accuracy\":-1,\"speed\":-1,\"longitude\":-122.406417,\"ellipsoidal_altitude\":0,\"floor\":null,\"heading_accuracy\":-1,\"latitude\":37.785834000000001,\"accuracy\":5,\"altitude_accuracy\":-1,\"altitude\":0,\"heading\":-1},\"is_moving\":false,\"age\":188,\"odometer\":0,\"uuid\":\"2FB04C65-99CF-42AB-8DD3-EBCB4B108BF8\",\"event\":\"motionchange\",\"battery\":{\"level\":-1,\"is_charging\":false},\"activity\":{\"type\":\"unknown\",\"confidence\":100},\"timestamp\":\"2025-05-09T04:11:30.579Z\"},\"device_id\":\"658765\"}",
+          "hex": "7b226c6f636174696f6e223a7b22657874726173223a7b7d2c226d6f636b223a747275652c22636f6f726473223a7b2273706565645f6163637572616379223a2d312c227370656564223a2d312c226c6f6e676974756465223a2d3132322e3430363431372c22656c6c6970736f6964616c5f616c746974756465223a302c22666c6f6f72223a6e756c6c2c2268656164696e675f6163637572616379223a2d312c226c61746974756465223a33372e3738353833343030303030303030312c226163637572616379223a352c22616c7469747564655f6163637572616379223a2d312c22616c746974756465223a302c2268656164696e67223a2d317d2c2269735f6d6f76696e67223a66616c73652c22616765223a3138382c226f646f6d65746572223a302c2275756964223a2232464230344336352d393943462d343241422d384444332d454243423442313038424638222c226576656e74223a226d6f74696f6e6368616e6765222c2262617474657279223a7b226c6576656c223a2d312c2269735f6368617267696e67223a66616c73657d2c226163746976697479223a7b2274797065223a22756e6b6e6f776e222c22636f6e666964656e6365223a3130307d2c2274696d657374616d70223a22323032352d30352d30395430343a31313a33302e3537395a227d2c226465766963655f6964223a22363538373635227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 23
+      }
+    },
+    {
+      "index": 3,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeJson"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeJson#1",
+        "step": 4
+      },
+      "input": {
+        "type": "http",
+        "method": "POST",
+        "url": "/",
+        "headers": [
+          [
+            "Content-Type",
+            "application/json"
+          ]
+        ],
+        "body": {
+          "type": "buffer",
+          "text": "{\"location\":{\"event\":\"motionchange\",\"is_moving\":false,\"uuid\":\"0e9a2473-a9a7-4c00-997b-fb97d2154e75\",\"timestamp\":\"2021-07-21T08:06:34.444Z\",\"odometer\":0,\"coords\":{\"latitude\":-6.1148096,\"longitude\":106.6837015,\"accuracy\":3.8,\"speed\":18.67,\"speed_accuracy\":0.26,\"heading\":63,\"heading_accuracy\":0.28,\"altitude\":35.7,\"altitude_accuracy\":3.8},\"activity\":{\"type\":\"still\",\"confidence\":100},\"battery\":{\"is_charging\":false,\"level\":0.79},\"extras\":{}},\"device_id\":\"8737767034\"}",
+          "hex": "7b226c6f636174696f6e223a7b226576656e74223a226d6f74696f6e6368616e6765222c2269735f6d6f76696e67223a66616c73652c2275756964223a2230653961323437332d613961372d346330302d393937622d666239376432313534653735222c2274696d657374616d70223a22323032312d30372d32315430383a30363a33342e3434345a222c226f646f6d65746572223a302c22636f6f726473223a7b226c61746974756465223a2d362e313134383039362c226c6f6e676974756465223a3130362e363833373031352c226163637572616379223a332e382c227370656564223a31382e36372c2273706565645f6163637572616379223a302e32362c2268656164696e67223a36332c2268656164696e675f6163637572616379223a302e32382c22616c746974756465223a33352e372c22616c7469747564655f6163637572616379223a332e387d2c226163746976697479223a7b2274797065223a227374696c6c222c22636f6e666964656e6365223a3130307d2c2262617474657279223a7b2269735f6368617267696e67223a66616c73652c226c6576656c223a302e37397d2c22657874726173223a7b7d7d2c226465766963655f6964223a2238373337373637303334227d"
+        }
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 27
+      }
+    },
+    {
+      "index": 4,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 1
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=123456&timestamp=1377177267&cell=257,02,16,2224&cell=257,02,16,2223,-90&wifi=00-14-22-01-23-45,-80&wifi=00-1C-B3-09-85-15,-70",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "network": {
+              "mode": "match",
+              "cells": [
+                {
+                  "mcc": 257,
+                  "mnc": 2,
+                  "lac": 16,
+                  "cid": 2224
+                },
+                {
+                  "mcc": 257,
+                  "mnc": 2,
+                  "lac": 16,
+                  "cid": 2223,
+                  "signal": -90
+                }
+              ],
+              "wifi": [
+                {
+                  "mac": "00:14:22:01:23:45",
+                  "signal": -80
+                },
+                {
+                  "mac": "00:1C:B3:09:85:15",
+                  "signal": -70
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 38
+      }
+    },
+    {
+      "index": 5,
+      "kind": "decoder",
+      "verify": "null",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 2
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?timestamp=1377177267&lat=60.0&lon=30.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 0,
+        "positions": []
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 47
+      }
+    },
+    {
+      "index": 6,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 3
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=902064&lat=42.06288&lon=-88.23412&timestamp=2016-01-27T18%3A55%3A47Z&hdop=6.0&altitude=224.0&speed=0.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2016-01-27T18:55:47Z",
+              "fixTimeMs": 1453920947000,
+              "valid": true,
+              "latitude": 42.06288,
+              "longitude": -88.23412
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 50
+      }
+    },
+    {
+      "index": 7,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 4
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=902064&lat=42.06288&lon=-88.23412&timestamp=1442068686579&hdop=6.0&altitude=224.0&speed=0.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 54
+      }
+    },
+    {
+      "index": 8,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 5
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?lat=49.60688&lon=6.15788&timestamp=2014-06-04+09%3A10%3A11&altitude=384.7&speed=0.0&id=353861053849681",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 58
+      }
+    },
+    {
+      "index": 9,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 6
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=123456&timestamp=1377177267&lat=60.0&lon=30.0&speed=0.0&bearing=0.0&altitude=0&hdop=0.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 62
+      }
+    },
+    {
+      "index": 10,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 7
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=123456&timestamp=1377177267&lat=60.0&lon=30.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 66
+      }
+    },
+    {
+      "index": 11,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 8
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?lat=60.0&lon=30.0&speed=0.0&heading=0.0&vacc=0&hacc=0&altitude=0&deviceid=123456",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 70
+      }
+    },
+    {
+      "index": 12,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 9
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=861001000719969&lat=41.666667&lon=-0.883333&altitude=350.059479&speed=0.000000&batt=87",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 74
+      }
+    },
+    {
+      "index": 13,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 10
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=123456&timestamp=1377177267&location=60.0,30.0",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all"
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 78
+      }
+    },
+    {
+      "index": 14,
+      "kind": "decoder",
+      "verify": "position",
+      "test": {
+        "class": "OsmAndProtocolDecoderTest",
+        "method": "testDecodeQuery"
+      },
+      "handler": {
+        "class": "OsmAndProtocolDecoder",
+        "args": [
+          {
+            "type": "null",
+            "value": null
+          }
+        ],
+        "injected": true,
+        "session": "OsmAndProtocolDecoderTest.testDecodeQuery#1",
+        "step": 11
+      },
+      "input": {
+        "type": "http",
+        "method": "GET",
+        "url": "/?id=123456789012345&timestamp=1504763810&lat=40.7232948571&lon=-74.0061408571&bearing=7.19889788244&speed=40&ignition=true&rpm=933&fuel=24",
+        "headers": [],
+        "body": null
+      },
+      "expect": {
+        "count": 1,
+        "positions": [
+          {
+            "checks": "all",
+            "location": {
+              "fixTime": "2017-09-07T05:56:50Z",
+              "fixTimeMs": 1504763810000,
+              "valid": true,
+              "latitude": 40.7232948571,
+              "longitude": -74.0061408571
+            }
+          }
+        ]
+      },
+      "source": {
+        "file": "src/test/java/org/traccar/protocol/OsmAndProtocolDecoderTest.java",
+        "line": 82
+      }
+    }
+  ]
+}

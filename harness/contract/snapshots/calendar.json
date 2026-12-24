@@ -1,0 +1,6 @@
+{
+  "attributes": "object",
+  "data": "string",
+  "id": "integer|number",
+  "name": "string"
+}

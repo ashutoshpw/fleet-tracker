@@ -1,0 +1,12 @@
+# Opt-in: publish Traccar's device protocol ports on the VM's public IP, for
+# hardware trackers that speak raw TCP or UDP. Cloudflare Tunnel on the free
+# plan carries only web traffic, so those trackers can't use the tunnel.
+# Use with:  docker compose -f compose.yaml -f compose.public-ports.yaml up -d
+services:
+  traccar:
+    # !override replaces the port list in compose.yaml instead of adding to it, so the
+    # OsmAnd port isn't bound twice (127.0.0.1:5055 and 0.0.0.0:5055). Needs Compose 2.24+.
+    ports: !override
+      - "127.0.0.1:${TRACCAR_WEB_PORT:-8082}:8082"
+      - "${DEVICE_PORTS:-5000-5500}:${DEVICE_PORTS:-5000-5500}/tcp"
+      - "${DEVICE_PORTS:-5000-5500}:${DEVICE_PORTS:-5000-5500}/udp"
