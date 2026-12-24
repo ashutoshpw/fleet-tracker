@@ -1,0 +1,20 @@
+[package]
+name = "fleet-protocols"
+description = "Device protocols for Fleet, ported from Traccar"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+fleet-core.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+hmac = "0.12"
+md-5 = "0.10"
+prost = "0.13"
+roxmltree = "0.20"
+sha1 = "0.10"
+sha2 = "0.10"

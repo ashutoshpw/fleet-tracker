@@ -1,0 +1,5 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"TlvProtocolDecoderTest:13","session":"TlvProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"TlvProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"30430f383630323437303330303934333931ff10393233323132323030303834353433340f533636385f415f56312e30315f454eff1130303a30433a45373a30303a30303a30300132"},"output":{"positions":[],"responses":[{"hex":"304300"}]}},
+{"index":1,"test":"TlvProtocolDecoderTest:16","session":"TlvProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"TlvProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"30410f383630323437303330303934333931"},"output":{"positions":[],"responses":[{"hex":"304100"}]}},
+{"index":2,"test":"TlvProtocolDecoderTest:19","session":"TlvProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"TlvProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"30420f3836303234373033303039343339310131"},"output":{"positions":[],"responses":[{"hex":"30420a3134383232303236383902313002323002313500"}]}}
+]}

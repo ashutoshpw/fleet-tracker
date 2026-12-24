@@ -1,0 +1,3 @@
+{"source":"Traccar 6.18.1, Apache License 2.0","recordedAt":1798124967238,"cases":[
+{"index":0,"test":"SanulProtocolDecoderTest:13","session":"SanulProtocolDecoderTest.testDecode#1","kind":"decoder","handlers":[{"class":"SanulProtocolDecoder","args":[]}],"input":{"type":"binary","hex":"aa007020000100000000000033353333353830313831353431313700000000000000000000"},"output":{"positions":[],"responses":[{"hex":"aada850f00010500000000000000000000000200"}]}}
+]}

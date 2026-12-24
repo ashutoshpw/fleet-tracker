@@ -1,0 +1,21 @@
+[package]
+name = "fleet-core"
+description = "Runtime for Fleet's device protocols: buffers, parsers, positions, configuration and pipelines"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+base64 = "0.22"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+chrono-tz = "0.10"
+encoding_rs = "0.8"
+fancy-regex = "0.16"
+hex = "0.4"
+indexmap = { version = "2", features = ["serde"] }
+roxmltree = "0.20"
