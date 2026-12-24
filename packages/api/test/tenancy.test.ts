@@ -106,6 +106,20 @@ describe.skipIf(!databaseAvailable)('tenants', () => {
     expect((await api.request('GET', '/fleet/tenants', { as: OTHER })).status).toBe(400);
   });
 
+  test('administrators of the first tenant cannot take over a platform administrator', async () => {
+    const as = 'helper@one.example:helper';
+    const helper = await api.json<Item>('POST', '/users', {
+      as: OWNER, json: { name: 'Helper', email: 'helper@one.example', password: 'helper', administrator: true },
+    });
+    const owner = await api.json('GET', '/users/1', { as });
+    expect((await api.request('GET', '/session/1', { as })).status).toBe(400);
+    expect((await api.request('PUT', '/users/1', { as, json: { ...owner, password: 'mine' } })).status).toBe(400);
+    expect((await api.request('DELETE', '/users/1', { as })).status).toBe(400);
+    expect((await api.request('PUT', '/users/1', { as: OWNER, json: owner })).status).toBe(200);
+    expect((await api.request('GET', `/session/${helper.id}`, { as: OWNER })).status).toBe(200);
+    expect((await api.request('DELETE', `/users/${helper.id}`, { as: OWNER })).status).toBe(204);
+  });
+
   test('sign-up can be closed', async () => {
     const closed = api.variant({ FLEET_SIGNUP: 'false' });
     expect(await closed.json('GET', '/server')).toMatchObject({ registration: false });
@@ -121,6 +135,8 @@ describe.skipIf(!databaseAvailable)('tenants', () => {
     const file = await api.request('GET', '/fleet/files/logo.svg');
     expect(await file.text()).toBe('<svg/>');
     expect(file.headers.get('Content-Security-Policy')).toBe('sandbox');
+    // The address is the same for every tenant, so a shared cache would mix them up.
+    expect(file.headers.get('Cache-Control')).toStartWith('private');
     expect((await api.request('DELETE', '/server/file/logo.svg', { as: OWNER })).status).toBe(204);
     expect((await api.request('GET', '/fleet/files/logo.svg')).status).toBe(404);
   });

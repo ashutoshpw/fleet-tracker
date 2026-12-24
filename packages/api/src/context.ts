@@ -1,5 +1,5 @@
 import { type Database, enterSystem, enterTenant, type Transaction } from '@fleet/db';
-import { AuditLog, remoteAddress } from './audit';
+import { AuditLog, remoteAddress, vouchedAddress } from './audit';
 import { LdapProvider } from './auth/ldap';
 import { LoginService } from './auth/login';
 import { SessionManager } from './auth/sessions';
@@ -8,6 +8,7 @@ import type { TokenManager } from './auth/tokens';
 import { type Config, Keys } from './config/index';
 import { HttpException, NullPointerException } from './errors';
 import { readEntity } from './json/reader';
+import { checkLimit, type Limit } from './fleet/rate-limit';
 import { errorText, type Logger } from './logger';
 import type { Mailer } from './mail/index';
 import type { Entity, Fields, Model } from './model/define';
@@ -67,6 +68,8 @@ export class RequestContext {
   principal: Principal | null = null;
   tenantId: number;
   readonly afterCommit: (() => Promise<unknown>)[] = [];
+  /** Failed sign-ins of this request. Counted afterwards, because an error takes back what its transaction wrote. */
+  readonly failures: Limit[] = [];
 
   constructor(
     readonly services: Services,
@@ -86,7 +89,7 @@ export class RequestContext {
     this.url = new URL(request.url);
     this.path = new Params('PathParam', new URLSearchParams(pathParameters));
     this.query = new Params('QueryParam', this.url.searchParams);
-    this.address = remoteAddress(request.headers, services.connectionAddress(request), this.config.env('VERCEL') !== undefined);
+    this.address = vouchedAddress(request.headers, this.config.env('FLEET_INTERNAL_SECRET')) ?? remoteAddress(request.headers, services.connectionAddress(request), this.config.env('VERCEL') !== undefined);
     this.storage = new Storage(tx);
     this.permissions = new PermissionsService(this.storage);
     this.audit = new AuditLog(this.storage, this.address);
@@ -96,7 +99,15 @@ export class RequestContext {
       this.storage, this.config, this.tokens, ldapUrl ? new LdapProvider(ldapUrl, this.config, this.logger) : null, {
         addUser: (user) => placeNewUser(this.storage, this.config, user, firstTenantId),
         registrationAllowed: () => this.registrationAllowed(),
+      }, {
+        check: (login) => checkLimit(tx, this.failedLogins(login)),
+        failed: (login) => void this.failures.push(this.failedLogins(login)),
       });
+  }
+
+  /** Counted by name and address together, so that nobody can lock out someone else. */
+  private failedLogins(login: string): Limit {
+    return { scope: 'login', subject: `${login} ${this.address ?? 'unknown'}`, max: 20, windowSeconds: 300 };
   }
 
   /** Id of the signed-in user, or zero. */

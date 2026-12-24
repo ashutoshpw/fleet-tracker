@@ -16,7 +16,9 @@ impl UdpSender {
     }
 
     pub async fn send(&mut self, port: u16, bytes: &[u8]) -> Result<()> {
-        let target = lookup_host((&*self.host, port)).await?.next().context("unknown host")?;
+        // IPv4 first, as in Java. Nothing tells the sender when nobody listens at the other address.
+        let targets: Vec<SocketAddr> = lookup_host((&*self.host, port)).await?.collect();
+        let target = *targets.iter().find(|target| target.is_ipv4()).or(targets.first()).context("unknown host")?;
         let (slot, any): (_, IpAddr) = match target {
             SocketAddr::V4(_) => (0, Ipv4Addr::UNSPECIFIED.into()),
             SocketAddr::V6(_) => (1, Ipv6Addr::UNSPECIFIED.into()),

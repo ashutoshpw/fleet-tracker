@@ -63,6 +63,7 @@ Each has a sensible default.
 | --- | --- | --- | --- |
 | `FLEET_MODE` | `saas` | `single` runs one organization, as Traccar does | Vercel |
 | `FLEET_SIGNUP` | `true` | `false` stops new organizations from registering | Vercel |
+| `FLEET_ANNOUNCEMENTS_PER_DAY` | `200` | Mails and other messages that one organization may send by hand in a day | Vercel |
 | `WEB_MCP_ENABLE` | `false` | `true` adds the read-only MCP server at `/api/mcp` for AI assistants | Vercel |
 | `USERS_DEFAULT_DEVICE_LIMIT` | `-1` | Devices that a new account may add, `-1` for no limit | Vercel |
 | `USERS_DEFAULT_EXPIRATION_DAYS` | none | Days after which a new account expires | Vercel |

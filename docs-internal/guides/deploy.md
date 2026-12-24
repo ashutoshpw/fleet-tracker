@@ -60,7 +60,7 @@ If stock Traccar already runs on this VM, both use ports 8082 and 5055 on `127.0
 
 ## 6. First account
 
-Open `https://fleet.w3dev.app` and register with the address in `FLEET_OWNER_EMAIL`. This account looks after all organizations. Everyone who registers later gets an organization of their own.
+Open `https://fleet.w3dev.app` and register with the address in `FLEET_OWNER_EMAIL`. This account looks after all organizations. Everyone who registers later gets an organization of their own. To launch without open sign-up, set `FLEET_SIGNUP=false` and add organizations in Settings.
 
 ## 7. Check it
 

@@ -5,9 +5,31 @@ import { parseMoment } from './text';
 
 /** Repetitions without a match after which a rule counts as finished. */
 const MAX_EMPTY_REPETITIONS = 1000;
-/** Bounds the work for a rule such as `FREQ=SECONDLY;COUNT=1000000000`. */
-const MAX_REPETITIONS = 200_000;
+/** Dates that all rules of a calendar may produce for one question. */
+const MAX_DATES = 200_000;
 const DAY = 86_400;
+
+/**
+ * Bounds the work for rules such as `FREQ=SECONDLY;COUNT=1000000000`, or one that names every second of a year. The jobs
+ * work for all tenants, so nobody's calendar may keep them busy.
+ */
+export class Budget {
+  private left = MAX_DATES;
+
+  spend(count: number): void {
+    this.left -= count;
+    if (this.left < 0) throw new Error('Recurrence rule has too many repetitions');
+  }
+}
+
+/** Like flatMap, within a budget. */
+function expand(dates: Moment[], budget: Budget, into: (date: Moment) => Moment[]): Moment[] {
+  return dates.flatMap((date) => {
+    const expanded = into(date);
+    budget.spend(expanded.length);
+    return expanded;
+  });
+}
 
 /** From the shortest to the longest. */
 const FREQUENCIES = ['SECONDLY', 'MINUTELY', 'HOURLY', 'DAILY', 'WEEKLY', 'MONTHLY', 'YEARLY'] as const;
@@ -144,15 +166,16 @@ export class Rule {
   }
 
   /** Occurrences from `first` to `last`, both included, for an event that begins at `seed`. */
-  dates(seed: Moment, first: Moment, last: Moment): Moment[] {
+  dates(seed: Moment, first: Moment, last: Moment, budget: Budget): Moment[] {
     const [start, end, until] = [first.instant, last.instant, this.until?.instant ?? Infinity];
     const pastEnd = (instant: number) => instant > end || instant > until;
     let { date, next } = this.count === null ? this.seek(seed, first) : { date: seed, next: 1 };
     const dates: Moment[] = [];
     const outside = new Set<string>();
     let empty = 0;
-    for (let repetition = 0; repetition < MAX_REPETITIONS; repetition += 1) {
-      const candidates = this.candidates(seed, date);
+    for (;;) {
+      budget.spend(1);
+      const candidates = this.candidates(seed, date, budget);
       if (candidates.length > 0) empty = 0;
       else {
         empty += 1;
@@ -169,7 +192,6 @@ export class Rule {
       date = this.step(seed, next);
       next += 1;
     }
-    throw new Error('Recurrence rule has too many repetitions');
   }
 
   /** Jumps close to the start of the period, first by doubling and then by halving. */
@@ -199,26 +221,26 @@ export class Rule {
     return FREQUENCIES.indexOf(this.frequency) < FREQUENCIES.indexOf(frequency);
   }
 
-  private candidates(seed: Moment, date: Moment): Moment[] {
+  private candidates(seed: Moment, date: Moment, budget: Budget): Moment[] {
     const { frequency, days, weeks, yearDays, monthDays } = this;
     const yearly = frequency === 'YEARLY' && yearDays.length === 0;
     let dates = [date];
-    if (this.months.length > 0) dates = dates.flatMap((item) => this.byMonth(item));
-    if (weeks.length > 0) dates = dates.flatMap((item) => this.byWeek(item));
-    if (yearDays.length > 0) dates = dates.flatMap((item) => this.byYearDay(item));
+    if (this.months.length > 0) dates = expand(dates, budget, (item) => this.byMonth(item));
+    if (weeks.length > 0) dates = expand(dates, budget, (item) => this.byWeek(item));
+    if (yearDays.length > 0) dates = expand(dates, budget, (item) => this.byYearDay(item));
     if (monthDays.length > 0) {
-      dates = dates.flatMap((item) => this.byMonthDay(item, monthDays));
+      dates = expand(dates, budget, (item) => this.byMonthDay(item, monthDays));
     } else if (days.length === 0 && (frequency === 'MONTHLY' || (yearly && weeks.length === 0))) {
-      dates = dates.flatMap((item) => this.byMonthDay(item, [seed.date.getUTCDate()]));
+      dates = expand(dates, budget, (item) => this.byMonthDay(item, [seed.date.getUTCDate()]));
     }
     if (days.length > 0) {
-      dates = dates.flatMap((item) => this.byDay(item, days));
+      dates = expand(dates, budget, (item) => this.byDay(item, days));
     } else if (frequency === 'WEEKLY' || (yearly && weeks.length > 0 && monthDays.length === 0)) {
-      dates = dates.flatMap((item) => this.byDay(item, [{ weekday: seed.date.getUTCDay(), position: 0 }]));
+      dates = expand(dates, budget, (item) => this.byDay(item, [{ weekday: seed.date.getUTCDay(), position: 0 }]));
     }
-    dates = this.byTime(dates, this.hours, 'DAILY', 3600, 24);
-    dates = this.byTime(dates, this.minutes, 'HOURLY', 60, 60);
-    dates = this.byTime(dates, this.seconds, 'MINUTELY', 1, 60);
+    dates = this.byTime(dates, budget, this.hours, 'DAILY', 3600, 24);
+    dates = this.byTime(dates, budget, this.minutes, 'HOURLY', 60, 60);
+    dates = this.byTime(dates, budget, this.seconds, 'MINUTELY', 1, 60);
     dates = distinct(dates);
     if (this.positions.length > 0) {
       dates.sort(byInstant);
@@ -288,11 +310,13 @@ export class Rule {
   }
 
   /** `BYHOUR`, `BYMINUTE` and `BYSECOND`: sets the field, or keeps only times that have it when the rule repeats more often. */
-  private byTime(dates: Moment[], values: number[], expandFrom: Frequency, size: number, limit: number): Moment[] {
+  private byTime(
+    dates: Moment[], budget: Budget, values: number[], expandFrom: Frequency, size: number, limit: number,
+  ): Moment[] {
     if (values.length === 0) return dates;
     if (dates.some(({ precision }) => precision === 'day')) throw new Error('Invalid temporal type for this rule');
     const fieldOf = ({ local }: Moment) => ((Math.floor(local / size) % limit) + limit) % limit;
     if (this.isShorterThan(expandFrom)) return dates.filter((date) => values.includes(fieldOf(date)));
-    return dates.flatMap((date) => values.map((value) => date.withLocal(date.local + (value - fieldOf(date)) * size)));
+    return expand(dates, budget, (date) => values.map((value) => date.withLocal(date.local + (value - fieldOf(date)) * size)));
   }
 }

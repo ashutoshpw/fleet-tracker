@@ -6,6 +6,7 @@ import { setUserDefaults } from '../auth/login';
 import { createTotpKey } from '../auth/totp';
 import type { RequestContext } from '../context';
 import { NullPointerException, SecurityException } from '../errors';
+import { enforceLimit } from '../fleet/rate-limit';
 import { getBoolean } from '../json/attributes';
 import { writeValue } from '../json/writer';
 import { create, Device, ManagedUser, User } from '../model/index';
@@ -64,6 +65,9 @@ async function checkManagerLimit({ storage, userId }: RequestContext, limit: num
 /** Checks a registration: nobody is signed in, or a user who does not manage others. */
 async function checkRegistration(context: RequestContext, user: User, anonymous: boolean): Promise<void> {
   const { permissions, config } = context;
+  if (anonymous && config.mode === 'saas' && context.address) {
+    await enforceLimit(context, { scope: 'signup:ip', subject: context.address, max: 20, windowSeconds: 86_400 });
+  }
   const first = await context.system(() => hasNoUsers(context.storage));
   const server = await permissions.getServer();
   if (first) {
@@ -124,12 +128,13 @@ function changesOnlyFreeAttributes(before: User, after: User): boolean {
 }
 
 function updateUser(context: RequestContext): Promise<Response> {
-  const { userId, storage, permissions } = context;
+  const { userId, storage, permissions, config } = context;
   return updateObject(context, User, async (after) => {
     const before = await storage.getById(User, after.id);
     if (!before) {
       throw new NullPointerException('org.traccar.model.User.getAdministrator()', 'before');
     }
+    if (config.mode === 'saas') await permissions.checkPlatformAdmin(userId, before);
     await permissions.checkUserUpdate(userId, before, after);
     await applyPassword(after);
     if (before.emailVerified && before.email !== after.email) {
@@ -140,8 +145,12 @@ function updateUser(context: RequestContext): Promise<Response> {
 }
 
 async function removeUser(context: RequestContext): Promise<Response> {
+  const { userId, storage, permissions, config } = context;
+  const id = context.path.long('id');
+  const user = config.mode === 'saas' ? await storage.getById(User, id) : null;
+  if (user) await permissions.checkPlatformAdmin(userId, user);
   const response = await removeObject(context, User);
-  if (context.path.long('id') === context.userId) {
+  if (id === userId) {
     await context.system(() => context.sessions.invalidate());
   }
   return response;

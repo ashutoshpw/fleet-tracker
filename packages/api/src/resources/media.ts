@@ -32,7 +32,7 @@ async function getMedia(context: RequestContext): Promise<Response> {
 async function getStream(context: RequestContext, file: string, type: string): Promise<Response> {
   const { userId, permissions, server, path } = context;
   const deviceId = path.long('deviceId');
-  await permissions.checkPermission(Device, userId, deviceId);
+  await permissions.checkServerDevice(userId, deviceId);
   const source = await server.getStream(deviceId, path.int('channel'), file);
   const response = source ? passOn(source, type) : empty(404);
   response.headers.set('Cache-Control', 'no-store');

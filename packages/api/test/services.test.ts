@@ -98,6 +98,16 @@ describe.skipIf(!databaseAvailable)('with a Fleet server', () => {
     expect((await api.request('GET', '/stream/1/2/7.ts', { as: ADMIN })).status).toBe(404);
   });
 
+  test('the server is not asked about a device of another tenant', async () => {
+    const saas = api.variant({ FLEET_MODE: 'saas' });
+    await saas.json('POST', '/users', { json: { name: 'Next', email: 'next@fleet.test', password: 'next' } });
+    const calls = server.calls.length;
+    for (const path of ['/stream/1/2/live.m3u8', '/stream/1/2/0.ts', '/commands/types?deviceId=1']) {
+      expect((await saas.request('GET', path, { as: 'next@fleet.test:next' })).status).toBe(400);
+    }
+    expect(server.calls).toHaveLength(calls);
+  });
+
   test('errors of the server reach the client', async () => {
     const values = { deviceId: 1, totalDistance: 5 };
     const busy = await api.request('PUT', '/devices/1/accumulators', { as: ADMIN, json: values });

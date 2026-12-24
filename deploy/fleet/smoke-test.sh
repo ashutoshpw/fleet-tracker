@@ -55,6 +55,6 @@ for _ in $(seq 30); do
 done
 [[ $positions == *28.6139* ]] || { echo "The position did not arrive: $positions" >&2; exit 1; }
 
-# The jobs are mounted.
-curl -fsS -o /dev/null $api/inngest
+# The jobs are mounted. Without a signature, Inngest's own code refuses the call.
+curl -sS -i $api/inngest | grep -qi '^x-inngest-sdk-handled: true'
 echo "Fleet works: a position went from the device port to the API."

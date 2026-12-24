@@ -40,6 +40,22 @@ database_test! {
         fleet.app.stop().await;
     }
 
+    async fn an_endless_crash_report_ends_the_connection(database) {
+        database.run("INSERT INTO tc_devices (id, name, uniqueid) VALUES (1, 'Van', '1234567890')").await;
+        let port = free_port();
+        let fleet = Fleet::start_with(database, protocols(), &[("SUNTECH_PORT", &port.to_string())]).await;
+        let mut connection = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
+        let part = format!("CRR;1234567890;001;999;{}\r", "a".repeat(990));
+        for _ in 0..50 {
+            if connection.write_all(part.as_bytes()).await.is_err() {
+                break;
+            }
+        }
+        let read = tokio::time::timeout(Duration::from_secs(5), connection.read(&mut [0; 10])).await;
+        assert!(!matches!(read.expect("the connection stays open"), Ok(1..)));
+        fleet.app.stop().await;
+    }
+
     async fn udp_devices_are_told_apart(database) {
         database.run(DEVICES).await;
         let port = free_port();

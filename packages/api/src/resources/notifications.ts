@@ -7,6 +7,7 @@ import { ManagedUser, Notification, User } from '../model/index';
 import {
   enabledNotificators, type NotificationMessage, type Notificator, requireNotificator, supportsAnnouncements,
 } from '../notifications';
+import { enforceLimit } from '../fleet/rate-limit';
 import { json, noContent } from '../reply';
 import type { Route } from '../route';
 import { type Condition, equals, merge, ownedBy } from '../storage/index';
@@ -66,6 +67,13 @@ async function readMessage(context: RequestContext): Promise<NotificationMessage
   return { subject: text(subject), digest: text(digest ?? body), body: text(body), priority: priority === true };
 }
 
+/** Anyone can open an organization, so nobody may use it to send bulk mail or SMS in Fleet's name. */
+async function checkAnnouncement(context: RequestContext, notificator: Notificator): Promise<void> {
+  if (context.config.mode !== 'saas' || notificator === 'web') return;
+  const max = Number(context.config.env('FLEET_ANNOUNCEMENTS_PER_DAY') ?? 200);
+  await enforceLimit(context, { scope: 'announce', subject: String(context.tenantId), max, windowSeconds: 86_400 });
+}
+
 async function announce(context: RequestContext): Promise<Response> {
   const { userId, storage, permissions, path, query, config } = context;
   const userIds = query.longs('userId');
@@ -96,6 +104,7 @@ async function announce(context: RequestContext): Promise<Response> {
     if (!message) {
       throw new NullPointerException('org.traccar.notification.NotificationMessage.subject()', 'message');
     }
+    await checkAnnouncement(context, notificator);
     await deliver(context, notificator, user, message, false);
   }
   return noContent();

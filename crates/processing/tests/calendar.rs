@@ -102,3 +102,20 @@ fn extreme_rules_do_not_hang() {
     }
     assert!(start.elapsed().as_secs() < 20);
 }
+
+/// One server works for all tenants, so a rule must not fill its memory.
+#[test]
+fn rules_with_very_many_dates_are_refused() {
+    let list = |end: u32| (0..end).map(|n| n.to_string()).collect::<Vec<_>>().join(",");
+    let every_second = format!("BYHOUR={};BYMINUTE={};BYSECOND={}", list(24), list(60), list(60));
+    let rule = format!("RRULE:FREQ=YEARLY;BYDAY=MO,TU,WE,TH,FR,SA,SU;{every_second}");
+    let many = "RRULE:FREQ=SECONDLY;COUNT=2000000000\n".repeat(500);
+    let excluded = "RRULE:FREQ=SECONDLY\nEXRULE:FREQ=SECONDLY".to_owned();
+    let start = std::time::Instant::now();
+    for (end, rules) in [("20250101T000001", rule), ("20250101T000001", many), ("20250102T000000", excluded)] {
+        let calendar = calendar(&format!("DTSTART:20250101T000000\nDTEND:{end}\n{}", rules.trim_end()));
+        let error = calendar.check_moment(time("2025-08-09 10:30:00Z")).unwrap_err();
+        assert_eq!(error.to_string(), "recurrence rule has too many repetitions");
+    }
+    assert!(start.elapsed().as_secs() < 10);
+}

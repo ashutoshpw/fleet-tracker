@@ -18,6 +18,7 @@ use serde_json::{Value, json};
 use super::auth::same_secret;
 use super::media::{send_file, send_stream};
 use super::{Failure, WebState};
+use crate::app::Core;
 use crate::commands::{TYPES, supported};
 use crate::stats::Report;
 
@@ -157,6 +158,15 @@ async fn set_accumulators(
     Ok(StatusCode::NO_CONTENT)
 }
 
+/// The tenant that has the files of a device, which may be too new for the cache.
+async fn media_tenant(core: &Core, unique_id: &str) -> Answer<i64> {
+    let entry = match core.cache.find_device(unique_id) {
+        Some(entry) => Some(entry),
+        None => core.cache.fetch_device(&core.pool, unique_id).await?,
+    };
+    entry.map(|entry| entry.tenant).ok_or_else(|| Failure::new(StatusCode::NOT_FOUND, "Unknown device"))
+}
+
 async fn put_media(
     State(state): State<WebState>,
     Path((unique_id, file)): Path<(String, String)>,
@@ -168,7 +178,8 @@ async fn put_media(
         return Err(Failure::new(StatusCode::PAYLOAD_TOO_LARGE, "The file is too large"));
     }
     let core = state.core;
-    let written = tokio::task::spawn_blocking(move || core.media.write(&unique_id, &file, &content)).await;
+    let tenant = media_tenant(&core, &unique_id).await?;
+    let written = tokio::task::spawn_blocking(move || core.media.write(tenant, &unique_id, &file, &content)).await;
     written.map_err(|error| Failure::new(StatusCode::INTERNAL_SERVER_ERROR, error.to_string()))??;
     Ok(StatusCode::NO_CONTENT)
 }
@@ -178,8 +189,9 @@ async fn get_media(
     State(state): State<WebState>,
     Path((unique_id, file)): Path<(String, String)>,
     request: Request,
-) -> Response {
-    send_file(&state.core, &unique_id, &file, request).await
+) -> Answer<Response> {
+    let tenant = media_tenant(&state.core, &unique_id).await?;
+    Ok(send_file(&state.core, tenant, &unique_id, &file, request).await)
 }
 
 async fn get_stream(

@@ -71,9 +71,13 @@ Endpoints that Traccar does not have live under `/api/fleet/`.
 5. The server matches each event against notifications. It delivers `web` and `command` itself. For every other channel it writes a `fleet/notification.requested` message to `fleet_outbox`.
 6. A sender loop posts outbox rows to Inngest and retries until accepted.
 
+Photos and videos of devices are files under `media.path`, in one folder per organization: `<tenant id>/<unique id>/`. Files of a Traccar installation belong in `1/`.
+
 Position and event forwarding (URL, JSON, Kafka, AMQP, MQTT, Redis, Wialon) run in the Rust server.
 
 ## Between the API and the Rust server
+
+Requests that pass through the Rust server carry the client's address in `X-Fleet-Client-Address`. The API believes it only with the right `X-Fleet-Client-Secret`, which is `FLEET_INTERNAL_SECRET`.
 
 The API calls the Rust server at `FLEET_SERVER_URL` with `Authorization: Bearer $FLEET_INTERNAL_SECRET`. Bodies are JSON with Traccar's field names. Failures return `{"error": "message"}` with a 4xx or 5xx status.
 

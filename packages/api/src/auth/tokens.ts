@@ -7,6 +7,7 @@ import { writeDate } from '../json/writer';
 import { RevokedToken } from '../model/index';
 import type { Storage } from '../storage/index';
 import type { CryptoManager } from './crypto';
+import { hashSecret } from './sessions';
 
 export type TokenPurpose = 'access' | 'password' | 'notifications';
 
@@ -20,6 +21,8 @@ export interface TokenData {
   userId: number;
   expiration: Date;
   purpose: TokenPurpose;
+  /** Hash of the address that a link was mailed to. Traccar's tokens don't have it. */
+  emailHash: string | null;
 }
 
 /** Issues and reads Traccar's signed tokens. */
@@ -31,10 +34,14 @@ export class TokenManager {
     await this.crypto.load();
   }
 
-  async generate(userId: number, expiration: Date | null, purpose: TokenPurpose): Promise<string> {
+  /** `email` is for links that prove an address: whoever has the token got it there. */
+  async generate(
+    userId: number, expiration: Date | null, purpose: TokenPurpose, email: string | null = null,
+  ): Promise<string> {
     const id = randomBytes(8).readBigUInt64BE() & 0x7fff_ffff_ffff_ffffn;
     const end = expiration ?? new Date(Date.now() + DEFAULT_EXPIRATION_MILLIS);
-    const data = `{"i":${id},"u":${userId},"e":${writeDate(end)},"p":"${PURPOSE_CODES[purpose]}"}`;
+    const data = `{"i":${id},"u":${userId},"e":${writeDate(end)},"p":"${PURPOSE_CODES[purpose]}"${
+      email === null ? '' : `,"m":"${hashSecret(email)}"`}}`;
     return Buffer.from(await this.crypto.sign(Buffer.from(data))).toString('base64url');
   }
 
@@ -51,6 +58,7 @@ export class TokenManager {
       userId: Number(value.u ?? 0),
       expiration: new Date(value.e as string | number),
       purpose: PURPOSES[String(value.p)] ?? 'access',
+      emailHash: typeof value.m === 'string' ? value.m : null,
     };
   }
 

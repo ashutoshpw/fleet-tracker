@@ -78,6 +78,7 @@ async function listTypes(context: RequestContext): Promise<Response> {
   if (!server.configured && !(await storage.getLatestPosition(deviceId))) {
     return typed(['custom']);
   }
+  await permissions.checkServerDevice(userId, deviceId);
   return typed(await server.commandTypes(deviceId, textChannel));
 }
 
