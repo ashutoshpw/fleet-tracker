@@ -54,9 +54,9 @@ for part in "$@"; do
       ;;
     reports)
       database reports 15433
-      traccar reports reports 18183 -e REPORT_EXCEL_ENABLED=true
+      traccar reports reports 18183 -e REPORT_EXCEL_ENABLED=true -e GEOCODER_ENABLE=false
       wait_for 18183
-      traccar reports-variant reports 18184 -e REPORT_EXCEL_ENABLED=true -e REPORT_TRIP_NEW_LOGIC=false \
+      traccar reports-variant reports 18184 -e REPORT_EXCEL_ENABLED=true -e GEOCODER_ENABLE=false -e REPORT_TRIP_NEW_LOGIC=false \
         -e REPORT_PERIOD_LIMIT=864000 -e REPORT_FAST_THRESHOLD=172800 -e REPORT_MAX_POSITIONS=25
       wait_for 18184
       echo "export REPORTS_TRACCAR_URL=http://localhost:18183 REPORTS_TRACCAR_VARIANT_URL=http://localhost:18184"

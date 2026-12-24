@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { look } from './look';
 
 const email = process.env.FLEET_DEMO_EMAIL ?? 'admin@fleet.test';
 const password = process.env.FLEET_DEMO_PASSWORD ?? 'admin';
@@ -80,22 +81,22 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('every list opens', async ({ page }, testInfo) => {
-  test.slow();
+  test.setTimeout(300_000);
   for (const path of lists) {
     await open(page, path);
     await expect(page.getByRole('table')).toBeVisible();
-    await page.screenshot({ path: testInfo.outputPath(`${path}.png`) });
+    await look(page, testInfo, path);
   }
   expect(errors).toEqual([]);
 });
 
 test('every form opens, with all of its sections', async ({ page }, testInfo) => {
-  test.slow();
+  test.setTimeout(300_000);
   for (const path of await findForms(page)) {
     await open(page, path);
     const name =
       path.replaceAll(/\/\d+/g, '').replaceAll('/', '-') + (/\d/.test(path) ? '-item' : '');
-    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    await look(page, testInfo, name);
 
     const closed = page.locator('form [data-slot=accordion-trigger][data-state=closed]');
     if (await closed.count()) {
@@ -107,9 +108,9 @@ test('every form opens, with all of its sections', async ({ page }, testInfo) =>
         .locator('form')
         .evaluate((form) => form.scrollWidth - form.clientWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
-      await page.screenshot({ path: testInfo.outputPath(`${name}-open.png`) });
+      await look(page, testInfo, `${name}-open`);
       await page.locator('form [data-slot=accordion-trigger]').last().scrollIntoViewIfNeeded();
-      await page.screenshot({ path: testInfo.outputPath(`${name}-end.png`) });
+      await look(page, testInfo, `${name}-end`);
     }
   }
   expect(errors).toEqual([]);
@@ -134,7 +135,7 @@ test('a driver is added, found and removed', async ({ page, isMobile }, testInfo
     await row.getByRole('button', { name: 'Remove' }).click();
   }
   const dialog = page.getByRole('dialog');
-  await page.screenshot({ path: testInfo.outputPath('remove.png') });
+  await look(page, testInfo, 'remove');
   await dialog.getByRole('button', { name: 'Remove' }).click();
   await expect(row).toHaveCount(0);
   expect(errors).toEqual([]);
@@ -144,7 +145,7 @@ test('a long list can be searched and chosen from', async ({ page }, testInfo) =
   await open(page, 'maintenance');
   await page.getByRole('combobox', { name: 'Type' }).click();
   await page.getByPlaceholder('Search').fill('odometer');
-  await page.screenshot({ path: testInfo.outputPath('choose.png') });
+  await look(page, testInfo, 'choose');
   await page.getByRole('option', { name: 'Odometer', exact: true }).click();
   await expect(page.getByLabel(/^Start \(/)).toBeVisible();
   expect(errors).toEqual([]);

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { look } from './look';
 
 const email = process.env.FLEET_DEMO_EMAIL ?? 'admin@fleet.test';
 const password = process.env.FLEET_DEMO_PASSWORD ?? 'admin';
@@ -20,7 +21,7 @@ test('signs in and opens every page without console errors', async ({ page }, te
 
   await page.goto('/');
   await expect(page).toHaveURL(/\/login$/);
-  await page.screenshot({ path: testInfo.outputPath('login.png') });
+  await look(page, testInfo, 'login');
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Continue with Email' }).click();
   await page.getByLabel('Password', { exact: true }).fill(password);
@@ -32,7 +33,7 @@ test('signs in and opens every page without console errors', async ({ page }, te
     await expect(page.getByRole('main')).toBeVisible();
     await page.waitForLoadState('networkidle');
     const name = path.replaceAll('/', '-').slice(1) || 'map';
-    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    await look(page, testInfo, name);
   }
   expect(errors).toEqual([]);
 });

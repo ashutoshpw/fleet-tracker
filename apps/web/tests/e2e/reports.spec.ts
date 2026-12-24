@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { look } from './look';
 
 const email = process.env.FLEET_DEMO_EMAIL ?? 'admin@fleet.test';
 const password = process.env.FLEET_DEMO_PASSWORD ?? 'admin';
@@ -41,7 +42,7 @@ test.beforeEach(async ({ page }) => {
 test('every report opens without console errors and fits the screen', async ({
   page,
 }, testInfo) => {
-  test.slow();
+  test.setTimeout(300_000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('console', (message) => {
@@ -53,7 +54,7 @@ test('every report opens without console errors and fits the screen', async ({
     await page.goto(path);
     await expect(page.getByRole('main')).toBeVisible();
     await page.waitForLoadState('networkidle');
-    await page.screenshot({ path: testInfo.outputPath(`${name}.png`) });
+    await look(page, testInfo, name);
     // Tables scroll inside the page. The page itself never scrolls sideways.
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
@@ -70,7 +71,7 @@ test('a row opens the map', async ({ page }, testInfo) => {
     await page.getByRole('button', { name: 'Show on map' }).first().click();
     await expect(page.locator('.maplibregl-canvas')).toBeVisible();
     await page.waitForLoadState('networkidle');
-    await page.screenshot({ path: testInfo.outputPath(`${name}-map.png`) });
+    await look(page, testInfo, `${name}-map`);
   }
 });
 
@@ -86,7 +87,7 @@ test('the chart follows the pointer and zooms in', async ({ page }, testInfo) =>
 
   await chart.hover();
   await expect(chart.getByText(/^\d+(\.\d+)?%$/)).toBeVisible();
-  await page.screenshot({ path: testInfo.outputPath('chart-hover.png') });
+  await look(page, testInfo, 'chart-hover');
 
   const start = page.getByRole('slider', { name: 'From' });
   const before = Number(await start.getAttribute('aria-valuenow'));
@@ -95,7 +96,7 @@ test('the chart follows the pointer and zooms in', async ({ page }, testInfo) =>
     await page.keyboard.press('ArrowRight');
   }
   expect(Number(await start.getAttribute('aria-valuenow'))).toBeGreaterThan(before);
-  await page.screenshot({ path: testInfo.outputPath('chart-zoom.png') });
+  await look(page, testInfo, 'chart-zoom');
 });
 
 test('a report is saved as Excel and PDF', async ({ page }) => {
