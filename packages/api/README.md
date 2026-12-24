@@ -92,6 +92,8 @@ Pushover is an error too.
 | `/api/fleet/tenants`, `/{id}` | platform administrators | list, read, add `{name, email?, userName?, password?}`, change `{name?, disabled?}`, remove |
 | `GET /api/fleet/w3dev/login`, `/callback` | anyone | sign-in through auth.w3dev.app; errors return to `/login?error=w3dev_...` |
 
+`WEB_MCP_ENABLE=true` adds Traccar's MCP server at `/api/mcp`, with the same 20 read-only tools. It answers each request on its own, without the session that Traccar's server keeps.
+
 `methods` holds `password`, `w3dev` and `openid`.
 
 The first person to register becomes administrator of the first tenant and platform administrator.

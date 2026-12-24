@@ -12,7 +12,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint --max-warnings 0 .",
-    "test": "bun test tests/unit",
+    "test": "bun run assets && bun test tests/unit",
     "test:integration": "bun test tests/integration",
     "test:e2e": "playwright test"
   },

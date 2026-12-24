@@ -9,7 +9,9 @@ import { dispatch, errorResponse, httpError } from './dispatch';
 import { createLogger, errorText } from './logger';
 import { createMailer } from './mail/index';
 import { sendNotification } from './notificators/index';
-import type { Route } from './route';
+import { handleMcp } from './mcp';
+import { empty } from './reply';
+import { JSON_TYPE, type Route } from './route';
 import { routes } from './routes';
 import { ServerClient } from './server-client';
 import { UsageCounter } from './usage';
@@ -83,6 +85,18 @@ export function createApp(dependencies: AppDependencies): Hono {
   for (const route of routes) {
     app.on(route.method, route.path, (c) =>
       dispatch(services, usage, route, c.req.raw, c.req.param() as Record<string, string>));
+  }
+
+  if (services.config.boolean(Keys.WEB_MCP_ENABLE)) {
+    const get = async (path: string, authorization: string) => app.request(`/api${path}`, {
+      headers: { Authorization: authorization, Accept: JSON_TYPE },
+    });
+    const whoami: Route = { method: 'GET', path: '/mcp', handle: async () => empty() };
+    app.all('/mcp', (c) => handleMcp(c.req.raw, {
+      get,
+      authenticate: async (authorization) =>
+        (await dispatch(services, usage, whoami, new Request(c.req.url, { headers: { Authorization: authorization } }), {})).ok,
+    }));
   }
 
   app.all('*', (c) => {
